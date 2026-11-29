@@ -6108,3 +6108,19 @@ Burrow,Burrow,Kazma
 Blindsight,Blindsight,Kör görüş
 Tremorsense,Tremorsense,Titreşim algısı
 Gear,Gear,Teçhizat
+Duplicate…,Duplicate…,Çoğalt…
+Duplicate {0},Duplicate {0},{0} karakterini çoğalt
+Name of the copy,Name of the copy,Kopyanın adı
+{0} is a copy of {1},{0} is a copy of {1},"{0}, {1} karakterinin bir kopyası"
+"A copy for this battle only, with a fully rested copy of the sheet: the character itself never changes","A copy for this battle only, with a fully rested copy of the sheet: the character itself never changes","Yalnızca bu savaş için bir kopya, sayfanın tamamen dinlenmiş bir kopyasıyla: karakterin kendisi hiç değişmez"
+Ammunition it shoots,Ammunition it shoots,Kullandığı mühimmat
+The kinds of ammunition this weapon fires. With none in the pack it can't attack; each shot uses one.,The kinds of ammunition this weapon fires. With none in the pack it can't attack; each shot uses one.,Bu silahın attığı mühimmat türleri. Çantada hiç yoksa saldıramaz; her atış bir tane harcar.
+No ammunition,No ammunition,Mühimmat yok
+(can not be written),(can not be written),(yazılamıyor)
+Granted by the DM: the battle plays it like a monster's action. Click to edit; right-click for more.,Granted by the DM: the battle plays it like a monster's action. Click to edit; right-click for more.,DM tarafından verildi: savaş bunu bir canavarın eylemi gibi oynar. Düzenlemek için tıklayın; daha fazlası için sağ tıklayın.
+"Grant a stat block action: a custom attack, a Multiattack, a breath... on top of the character's own attacks","Grant a stat block action: a custom attack, a Multiattack, a breath... on top of the character's own attacks","Bir istatistik bloğu eylemi verin: özel bir saldırı, bir Çoklu Saldırı, bir nefes... karakterin kendi saldırılarına ek olarak"
+"Stat block actions the DM granted, played in battle like a monster's","Stat block actions the DM granted, played in battle like a monster's","DM'in verdiği istatistik bloğu eylemleri, savaşta bir canavarınki gibi oynanır"
+Attack…,Attack…,Saldırı…
+It has one already: click it to edit,It has one already: click it to edit,Zaten bir tane var: düzenlemek için ona tıklayın
+"Saving throw action (a breath, a gaze…)…","Saving throw action (a breath, a gaze…)…","Kurtarma zarı eylemi (bir nefes, bir bakış…)…"
+Used as,Used as,Kullanım şekli
