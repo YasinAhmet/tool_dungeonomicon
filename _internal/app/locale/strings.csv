@@ -5313,6 +5313,7 @@ Ending it ends the spell everywhere it holds,Ending it ends the spell everywhere
 End concentration,End concentration,Konsantrasyonu bitir
 {0} form,{0} form,
 "A changed shape (Wild Shape, Polymorph)","A changed shape (Wild Shape, Polymorph)",
+A forced shape: it ends with the spell or the form's hit points,A forced shape: it ends with the spell or the form's hit points,
 Leave {0} form,Leave {0} form,
 From: {0},From: {0},
 "Its panel: conditions, effects, faction, what the players see, tools…","Its panel: conditions, effects, faction, what the players see, tools…",

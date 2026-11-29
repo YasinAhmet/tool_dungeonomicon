@@ -782,9 +782,17 @@ document.addEventListener('click', e => { if (!$('menupop').classList.contains('
 function keepFocus(root, fn) {
   const a = document.activeElement;
   if (a && root.contains(a) && (a.tagName === 'INPUT' || a.tagName === 'TEXTAREA' || a.tagName === 'SELECT')) {
-    if (!a._kept) { a._kept = true; a.addEventListener('blur', () => { a._kept = false; setTimeout(() => keepFocus(root, fn)); }, { once: true }); }   // (after: a blur can come mid-redraw)
+    root._later = fn;                                        // the newest redraw waits (the aim bar's holds what was then: an older one is stale)
+    if (!a._kept) {
+      a._kept = true;
+      a.addEventListener('blur', () => {
+        a._kept = false;
+        setTimeout(() => { const later = root._later; root._later = null; if (later) keepFocus(root, later); });   // (after: a blur can come mid-redraw)
+      }, { once: true });
+    }
     return;
   }
+  root._later = null;                                        // drawn now: what waited is older than this
   const scroll = root.scrollTop;
   fn();
   root.scrollTop = scroll;
@@ -3660,6 +3668,7 @@ function optionCard(a) {
     list,
     h('div', { class: 'row' }, aimNeedsClick(a) ? h('span', { class: 'dim small' }, S('Then pick the target on the map')) : null, h('span', { class: 'grow' }),
       aimNeedsClick(a) ? null : btn(S('Confirm'), commitAim, 'sm primary'), btn('✕ ' + S('Cancel'), cancelAim, 'sm')));
+  a.card._raw = 1;            // the sheet's redraw puts this very card in place: morphed into an older one, picks and search would land on a copy off screen
   draw();
   return a.card;
 }
