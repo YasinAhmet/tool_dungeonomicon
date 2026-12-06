@@ -4371,7 +4371,11 @@ function renderSheet() {
   amount.setAttribute('inputmode', 'numeric');
   const head = [
     h('div', { class: 'head' }, h('span', { class: 'nm' }, c.name),
-      h('span', { class: 'dim line', tip: c.line + (c.next_xp ? `\n${c.xp} XP · ${S('next level at {0}', c.next_xp)}` : '') }, c.line), h('span', { class: 'grow' }),
+      h('span', { class: 'dim line', tip: c.line + (c.next_xp ? `\n${c.xp} XP · ${S('next level at {0}', c.next_xp)}` : '') }, c.line),
+      c.level_up ? ibtn('upgrade', S('Level up: choose what the level brings'), () => bgLevelUp(null, '', '', {
+        plan: (cls, sub) => act('level_plan', { class: cls, subclass: sub }, true).then(r => { if (!r) throw new Error('login'); return r.data; }),
+        apply: (cls, choices) => act('level_up', { class: cls, choices }) }), 'acc') : null,
+      h('span', { class: 'grow' }),
       ST.battle && ST.battle.actions && !NARROW.matches ? null : advSeg()),     // (the action bar beside it has the same switch)
     // the hit points; changing them (the amount, damage, heal, temporary) and the rests: on the row's hover
     h('div', { class: 'hp' + (UI.amount ? ' typing' : '') }, h('span', { class: 'big' }, `${S('HP')} ${c.current_hp}/${c.max_hp}`), c.temp_hp ? h('span', { class: 'acc' }, `+${c.temp_hp}`) : null,
