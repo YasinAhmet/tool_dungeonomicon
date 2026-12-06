@@ -6125,3 +6125,57 @@ Attack…,Attack…,Saldırı…
 It has one already: click it to edit,It has one already: click it to edit,Zaten bir tane var: düzenlemek için ona tıklayın
 "Saving throw action (a breath, a gaze…)…","Saving throw action (a breath, a gaze…)…","Kurtarma zarı eylemi (bir nefes, bir bakış…)…"
 Used as,Used as,Kullanım şekli
+A DM note,A DM note,Bir DM notu
+A day of travel is about {0} hours on the road; 🌙 End the day: the next morning,A day of travel is about {0} hours on the road; 🌙 End the day: the next morning,Bir günlük yolculuk yolda yaklaşık {0} saat sürer; 🌙 Günü bitir: ertesi sabah
+An hour passes (a short rest),An hour passes (a short rest),Bir saat geçer (kısa dinlenme)
+Days that pass this way run down what the party carries (no meals eaten: 🌙 End the day eats),Days that pass this way run down what the party carries (no meals eaten: 🌙 End the day eats),Böyle geçen günler grubun taşıdıklarını tüketir (yemek yenmez: 🌙 Günü bitir yedirir)
+Edit the note,Edit the note,Notu düzenle
+Eight hours pass (a long rest),Eight hours pass (a long rest),Sekiz saat geçer (uzun dinlenme)
+Hour,Hour,Saat
+Minute,Minute,Dakika
+"Only you see it, never the players","Only you see it, never the players","Yalnızca sen görürsün, oyuncular asla"
+Only you see the time: the players don't.,Only you see the time: the players don't.,Saati yalnızca sen görürsün: oyuncular görmez.
+Only you see this note,Only you see this note,Bu notu yalnızca sen görürsün
+Set the day and the time; let any time pass,Set the day and the time; let any time pass,Günü ve saati ayarla; istediğin kadar zaman geçir
+Show your notes on the map (only you ever see them: never the players),Show your notes on the map (only you ever see them: never the players),Notlarını haritada göster (yalnızca sen görürsün: oyuncular asla)
+TIME,TIME,ZAMAN
+Ten minutes pass,Ten minutes pass,On dakika geçer
+The time,The time,Zaman
+"The travel pace: slow (stealthy), normal, fast (no stealth, less watchful)","The travel pace: slow (stealthy), normal, fast (no stealth, less watchful)","Yolculuk temposu: yavaş (gizli), normal, hızlı (gizlilik yok, daha az dikkatli)"
+Then let this many hours pass,Then let this many hours pass,Sonra bu kadar saat geçsin
+Title,Title,Başlık
+"What to remember here: who waits, what lies hidden, what happens when the party comes","What to remember here: who waits, what lies hidden, what happens when the party comes","Burada hatırlanacaklar: kim bekliyor, ne saklı, grup gelince ne olur"
+{0} miles a day at a {1} pace,{0} miles a day at a {1} pace,{1} tempoda günde {0} mil
+✕ No way there,✕ No way there,✕ Oraya yol yok
+📝 A DM note here…,📝 A DM note here…,📝 Buraya bir DM notu…
+🕑 {0} · Day {1},🕑 {0} · Day {1},🕑 {0} · Gün {1}
+"🛣 Roads: along the roads and paths where they help · Any way: straight across, as the land allows · 🚫 Off-road: away from the roads, unseen (slower: the long way round)","🛣 Roads: along the roads and paths where they help · Any way: straight across, as the land allows · 🚫 Off-road: away from the roads, unseen (slower: the long way round)","🛣 Yollar: işe yaradığı yerde yollar ve patikalar boyunca · Her yoldan: arazinin izin verdiği kadar dümdüz · 🚫 Yol dışı: yollardan uzakta, görünmeden (daha yavaş: uzun yoldan)"
+🥾 On foot,🥾 On foot,🥾 Yaya
+🐎 Horseback,🐎 Horseback,🐎 Atlı
+🛒 Wagon,🛒 Wagon,🛒 Araba
+⛵ Ship,⛵ Ship,⛵ Gemi
+🦅 Flying,🦅 Flying,🦅 Uçarak
+🛣 Roads,🛣 Roads,🛣 Yollar
+Any way,Any way,Her yoldan
+🚫 Off-road,🚫 Off-road,🚫 Yol dışı
+Slow,Slow,Yavaş
+Fast,Fast,Hızlı
+Dawn,Dawn,Şafak
+Morning,Morning,Sabah
+Midday,Midday,Öğle
+Afternoon,Afternoon,Öğleden sonra
+Evening,Evening,Akşam
+Night,Night,Gece
+"Walking: along the roads where they help, round the sea; hills, forests and mountains slow it down","Walking: along the roads where they help, round the sea; hills, forests and mountains slow it down","Yürüyüş: işe yaradığı yerde yollar boyunca, denizin çevresinden; tepeler, ormanlar ve dağlar yavaşlatır"
+"Riding: half as far again a day; roads matter more, and the rough land slows the horses more","Riding: half as far again a day; roads matter more, and the rough land slows the horses more","Binicilik: günde yarı yarıya daha uzağa; yollar daha önemli, engebeli arazi atları daha çok yavaşlatır"
+A cart or wagon: keeps to the roads wherever it can; the rough land is hard going,A cart or wagon: keeps to the roads wherever it can; the rough land is hard going,At arabası ya da yük arabası: elinden geldiğince yollarda kalır; engebeli arazide zor ilerler
+"Sailing: over the sea, the lakes and up the rivers, twice as far a day (start from the shore)","Sailing: over the sea, the lakes and up the rivers, twice as far a day (start from the shore)","Yelken: denizde, göllerde ve nehirler boyunca, günde iki kat uzağa (kıyıdan başla)"
+"Flying (a griffon, an airship, magic): straight there, twice as far a day","Flying (a griffon, an airship, magic): straight there, twice as far a day","Uçuş (grifon, hava gemisi, büyü): dümdüz oraya, günde iki kat uzağa"
+"A DM note: click to pin a title and what to remember to the map - only you see it, never the players (hover a note: read it · ✋ drag: move it · double-click: edit · Del: remove)","A DM note: click to pin a title and what to remember to the map - only you see it, never the players (hover a note: read it · ✋ drag: move it · double-click: edit · Del: remove)","DM notu: haritaya bir başlık ve hatırlanacakları iğnelemek için tıkla - yalnızca sen görürsün, oyuncular asla (nota gel: oku · ✋ sürükle: taşı · çift tıkla: düzenle · Del: sil)"
+"Move the party: click where it travels, by the way it travels (the party column: on foot, horseback, wagon, ship or flying; roads kept to or kept off) · Shift+click: put it there, no trail · Ctrl+Z: take the move back","Move the party: click where it travels, by the way it travels (the party column: on foot, horseback, wagon, ship or flying; roads kept to or kept off) · Shift+click: put it there, no trail · Ctrl+Z: take the move back","Grubu taşı: gideceği yere tıkla, yolculuk biçimiyle (grup sütunu: yaya, atlı, araba, gemi ya da uçarak; yollarda ya da yollardan uzak) · Shift+tıkla: iz bırakmadan oraya koy · Ctrl+Z: hamleyi geri al"
+"There is no way there over land: travel by ship or flying, or Shift+click to put the party there.","There is no way there over land: travel by ship or flying, or Shift+click to put the party there.","Oraya karadan yol yok: gemiyle ya da uçarak git, ya da grubu oraya koymak için Shift+tıkla."
+"There is no way there by water: start from the shore or a river, or Shift+click to put the party there.","There is no way there by water: start from the shore or a river, or Shift+click to put the party there.","Oraya sudan yol yok: kıyıdan ya da bir nehirden başla, ya da grubu oraya koymak için Shift+tıkla."
+Give the note a title.,Give the note a title.,Nota bir başlık ver.
+The map has too many notes; remove some first.,The map has too many notes; remove some first.,Haritada çok fazla not var; önce bazılarını sil.
+That isn't a time of day.,That isn't a time of day.,Bu bir saat değil.
+The party moved meanwhile; try again.,The party moved meanwhile; try again.,Grup bu arada yer değiştirdi; yeniden dene.
