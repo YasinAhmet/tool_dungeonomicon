@@ -1107,25 +1107,33 @@ async function bgLevelUp(l, cls, sub, io) {          // io: {plan(cls, sub), app
   }
   if (plan.asi) {
     const names = Object.fromEntries((plan.ability_names || []).length ? plan.ability_names : ABILS.map(a => [a, a.toUpperCase()]));
-    const abSel = (key, val) => h('select', { onchange: e => { ch.asi[key] = e.target.value; } }, ...ABILS.map(a => h('option', { value: a, selected: a === val }, names[a])));
-    const feats = plan.feat_pool || [];
-    const body = h('div', { class: 'drow' });
+    // the scores and the feat: pick lists like the class's (search, the rules text in the side pane)
+    const feats = plan.feat_pool || [], FT = plan.feat_texts || {};
+    const first = s => { const m = String(s || '').split('\n')[0].match(/^.{0,110}?[.!?](\s|$)/); return m ? m[0].trim() : String(s || '').split('\n')[0].slice(0, 100); };
+    const abPick = (key, label) => ddPick({ key: 'luasi' + key, label, value: ch.asi[key],
+      rows: ABILS.map(a => ({ v: a, label: names[a], off: ch.asi.kind === '+1+1' && a === ch.asi[key === 'a' ? 'b' : 'a'], offWhy: S('Already the other score') })),
+      onpick: v => { ch.asi[key] = v; draw(); } });
+    const body = h('div', { class: 'ddrow' });
     const draw = () => {
-      body.replaceChildren(ch.asi.kind === '+2' ? abSel('a', ch.asi.a) : ch.asi.kind === '+1+1' ? h('span', { class: 'drow' }, abSel('a', ch.asi.a), abSel('b', ch.asi.b))
-        : h('select', { onchange: e => { ch.asi.feat = e.target.value; ftext.textContent = (plan.feat_texts || {})[e.target.value] || ''; } }, ...feats.map(f => h('option', { value: f, selected: f === ch.asi.feat }, L(f)))));
-      ftext.textContent = ch.asi.kind === 'feat' ? (plan.feat_texts || {})[ch.asi.feat] || '' : '';
+      body.replaceChildren(...(ch.asi.kind === '+2' ? [abPick('a', S('+2 to'))] : ch.asi.kind === '+1+1' ? [abPick('a', S('+1 to')), abPick('b', S('+1 to'))]
+        : [ddPick({ key: 'lufeat', label: S('Feat'), value: ch.asi.feat, rows: feats.map(f => ({ v: f, label: L(f), facts: first(FT[f]), text: FT[f] || '' })),
+          onpick: v => { ch.asi.feat = v; draw(); } })]));
+      const tx = ch.asi.kind === 'feat' ? FT[ch.asi.feat] || '' : '';
+      ftext.classList.toggle('hide', !tx);
+      ftext.replaceChildren(h('summary', { class: 'dim small' }, S('What {0} does', L(ch.asi.feat || ''))), h('div', { class: 'dim small ptxt' }, tx));
     };
-    const ftext = h('div', { class: 'dim small ptxt' });
+    const ftext = h('details', { class: 'more' });     // (the picked feat's text: folded, the list's pane tells it too)
     const seg = h('span', { class: 'seg' }, ...[['+2', S('+2 to one score')], ['+1+1', S('+1 to two scores')], ...(feats.length ? [['feat', S('A feat')]] : [])].map(([k, w]) =>
       h('button', { class: ch.asi.kind === k ? 'on' : '', onclick: e => { ch.asi.kind = k; if (k === 'feat' && !ch.asi.feat) ch.asi.feat = feats[0]; [...seg.children].forEach(x => x.classList.toggle('on', x === e.currentTarget)); draw(); } }, w)));
     draw();
     parts.push(h('div', { class: 'card' }, h('div', { class: 'title' }, S('Ability Score Improvement')), seg, body, ftext));
   }
-  if (plan.skills) parts.push(picker(S('Skills'), plan.skills.from, plan.skills.count, ch.skills, L));
-  if (plan.tools && plan.tools.count) parts.push(picker(S('Tools'), plan.tools.from, plan.tools.count, ch.tools, L));
-  if (plan.expertise) parts.push(picker(S('Expertise'), plan.expertise.from, plan.expertise.count, ch.expertise, L));
-  for (const g of plan.options || []) parts.push(picker(L(g.name), g.pool, g.count, ch.options[g.key], L));
-  for (const [k, g] of Object.entries(plan.subclass_grants || {})) if (g && g.from) parts.push(picker(L(k), g.from, g.count, ch.grants[k], L));
+  const TX = n => (plan.texts || {})[n] || '';      // (each row's rules text behind its ⓘ)
+  if (plan.skills) parts.push(picker(S('Skills'), plan.skills.from, plan.skills.count, ch.skills, L, TX));
+  if (plan.tools && plan.tools.count) parts.push(picker(S('Tools'), plan.tools.from, plan.tools.count, ch.tools, L, TX));
+  if (plan.expertise) parts.push(picker(S('Expertise'), plan.expertise.from, plan.expertise.count, ch.expertise, L, TX));
+  for (const g of plan.options || []) parts.push(picker(L(g.name), g.pool, g.count, ch.options[g.key], L, TX));
+  for (const [k, g] of Object.entries(plan.subclass_grants || {})) if (g && g.from) parts.push(picker(L(k), g.from, g.count, ch.grants[k], L, TX));
   const rowsOf = names => names.map(n => (plan.spell_rows || {})[n] || { name: n, label: L(n), level: 1, school: '', time: '', range: '', text: '' });
   const levelsOf = rows => [...new Set(rows.map(s => s.level))].sort((a, b) => a - b);
   if (sp.cantrips) { const rows = rowsOf(sp.cantrip_pool || []); parts.push(spellBlock(S('Cantrips'), rows, sp.cantrips, ch.cantrips, [0])); }

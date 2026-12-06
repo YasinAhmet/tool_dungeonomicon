@@ -4372,9 +4372,7 @@ function renderSheet() {
   const head = [
     h('div', { class: 'head' }, h('span', { class: 'nm' }, c.name),
       h('span', { class: 'dim line', tip: c.line + (c.next_xp ? `\n${c.xp} XP · ${S('next level at {0}', c.next_xp)}` : '') }, c.line),
-      c.level_up ? ibtn('upgrade', S('Level up: choose what the level brings'), () => bgLevelUp(null, '', '', {
-        plan: (cls, sub) => act('level_plan', { class: cls, subclass: sub }, true).then(r => { if (!r) throw new Error('login'); return r.data; }),
-        apply: (cls, choices) => act('level_up', { class: cls, choices }) }), 'acc') : null,
+      c.level_up ? ibtn('upgrade', S('Level up: choose what the level brings'), () => lvLevelUp(LEVEL_IO), 'acc') : null,
       h('span', { class: 'grow' }),
       ST.battle && ST.battle.actions && !NARROW.matches ? null : advSeg()),     // (the action bar beside it has the same switch)
     // the hit points; changing them (the amount, damage, heal, temporary) and the rests: on the row's hover
