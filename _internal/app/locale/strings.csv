@@ -2591,7 +2591,7 @@ difficult terrain,difficult terrain,zorlu arazi
 light {0} ft,light {0} ft,
 Take it off the quick bar,Take it off the quick bar,
 Pin to the quick bar above the map,Pin to the quick bar above the map,
-Every map symbol; the props are in the drawer (🧰). Right-click any of them to pin it here.,Every map symbol; the props are in the drawer (🧰). Right-click any of them to pin it here.,
+Every map symbol; the props are in the drawer (📦). Right-click any of them to pin it here.,Every map symbol; the props are in the drawer (📦). Right-click any of them to pin it here.,
 Back to the usual quick bar,Back to the usual quick bar,
 "Click it and then a tile, or drag it onto the map. Right-click: the quick bar.","Click it and then a tile, or drag it onto the map. Right-click: the quick bar.",
 Place it (then click a tile),Place it (then click a tile),
@@ -3458,7 +3458,7 @@ Players add their own meals to the group from the portal's World map.,Players ad
 LATELY,LATELY,SON OLANLAR
 Not on the map yet: pick 🚩 and click where they are.,Not on the map yet: pick 🚩 and click where they are.,Henüz haritada değil: 🚩 seçip bulundukları yere tıkla.
 "🧭 Heading on: {0} mi, about {1} at a {2} pace","🧭 Heading on: {0} mi, about {1} at a {2} pace","🧭 Yol: {0} mil, {2} tempoda yaklaşık {1}"
-No route: pick 🧭 and click the way.,No route: pick 🧭 and click the way.,Rota yok: 🧭 seçip yolu tıkla.
+No route: pick ⤳ and click the way.,No route: pick ⤳ and click the way.,Rota yok: ⤳ seçip yolu tıkla.
 ➜ group,➜ group,➜ gruba
 Not enough food: {0} went hungry today.,Not enough food: {0} went hungry today.,Yiyecek yetmedi: bugün {0} kişi aç kaldı.
 Clear route,Clear route,Rotayı sil
@@ -3538,7 +3538,7 @@ Unrolling the parchment…,Unrolling the parchment…,Parşömen açılıyor…
 Drawing the map…,Drawing the map…,Harita çiziliyor…
 Edit the name,Edit the name,Adı düzenle
 A name on the map,A name on the map,Haritada bir ad
-🧭 Add to the route,🧭 Add to the route,🧭 Rotaya ekle
+⤳ Add to the route,⤳ Add to the route,⤳ Rotaya ekle
 {0} {1} here…,{0} {1} here…,{0} Buraya {1}…
 What the 🏰 tool places,What the 🏰 tool places,🏰 aracının yerleştirdiği
 "The players see the map as it is now (land, marks and names). The party, its route, pings and food always show live.","The players see the map as it is now (land, marks and names). The party, its route, pings and food always show live.","Oyuncular haritayı şu anki hâliyle görür (kara, işaretler ve adlar). Grup, rotası, işaretlemeler ve yiyecek her zaman canlı görünür."
@@ -6150,7 +6150,7 @@ Title,Title,Başlık
 📝 A DM note here…,📝 A DM note here…,📝 Buraya bir DM notu…
 🕑 {0} · Day {1},🕑 {0} · Day {1},🕑 {0} · Gün {1}
 "🛣 Roads: along the roads and paths where they help · Any way: straight across, as the land allows · 🚫 Off-road: away from the roads, unseen (slower: the long way round)","🛣 Roads: along the roads and paths where they help · Any way: straight across, as the land allows · 🚫 Off-road: away from the roads, unseen (slower: the long way round)","🛣 Yollar: işe yaradığı yerde yollar ve patikalar boyunca · Her yoldan: arazinin izin verdiği kadar dümdüz · 🚫 Yol dışı: yollardan uzakta, görünmeden (daha yavaş: uzun yoldan)"
-🥾 On foot,🥾 On foot,🥾 Yaya
+👣 On foot,👣 On foot,👣 Yaya
 🐎 Horseback,🐎 Horseback,🐎 Atlı
 🛒 Wagon,🛒 Wagon,🛒 Araba
 ⛵ Ship,⛵ Ship,⛵ Gemi
@@ -6185,3 +6185,99 @@ What {0} does,What {0} does,{0} ne yapar
 Search {0},Search {0},{0} ara
 The hit die is rolled when you level up.,The hit die is rolled when you level up.,Can zarı seviye atladığında atılır.
 Checking…,Checking…,Bakılıyor…
+Add to map,Add to map,Haritaya ekle
+Arrange the windows: the ready-made layouts and your own,Arrange the windows: the ready-made layouts and your own,Pencereleri düzenle: hazır düzenler ve kendi düzenlerin
+"Before the session - rules, homebrew, creatures, encounters, maps: the Library in the middle with the Battle and World maps as tabs behind it, the Inspector on the right. Party and Network slide out from the rail at the left.","Before the session - rules, homebrew, creatures, encounters, maps: the Library in the middle with the Battle and World maps as tabs behind it, the Inspector on the right. Party and Network slide out from the rail at the left.","Oyundan önce - kurallar, kendi yaptıkların, yaratıklar, karşılaşmalar, haritalar: Kütüphane ortada, Savaş ve Dünya haritaları arkasında sekme, Denetçi sağda. Grup ve Ağ soldaki şeritten kayarak açılır."
+"Between fights - travel, talk, explore: the World map in the middle with the Party beside it (its notes, inventory and who is here) and the Inspector on the right; the Battle map a tab behind the World map. Library and Network slide out from the rail at the left; Enter opens the log, chat and dice.","Between fights - travel, talk, explore: the World map in the middle with the Party beside it (its notes, inventory and who is here) and the Inspector on the right; the Battle map a tab behind the World map. Library and Network slide out from the rail at the left; Enter opens the log, chat and dice.","Savaşlar arasında - yolculuk, sohbet, keşif: Dünya haritası ortada, yanında Grup (notları, eşyaları, kimlerin burada olduğu), sağda Denetçi; Savaş haritası Dünya haritasının arkasında bir sekme. Kütüphane ve Ağ soldaki şeritten kayarak açılır; Enter kaydı, sohbeti ve zarları açar."
+"Run the game: the Battle map fills the window with the Inspector beside it (it steps aside when nothing is picked), the World map a tab behind it. Party, Library and Network slide out from the rail at the left; Enter opens the log, chat and dice over the map.","Run the game: the Battle map fills the window with the Inspector beside it (it steps aside when nothing is picked), the World map a tab behind it. Party, Library and Network slide out from the rail at the left; Enter opens the log, chat and dice over the map.","Oyunu yönet: Savaş haritası pencereyi doldurur, yanında Denetçi (bir şey seçili değilken çekilir), arkasında sekme olarak Dünya haritası. Grup, Kütüphane ve Ağ soldaki şeritten kayarak açılır; Enter kaydı, sohbeti ve zarları haritanın üstünde açar."
+"Run the lobbies: the Battle map in the middle shows the lobby picked in the Battlegrounds window on its right (lobbies, players, the opposition to check before confirming); the Inspector on its left steps aside when nothing is picked. Players, Library and Network (their links, the sound) slide out from the rail at the left.","Run the lobbies: the Battle map in the middle shows the lobby picked in the Battlegrounds window on its right (lobbies, players, the opposition to check before confirming); the Inspector on its left steps aside when nothing is picked. Players, Library and Network (their links, the sound) slide out from the rail at the left.","Lobileri yönet: ortadaki Savaş haritası, sağdaki Savaş Alanları penceresinde seçilen lobiyi gösterir (lobiler, oyuncular, onaylamadan önce bakılacak rakipler); soldaki Denetçi bir şey seçili değilken çekilir. Oyuncular, Kütüphane ve Ağ (bağlantıları, ses) soldaki şeritten kayarak açılır."
+"Watch the fight: the Battle map fills the window with the Inspector beside it (it steps aside when nothing is picked); Lobbies, Players, Library and Network slide out from the rail at the left.","Watch the fight: the Battle map fills the window with the Inspector beside it (it steps aside when nothing is picked); Lobbies, Players, Library and Network slide out from the rail at the left.","Savaşı izle: Savaş haritası pencereyi doldurur, yanında Denetçi (bir şey seçili değilken çekilir); Lobiler, Oyuncular, Kütüphane ve Ağ soldaki şeritten kayarak açılır."
+DM note,DM note,DM notu
+Doors where rooms touch,Doors where rooms touch,Odaların birleştiği yere kapı
+Draw,Draw,Çiz
+Erase,Erase,Sil
+Features,Features,Özellikler
+Full cover,Full cover,Tam siper
+Ground,Ground,Zemin
+Keep it open beside the map,Keep it open beside the map,Haritanın yanında açık tut
+Let it wait at the edge,Let it wait at the edge,Kenarda beklesin
+Lobbies,Lobbies,Lobiler
+Lower,Lower,Alçalt
+My notes,My notes,Notlarım
+Only drawn,Only drawn,Yalnızca çizgi
+Ping,Ping,İşaret
+Raise,Raise,Yükselt
+Realm,Realm,Ülke
+Route,Route,Rota
+Shared world,Shared world,Ortak dünya
+Sheer,Sheer,Dik kaya
+Slope,Slope,Yamaç
+Smooth,Smooth,Yumuşat
+Steep,Steep,Sarp
+"The log, the chat and the dice over the map (Enter)","The log, the chat and the dice over the map (Enter)","Haritanın üstünde kayıt, sohbet ve zarlar (Enter)"
+"The windows on the rail at the left, in their order","The windows on the rail at the left, in their order","Soldaki şeritteki pencereler, sırasıyla"
+Walls,Walls,Duvarlar
+Windows,Windows,Pencereler
+type to search,type to search,aramak için yaz
+⤳ {0} mi · about {1},⤳ {0} mi · about {1},⤳ {0} mil · yaklaşık {1}
+👤 Own character,👤 Own character,👤 Kendi karakteri
+Midnight and Gold,Midnight and Gold,Gece ve Altın
+Vellum,Vellum,Parşömen Kâğıdı
+Deep Sea,Deep Sea,Derin Deniz
+Frostfell,Frostfell,Buz Diyarı
+Elven Grove,Elven Grove,Elf Korusu
+Arcane Violet,Arcane Violet,Büyülü Mor
+Feywild Bloom,Feywild Bloom,Peri Çiçeği
+Dragonfire,Dragonfire,Ejder Ateşi
+Dressed for,Dressed for,Kıyafeti
+Flip,Flip,Çevir
+Key: {0},Key: {0},Tuş: {0}
+Remove these {0},Remove these {0},Bu {0} şeyi kaldır
+Roofs and sails,Roofs and sails,Çatılar ve yelkenler
+"Move: drag marks, names, lines and the party · Shift+click or Shift+drag: pick several · Alt+drag: a copy · double-click: edit · Del: remove · H: flip · Ctrl+D, Ctrl+C, Ctrl+V: copies · drag empty map: pan","Move: drag marks, names, lines and the party · Shift+click or Shift+drag: pick several · Alt+drag: a copy · double-click: edit · Del: remove · H: flip · Ctrl+D, Ctrl+C, Ctrl+V: copies · drag empty map: pan","Taşı: işaretleri, adları, çizgileri ve grubu sürükle · Shift+tık ya da Shift+sürükle: birden çok seç · Alt+sürükle: kopyası · çift tık: düzenle · Del: kaldır · H: çevir · Ctrl+D, Ctrl+C, Ctrl+V: kopyalar · boş haritayı sürükle: kaydır"
+"Set mountain ranges, hills, woods and trees over the land, around what is on the map already? (Ctrl+Z takes it back)","Set mountain ranges, hills, woods and trees over the land, around what is on the map already? (Ctrl+Z takes it back)","Haritada zaten olanların çevresine, karaya sıradağlar, tepeler, ormanlar ve ağaçlar yerleştirilsin mi? (Ctrl+Z geri alır)"
+"Stamp a picture: painted mountains, woods, towns and ships, or top-down houses, castles, trees, boulders, piers, boats, fields (click: one · drag: a row along the way, or scatter them under the brush · Q / E: turn · H: flip · Alt+click: take the stamp under the mouse · 🎲: any of the group)","Stamp a picture: painted mountains, woods, towns and ships, or top-down houses, castles, trees, boulders, piers, boats, fields (click: one · drag: a row along the way, or scatter them under the brush · Q / E: turn · H: flip · Alt+click: take the stamp under the mouse · 🎲: any of the group)","Resim bas: boyalı dağlar, ormanlar, kasabalar ve gemiler ya da tepeden evler, kaleler, ağaçlar, kayalar, iskeleler, tekneler, tarlalar (tık: bir tane · sürükle: yol boyunca sıra ya da fırçanın altına serp · Q / E: döndür · H: çevir · Alt+tık: farenin altındaki damgayı al · 🎲: gruptan herhangi biri)"
+"Swap the map's older stamps for the Atlas's (they take their colours from the look and the land), keeping where they are and how much ground they cover? (Ctrl+Z takes it back)","Swap the map's older stamps for the Atlas's (they take their colours from the look and the land), keeping where they are and how much ground they cover? (Ctrl+Z takes it back)",Haritanın eski damgaları Atlas'ınkilerle değiştirilsin mi (renklerini görünümden ve araziden alırlar)? Yerleri ve kapladıkları alan aynı kalır. (Ctrl+Z geri alır)
+"The colour of new stamps' roofs, flags and sails","The colour of new stamps' roofs, flags and sails","Yeni damgaların çatı, bayrak ve yelken rengi"
+The land it stands on,The land it stands on,Üstünde durduğu arazi
+Their own colours,Their own colours,Kendi renkleri
+"What new stamps are dressed for: the ground they stand on (its turf, its leaves, its snow), or always the same","What new stamps are dressed for: the ground they stand on (its turf, its leaves, its snow), or always the same","Yeni damgaların neye göre giyineceği: üstünde durdukları zemin (çimi, yaprağı, karı) ya da hep aynısı"
+"wheel: zoom · right-drag or Space+drag: pan · F: the whole map · C: the party · Ctrl+Z / Ctrl+Y: undo, redo","wheel: zoom · right-drag or Space+drag: pan · F: the whole map · C: the party · Ctrl+Z / Ctrl+Y: undo, redo","tekerlek: yakınlaş · sağ tuşla ya da Boşluk+sürükle: kaydır · F: bütün harita · C: grup · Ctrl+Z / Ctrl+Y: geri al, yinele"
+🖌 Older stamps to the Atlas,🖌 Older stamps to the Atlas,🖌 Eski damgaları Atlas'a çevir
+Every stamp here is up to date.,Every stamp here is up to date.,Buradaki bütün damgalar güncel.
+Autumn,Autumn,Sonbahar
+Black,Black,Siyah
+Blue,Blue,Mavi
+Desert,Desert,Çöl
+Dry land,Dry land,Kurak arazi
+Green land,Green land,Yeşil arazi
+Red,Red,Kırmızı
+Slate,Slate,Arduvaz
+Under snow,Under snow,Kar altında
+White,White,Beyaz
+about {0},about {0},yaklaşık {0}
+Show this place to everyone,Show this place to everyone,Bu yeri herkese göster
+A tap on a named place: how far it is.,A tap on a named place: how far it is.,Adı olan bir yere dokun: ne kadar uzakta.
+The party is here,The party is here,Grup burada
+about {0} of a day,about {0} of a day,bir günün yaklaşık {0} kadarı
+This spot,This spot,Bu nokta
+In a straight line; the road may be longer.,In a straight line; the road may be longer.,Kuş uçuşu; yol daha uzun olabilir.
+{0} mi from the party,{0} mi from the party,gruba {0} mil
+Atlas: farms and fields,Atlas: farms and fields,Atlas: çiftlikler ve tarlalar
+Atlas: mountains and hills,Atlas: mountains and hills,Atlas: dağlar ve tepeler
+Atlas: woods,Atlas: woods,Atlas: ormanlar
+Atlas: ground,Atlas: ground,Atlas: zemin
+Plan: streets and squares,Plan: streets and squares,Plan: sokaklar ve meydanlar
+Atlas: castles and towers,Atlas: castles and towers,Atlas: kaleler ve kuleler
+Atlas: places,Atlas: places,Atlas: yerler
+Plan: great buildings,Plan: great buildings,Plan: büyük yapılar
+Plan: walls and gates,Plan: walls and gates,Plan: surlar ve kapılar
+Atlas: cliffs and rocks,Atlas: cliffs and rocks,Atlas: yarlar ve kayalar
+Atlas: trees,Atlas: trees,Atlas: ağaçlar
+Atlas: houses,Atlas: houses,Atlas: evler
+Atlas: decoration,Atlas: decoration,Atlas: süsler
+Atlas: villages and towns,Atlas: villages and towns,Atlas: köyler ve kasabalar
+Atlas: sea,Atlas: sea,Atlas: deniz
+Plan: houses,Plan: houses,Plan: evler
+Plan: harbour,Plan: harbour,Plan: liman
+Plan: yards and green,Plan: yards and green,Plan: avlular ve yeşillik

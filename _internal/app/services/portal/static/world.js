@@ -1,11 +1,13 @@
 // The world map on the player page: the parchment the DM painted and sent (its towns and names), the party on it -
 // where it is, the trail behind it, the route ahead - and the group's food: the meals it carries, what a day costs,
 // and the food in each character's pack ("Add meal to group" moves one of yours into the group's food). A tap on the
-// map pings it for everyone (the DM's editor too). Drawn like the editor's World map (app/ui/panels/world/art.py).
+// map pings it for everyone (the DM's editor too), a tap on a named place tells how far it is; drag, wheel, pinch, double
+// tap and keys move the view. The stamps come as one picture with each drawn as it looks on its own land (map.sheet,
+// services/world/adapt.py): this page only copies them. Drawn like the editor's World map (app/ui/panels/world/art.py).
 // Loaded after portal.js and uses its helpers (S, h, btn, act, $, store, ST, UI, tip).
 'use strict';
 const WM = { cam: null, img: null, imgV: 0, pings: [], raf: 0, mode: store('mapmode') || '', lastStatus: null, ptrs: new Map(),
-  drag: null, built: false, hover: null, glide: null };       // glide: the party's banner travelling to where the DM moved it
+  drag: null, built: false, hover: null, glide: null, zoom: null, fling: null, over: null, pick: null, places: null };       // glide: the party's banner travelling to where the DM moved it
 let W_INK = '#3a281a', W_SEA_INK = '#2e4250', W_PAPER = 'rgba(236,222,184,', W_RED = '#a02a1e', W_ROUTE = '#462e1e';   // (wLook sets them)
 const W_PARTY = '#b02e22';
 const W_INKS = {   // a look's own inks and paper (art.py PALETTES): the ink look's black and white; '': every other look's
@@ -33,7 +35,7 @@ const W_PING_LIFE = 1.6;
 const W_LINES = {
   road: [['rgba(236,222,184,.59)', 3.6], ['#3a281a', 1.6]],
   path: [['rgba(58,40,26,.92)', 1.4, [2.6, 1.8]]],
-  river: [['rgba(236,222,184,.47)', 3.8], ['rgba(52,86,108,.92)', 2.0]],
+  river: [['rgba(236,222,184,.43)', 3.4], ['rgb(66,88,96)', 2.3], ['rgb(133,165,168)', 1.25]],
   border: [['rgba(150,40,28,.18)', 6.0], ['rgba(150,40,28,.86)', 1.5, [4.0, 1.6, 1.0, 1.6]]],
   guide: [['rgba(58,40,26,.47)', 0.7, [6.0, 4.0]]],
   wall: [['#3a281a', 3.0], ['#3a281a', 5.6, [0.3, 1.0]]],
@@ -101,21 +103,29 @@ function buildWorld() {
   const pane = $('map');
   const body = h('div', { id: 'worldbody', class: 'hide' },
     h('div', { id: 'worldwrap' }, h('canvas', { id: 'wboard' }),
-      h('div', { class: 'wzoom' }, h('button', { class: 'sm', id: 'wzout' }, '−'), h('button', { class: 'sm', id: 'wzin' }, '+'),
-        h('button', { class: 'sm', id: 'wzfit' }, '⤢')),
-      h('div', { id: 'wempty', class: 'hide' })),
+      h('div', { class: 'wzoom' }, h('button', { class: 'sm', id: 'wzin' }, '+'), h('button', { class: 'sm', id: 'wzout' }, '−'),
+        h('button', { class: 'sm', id: 'wzfit' }, '⤢'), h('button', { class: 'sm', id: 'wzparty' }, '⚑')),
+      h('div', { id: 'whint' }), h('div', { id: 'wcard', class: 'hide' }), h('div', { id: 'wempty', class: 'hide' })),
     h('aside', { id: 'worldside' }));
   pane.querySelector('.mapbody').after(body);
-  $('wzin').onclick = () => wZoom(1.3);
-  $('wzout').onclick = () => wZoom(1 / 1.3);
-  $('wzfit').onclick = () => { WM.cam = null; drawWorld(); };
+  $('wzin').onclick = () => wZoom(1.6);
+  $('wzout').onclick = () => wZoom(1 / 1.6);
+  $('wzfit').onclick = () => wFlyTo(null);
+  $('wzparty').onclick = () => wFind();
   const cv = $('wboard');
+  cv.tabIndex = 0;
   cv.addEventListener('pointerdown', wDown);
   cv.addEventListener('pointermove', wMove);
   cv.addEventListener('pointerup', wUp);
-  cv.addEventListener('pointercancel', e => { WM.ptrs.delete(e.pointerId); WM.drag = null; });
-  cv.addEventListener('pointerleave', () => { WM.hover = null; drawWorld(); });
-  cv.addEventListener('wheel', e => { e.preventDefault(); const r = cv.getBoundingClientRect(); wZoom(Math.pow(1.0015, -e.deltaY), [e.clientX - r.left, e.clientY - r.top]); }, { passive: false });
+  cv.addEventListener('pointercancel', e => { WM.ptrs.delete(e.pointerId); WM.drag = null; clearTimeout(WM.held); });
+  cv.addEventListener('pointerleave', () => { WM.hover = null; wHover(); });
+  cv.addEventListener('contextmenu', e => { e.preventDefault(); wCard(wSpot(wPoint(e))); });
+  cv.addEventListener('keydown', wKey);
+  cv.addEventListener('wheel', e => {
+    e.preventDefault();
+    const px = e.deltaY * (e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 400 : 1);
+    wZoom(Math.pow(e.ctrlKey ? 1.01 : 1.0018, -Math.max(-400, Math.min(400, px))), wPoint(e));
+  }, { passive: false });
   window.addEventListener('resize', () => { if (mapMode() === 'world') drawWorld(); });
 }
 
@@ -142,19 +152,28 @@ function renderWorld() {
   const W = ST.world, m = W.map;
   $('bname').textContent = m ? m.name : S('World map');
   $('round').textContent = S('Day {0}', W.food.day);
-  const mapKey = m ? m.id + '_' + m.v + '_' + vq() : '';      // (another picture quality: fetched again at that size)
-  if (m && WM.mapId !== m.id) { WM.mapId = m.id; WM.cam = null; WM.shown = null; WM.glide = null; }   // the DM opened another map
+  const mapKey = m ? m.img + vq() : '';      // (another picture quality: fetched again at that size)
+  if (m && WM.mapId !== m.id) { WM.mapId = m.id; WM.cam = null; WM.shown = null; WM.glide = WM.zoom = WM.fling = null; wCard(null); }   // the DM opened another map
   if (m && WM.imgV !== mapKey) {                          // a new version of the map: its picture once (kept by the browser)
     WM.imgV = mapKey;
     const img = new Image();
     img.onload = () => { WM.img = img; drawWorld(); };
     img.src = m.img + '?q=' + vq() + '&k=' + encodeURIComponent(KEY);
   }
-  if (!m) { WM.img = null; WM.imgV = 0; }
+  const sheetKey = m && m.sheet ? m.sheet.img + vq() : '';
+  if (sheetKey && WM.sheetV !== sheetKey) {               // the stamps' picture (while a new one comes, the old one stays)
+    WM.sheetV = sheetKey;
+    const img = new Image(), sheet = m.sheet;
+    img.onload = () => { if (WM.sheetV === sheetKey) { WM.sheet = { img, w: sheet.w, h: sheet.h, r: sheet.r, key: sheetKey }; drawWorld(); } };
+    img.src = m.sheet.img + '?q=' + vq() + '&k=' + encodeURIComponent(KEY);
+  }
+  if (!m) { WM.img = WM.sheet = null; WM.imgV = WM.sheetV = 0; }
   const empty = $('wempty');
   empty.classList.toggle('hide', !!m);
   empty.textContent = W.hidden ? S('The DM keeps the world map hidden.') : S("The DM hasn't shared a map yet.");
-  for (const [id, words] of [['wzin', S('Zoom in (wheel)')], ['wzout', S('Zoom out (wheel)')], ['wzfit', S('Fit the whole map')]]) $(id).title = words;
+  for (const [id, words] of [['wzin', S('Zoom in (wheel)') + ' · +'], ['wzout', S('Zoom out (wheel)') + ' · −'], ['wzfit', S('Fit the whole map') + ' · 0'],
+    ['wzparty', S('Find the party') + ' · P']]) { $(id).title = words; $(id).setAttribute('aria-label', words); }
+  $('wzparty').classList.toggle('hide', !W.party.pos || !m);
   const to = W.party.pos, leg = W.party.leg;
   if (to && WM.shown && (to[0] !== WM.shown[0] || to[1] !== WM.shown[1]) && !CALM.matches) {
     // along the way the party went (the roads; back the same way when the DM took the move back), else straight
@@ -162,10 +181,10 @@ function renderWorld() {
     const pts = fresh ? leg.pts.map(p => p.slice()) : [WM.glide ? wPartyAt() || WM.shown : WM.shown, to];
     if (WM.glide && fresh) pts[0] = wPartyAt() || pts[0];
     WM.glide = { pts, back: !!(fresh && leg.back), t0: performance.now() / 1000, dur: wGlideTime(pts) };
-    if (!WM.raf) WM.raf = requestAnimationFrame(wFrame);
   }
   if (leg) WM.legN = leg.n;
   WM.shown = to;
+  if (WM.pick) wCard(WM.pick);                             // (its distances from where the party is now)
   keepFocus($('worldside'), renderWorldSide);
   drawWorld();
 }
@@ -211,10 +230,10 @@ function renderWorldSide() {
   // one line for where the party is (the way ahead on hover), one for its food (the sums on hover); each one's own
   // food and the food's story folded away
   const route = W.route.miles ? S('🧭 {0} mi to go, about {1} at a {2} pace', Math.round(W.route.miles), wDays(W.route.days), W.pace) : '';
-  const ping = touch() ? S('Tap the map to ping a place for everyone.') : S('Click the map to ping a place for everyone.');
+  const ping = (touch() ? S('Tap the map to ping a place for everyone.') : S('Click the map to ping a place for everyone.'))
+    + '\n' + S('A tap on a named place: how far it is.');
   const parts = [h('div', { class: 'wline', tip: [where, route, ping].filter(Boolean).join('\n') }, h('span', { class: 'wwhere grow' }, where),
-    route ? h('span', { class: 'dim small' }, `🧭 ${Math.round(W.route.miles)} mi`) : null,
-    W.party.pos && W.map ? ibtn('place', S('Find the party') + '\n' + S('Show where the party is'), () => wFind(), 'sm') : null)];
+    route ? h('span', { class: 'dim small' }, `🧭 ${Math.round(W.route.miles)} mi`) : null)];
   const low = f.days_left !== null && f.days_left < 2;
   const bits = [S('Group food'), S('Day {0}', f.day), S('{0} eat each day', f.mouths)];
   if (f.average) bits.push(S('{0} spent a day on average', f.average));
@@ -248,61 +267,212 @@ function wFit(vw, vh) {
   return { z, x: (vw - w * z) / 2, y: (vh - h_ * z) / 2 };
 }
 function wCam() { const wrap = $('worldwrap'); return WM.cam || wFit(wrap.clientWidth, Math.max(200, wrap.clientHeight)); }
+const W_ZMAX = 10;
+function wView() { const wrap = $('worldwrap'); return [wrap.clientWidth, Math.max(200, wrap.clientHeight)]; }
+function wLeast() { const [vw, vh] = wView(); return wFit(vw, vh).z * 0.7; }
+/** The map can't be lost: some of it stays in the middle of the view. */
+function wKeep(c) {
+  const [vw, vh] = wView(), [w, h_] = wSize();
+  c.x = Math.max(vw * 0.35 - w * c.z, Math.min(vw * 0.65, c.x)); c.y = Math.max(vh * 0.35 - h_ * c.z, Math.min(vh * 0.65, c.y));
+  return c;
+}
+/** Closer or further (gliding there), the map point under `at` staying where it is. */
 function wZoom(f, at) {
-  const wrap = $('worldwrap'), c = { ...wCam() };
-  const [ax, ay] = at || [wrap.clientWidth / 2, wrap.clientHeight / 2];
-  const fit = wFit(wrap.clientWidth, Math.max(200, wrap.clientHeight)).z;
-  const nz = Math.max(fit * 0.6, Math.min(10, c.z * f));
-  const mx = (ax - c.x) / c.z, my = (ay - c.y) / c.z;
-  WM.cam = { z: nz, x: ax - mx * nz, y: ay - my * nz };
+  const [vw, vh] = wView(), c = wCam(), [ax, ay] = at || [vw / 2, vh / 2];
+  const to = Math.max(wLeast(), Math.min(W_ZMAX, (WM.zoom ? WM.zoom.z : c.z) * f));
+  WM.fling = WM.fly = null;
+  WM.zoom = { z: to, ax, ay, mx: (ax - c.x) / c.z, my: (ay - c.y) / c.z };
+  if (CALM.matches) { WM.cam = wKeep({ z: to, x: ax - WM.zoom.mx * to, y: ay - WM.zoom.my * to }); WM.zoom = null; }
+  drawWorld();
+}
+/** Fly to a view ({z, x, y}; null: the whole map). */
+function wFlyTo(to) {
+  WM.zoom = WM.fling = null;
+  if (CALM.matches) { WM.cam = to; drawWorld(); return; }
+  const [vw, vh] = wView(), end = to || wFit(vw, vh);
+  WM.fly = { from: { ...wCam() }, to: end, fit: !to, t0: performance.now() };
   drawWorld();
 }
 /** Fly the view to the party. */
 function wFind() {
-  const p = ST.world.party.pos, wrap = $('worldwrap');
+  const p = ST.world.party.pos, [vw, vh] = wView();
   if (!p) return;
-  const fit = wFit(wrap.clientWidth, Math.max(200, wrap.clientHeight)).z, z = Math.max(fit * 2.2, wCam().z);
-  WM.cam = { z, x: wrap.clientWidth / 2 - p[0] * z, y: wrap.clientHeight / 2 - p[1] * z };
-  drawWorld();
+  const z = Math.max(wFit(vw, vh).z * 2.2, wCam().z);
+  wFlyTo({ z, x: vw / 2 - p[0] * z, y: vh / 2 - p[1] * z });
 }
-function wPoint(e) { const r = $('wboard').getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+/** The view a moment further along what moves it (a zoom, a flick, a flight). True: it moves still. */
+function wStep(now) {
+  const dt = Math.min(50, now - (WM.last || now)); WM.last = now;
+  if (WM.fly) {
+    const f = WM.fly, t = Math.min(1, (now - f.t0) / 420), e = 1 - Math.pow(1 - t, 3), [vw, vh] = wView();
+    const mid = c => [(vw / 2 - c.x) / c.z, (vh / 2 - c.y) / c.z], a = mid(f.from), b = mid(f.to);
+    const z = f.from.z * Math.pow(f.to.z / f.from.z, e), k = Math.abs(f.to.z - f.from.z) < 1e-6 ? e : (1 / f.from.z - 1 / z) / (1 / f.from.z - 1 / f.to.z);
+    WM.cam = { z, x: vw / 2 - (a[0] + (b[0] - a[0]) * k) * z, y: vh / 2 - (a[1] + (b[1] - a[1]) * k) * z };
+    if (t >= 1) { WM.cam = f.fit ? null : f.to; WM.fly = null; }
+  } else if (WM.zoom) {
+    const q = WM.zoom, c = wCam(), left = Math.log(q.z / c.z), z = Math.abs(left) < 0.004 ? q.z : c.z * Math.exp(left * (1 - Math.exp(-dt / 55)));
+    WM.cam = wKeep({ z, x: q.ax - q.mx * z, y: q.ay - q.my * z });
+    if (z === q.z) WM.zoom = null;
+  } else if (WM.fling) {
+    const f = WM.fling, c = wCam(), k = Math.exp(-dt / 260);
+    WM.cam = wKeep({ z: c.z, x: c.x + f.vx * dt, y: c.y + f.vy * dt });
+    f.vx *= k; f.vy *= k;
+    if (Math.hypot(f.vx, f.vy) < 0.02) WM.fling = null;
+  }
+  return !!(WM.fly || WM.zoom || WM.fling);
+}
+const wPoint = e => { const b = $('wboard').getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
+const wAt = p => { const c = wCam(); return [(p[0] - c.x) / c.z, (p[1] - c.y) / c.z]; };
 function wDown(e) {
-  $('wboard').setPointerCapture(e.pointerId);
-  WM.ptrs.set(e.pointerId, wPoint(e));
-  const c = wCam();
-  if (WM.ptrs.size === 2) {                            // two fingers: pinch to zoom
-    const [a, b] = [...WM.ptrs.values()];
-    WM.drag = { pinch: Math.hypot(a[0] - b[0], a[1] - b[1]), cam: { ...c }, mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
-  } else WM.drag = { at: wPoint(e), cam: { ...c }, t: performance.now(), moved: false };
+  if (e.button > 0) return;
+  const cv = $('wboard'), p = wPoint(e);
+  cv.setPointerCapture(e.pointerId);
+  cv.focus({ preventScroll: true });
+  const still = !WM.fling && !WM.zoom && !WM.fly;           // (a press that stops the moving map is no tap)
+  if (WM.fly) WM.cam = { ...wCam() };
+  WM.zoom = WM.fling = WM.fly = null;
+  WM.ptrs.set(e.pointerId, p);
+  clearTimeout(WM.held);
+  if (WM.ptrs.size === 2) wPinch();                        // two fingers: pinch to zoom, and move
+  else {
+    WM.drag = { at: p, cam: { ...wCam() }, t: performance.now(), moved: !still, last: [], touch: e.pointerType === 'touch' };
+    if (WM.drag.touch) WM.held = setTimeout(() => {          // held: what is here
+      if (WM.drag && !WM.drag.moved) { WM.drag.moved = true; buzz(); wCard(wSpot(p)); }
+    }, 480);
+  }
+}
+function wPinch() {
+  const [a, b] = [...WM.ptrs.values()];
+  WM.drag = { pinch: Math.max(1, Math.hypot(a[0] - b[0], a[1] - b[1])), cam: { ...wCam() }, mid: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] };
 }
 function wMove(e) {
   const p = wPoint(e);
-  const c = wCam();
-  WM.hover = [(p[0] - c.x) / c.z, (p[1] - c.y) / c.z];
-  if (!WM.ptrs.has(e.pointerId)) return;
+  WM.hover = p;
+  if (!WM.ptrs.has(e.pointerId)) { wHover(); return; }
   WM.ptrs.set(e.pointerId, p);
   const d = WM.drag;
   if (!d) return;
   if (d.pinch && WM.ptrs.size === 2) {
-    const [a, b] = [...WM.ptrs.values()];
-    const f = Math.hypot(a[0] - b[0], a[1] - b[1]) / d.pinch, nz = Math.max(0.1, Math.min(10, d.cam.z * f));
+    const [a, b] = [...WM.ptrs.values()], z = Math.max(wLeast(), Math.min(W_ZMAX, d.cam.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / d.pinch));
     const mx = (d.mid[0] - d.cam.x) / d.cam.z, my = (d.mid[1] - d.cam.y) / d.cam.z, mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
-    WM.cam = { z: nz, x: mid[0] - mx * nz, y: mid[1] - my * nz };
+    WM.cam = wKeep({ z, x: mid[0] - mx * z, y: mid[1] - my * z });
   } else if (d.at) {
-    if (Math.hypot(p[0] - d.at[0], p[1] - d.at[1]) > 6) d.moved = true;
-    if (d.moved) WM.cam = { ...d.cam, x: d.cam.x + p[0] - d.at[0], y: d.cam.y + p[1] - d.at[1] };
+    if (!d.moved && Math.hypot(p[0] - d.at[0], p[1] - d.at[1]) > (d.touch ? 9 : 4)) { d.moved = true; clearTimeout(WM.held); $('wboard').classList.add('grab'); }
+    if (!d.moved) return;
+    WM.cam = wKeep({ ...d.cam, x: d.cam.x + p[0] - d.at[0], y: d.cam.y + p[1] - d.at[1] });
+    d.last.push([performance.now(), p]);
+    while (d.last.length > 2 && d.last[d.last.length - 1][0] - d.last[0][0] > 90) d.last.shift();
   }
+  wHover();
   drawWorld();
 }
 function wUp(e) {
-  const d = WM.drag;
+  const d = WM.drag, p = wPoint(e), now = performance.now();
   WM.ptrs.delete(e.pointerId);
-  if (WM.ptrs.size === 0) WM.drag = null;
-  if (d && d.at && !d.moved && !d.pinch && performance.now() - d.t < 600 && ST.world.map) {   // a tap: ping it
-    const c = wCam(), p = wPoint(e), [w, h_] = wSize();
-    const x = (p[0] - c.x) / c.z, y = (p[1] - c.y) / c.z;
-    if (x >= 0 && y >= 0 && x <= w && y <= h_) act('world_ping', { x, y }, true);
+  clearTimeout(WM.held);
+  $('wboard').classList.remove('grab');
+  if (WM.ptrs.size === 1) {                               // a finger lifted off a pinch: the other goes on moving the map
+    WM.drag = { at: [...WM.ptrs.values()][0], cam: { ...wCam() }, t: 0, moved: true, last: [], touch: true };
+    return;
   }
+  if (WM.ptrs.size) return;
+  WM.drag = null;
+  if (!d || !d.at || !ST.world.map) return;
+  if (d.moved) {                                           // let go on the move: it glides on
+    const a = d.last[0], b = d.last[d.last.length - 1];
+    if (a && b && b[0] > a[0] && now - b[0] < 60 && !CALM.matches) {
+      const vx = (b[1][0] - a[1][0]) / (b[0] - a[0]), vy = (b[1][1] - a[1][1]) / (b[0] - a[0]);
+      if (Math.hypot(vx, vy) > 0.25) { WM.fling = { vx, vy }; WM.last = now; }
+    }
+    drawWorld();
+    return;
+  }
+  if (now - d.t > 600) return;
+  const tap = WM.tap;
+  if (tap && now - tap.t < 320 && Math.hypot(tap.p[0] - p[0], tap.p[1] - p[1]) < 28) {      // the second of two: closer
+    clearTimeout(tap.wait); WM.tap = null;
+    wCard(null);
+    wZoom(2.2, p);
+    return;
+  }
+  const spot = wSpot(p);
+  if (spot && spot.name) { WM.tap = { t: now, p }; wCard(spot); return; }        // a named place: how far it is
+  if (WM.pick) { WM.tap = { t: now, p }; wCard(null); return; }                  // (a tap beside an open card closes it)
+  WM.tap = { t: now, p, wait: spot ? setTimeout(() => wPingAt(spot.x, spot.y), 330) : 0 };      // else a ping, unless a second tap comes
+}
+const wPingAt = (x, y) => act('world_ping', { x, y }, true);
+/** The keys, once the map was clicked: arrows, + and −, 0 the whole map, P the party, Esc closes the card. */
+function wKey(e) {
+  if (e.ctrlKey || e.altKey || e.metaKey) return;
+  const go = { ArrowLeft: [1, 0], ArrowRight: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
+  if (go) { const c = wCam(), n = e.shiftKey ? 260 : 90; WM.cam = { ...c }; wFlyTo(wKeep({ z: c.z, x: c.x + go[0] * n, y: c.y + go[1] * n })); }
+  else if (e.key === '+' || e.key === '=') wZoom(1.4);
+  else if (e.key === '-' || e.key === '_') wZoom(1 / 1.4);
+  else if (e.key === '0') wFlyTo(null);
+  else if (e.key === 'p' || e.key === 'P') wFind();
+  else if (e.key === 'Escape' && WM.pick) wCard(null);
+  else return;
+  e.preventDefault(); e.stopPropagation();
+}
+
+// ---------------------------------------------------------------- places: what is under the pointer, and how far it is
+/** The named places of the map, with where their picture and their name lie (map pixels). */
+function wPlaces() {
+  const m = ST.world.map, key = m.id + ':' + m.v;
+  if (WM.places && WM.places.key === key) return WM.places.list;
+  const g = $('wboard').getContext('2d'), list = [];
+  for (const k of m.marks) {
+    if (!k.name || k.kind === 'compass') continue;
+    const s = +k.s || 1, look = !k.q && k.kind === 'art' ? (m.stamps || {})[k.art] : null;
+    const [size, bold] = k.kind === 'art' ? wStampName(k) : [(W_NAME[k.kind] || 10) * s, k.kind === 'capital'];
+    const half = k.q ? k.n[0] : look ? (look[2] || look[0]) * s / 2 : (W_R[k.kind] || 4) * s;
+    const cy = k.y + (k.q ? k.n[1] : look && look[1] === 'b' ? -look[0] * s / 2 : 0);
+    g.font = wFont(size, false, bold);
+    list.push({ id: k.id, name: k.name, x: k.x, y: k.y, r: Math.max(half, 4), cy, x1: k.x + half + 2.5 + g.measureText(k.name).width, up: size * 0.6 });
+  }
+  WM.places = { key, list };
+  return list;
+}
+/** What a point of the page is on the map: {x, y, name?} (null: off the map). */
+function wSpot(p) {
+  if (!ST || !ST.world.map) return null;
+  const [x, y] = wAt(p), [w, h_] = wSize(), pad = 6 / wCam().z;
+  if (x < 0 || y < 0 || x > w || y > h_) return null;
+  let best = null;
+  for (const k of wPlaces()) {
+    const on = Math.hypot(x - k.x, y - k.cy) <= k.r + pad, by = x > k.x && x < k.x1 + pad && Math.abs(y - k.cy) < k.up + pad;
+    const d = Math.hypot(x - k.x, y - k.cy) - (on ? 1000 : 0);
+    if ((on || by) && (!best || d < best.d)) best = { d, k };
+  }
+  return best ? { x: best.k.x, y: best.k.y, cy: best.k.cy, r: best.k.r, name: best.k.name } : { x, y };
+}
+/** How far a point is from the party, in words ('' : the party is nowhere). */
+function wFar(x, y) {
+  const W = ST.world, p = W.party.pos;
+  if (!p || !W.mpp) return '';
+  const miles = Math.hypot(x - p[0], y - p[1]) * W.mpp;
+  return miles < 0.05 ? S('The party is here') : S('{0} mi from the party', miles < 10 ? miles.toFixed(1) : Math.round(miles));
+}
+function wHover() {                                        // the mouse over the map: how far, in the corner; a place under it lit
+  const spot = WM.hover && !WM.drag && !touch() ? wSpot(WM.hover) : null, over = spot && spot.name ? spot : null;
+  $('whint').textContent = spot ? (over ? over.name + ' · ' : '') + wFar(spot.x, spot.y) : '';
+  $('wboard').classList.toggle('over', !!over);
+  if ((over && over.name) !== (WM.over && WM.over.name)) { WM.over = over; drawWorld(); }
+}
+/** The card of a place (or of any spot): its name, how far, how long the way takes, and a ping. null: closed. */
+function wCard(spot) {
+  WM.pick = spot;
+  const el = $('wcard');
+  el.classList.toggle('hide', !spot);
+  if (spot) {
+    const W = ST.world, p = W.party.pos, miles = p ? Math.hypot(spot.x - p[0], spot.y - p[1]) * W.mpp : 0;
+    const days = p && W.pace_miles ? miles / W.pace_miles : 0;
+    morphKids(el, [h('div', { class: 'row' }, h('b', { class: 'grow' }, spot.name || S('This spot')), btn('✕', () => wCard(null), 'sm ghost', S('Close'))),
+      p ? h('div', { class: 'small', tip: S('In a straight line; the road may be longer.') }, wFar(spot.x, spot.y),
+        days >= 0.05 ? h('span', { class: 'dim' }, ' · ' + (days < 0.95 ? S('about {0} of a day', Math.round(days * 100) + '%') : S('about {0}', wDays(Math.round(days * 10) / 10)))) : null) : null,
+      h('div', { class: 'row' }, btn('📍 ' + S('Ping'), () => { wPingAt(spot.x, spot.y); wCard(null); }, 'sm primary', S('Show this place to everyone')))]);
+  }
+  drawWorld();
 }
 
 /** A ping down the live stream ("wping {x, y, who}"): rings rippling out on the map, for a moment. */
@@ -313,14 +483,18 @@ function wping(msg) {
   WM.pings.push(p);
   if (WM.pings.length > 12) WM.pings.shift();
   if (p.uid !== ST?.me?.id) buzz();
-  if (!WM.raf) WM.raf = requestAnimationFrame(wFrame);
+  drawWorld();
 }
+/** Draw the map in the next frame (once, however often it is asked for). */
+function drawWorld() { if (!WM.raf) WM.raf = requestAnimationFrame(wFrame); }
 function wFrame() {
   WM.raf = 0;
-  const now = performance.now() / 1000;
-  WM.pings = WM.pings.filter(p => now - p.at < W_PING_LIFE);
-  drawWorld();
-  if (WM.pings.length || WM.glide) WM.raf = requestAnimationFrame(wFrame);
+  if (!ST || !WM.built || mapMode() !== 'world') { WM.last = 0; return; }
+  const now = performance.now();
+  WM.pings = WM.pings.filter(p => now / 1000 - p.at < W_PING_LIFE);
+  WM.moving = ST.world.map ? wStep(now) : false;
+  wPaint();
+  if (WM.pings.length || WM.glide || WM.moving) drawWorld(); else WM.last = 0;
 }
 
 // ---------------------------------------------------------------- drawing
@@ -362,6 +536,7 @@ function wMarks(g, marks) {                            // marks back to front, t
 function wMark(g, m) {                                 // a mark and its name, s times their size (drawn: sharp at any zoom)
   const { kind, x, y } = m, s = +m.s || 1;
   if (W_NAMES === 'only' && (W_TERRAIN.has(kind) || kind === 'compass')) return;
+  if (m.q) return wSprite(g, m);
   if (W_TERRAIN.has(kind)) return wTerrain(g, m);
   if (kind === 'compass') return wCompass(g, x, y, 24 * s);
   if (kind === 'art') return wStamp(g, m);
@@ -377,6 +552,20 @@ function wMark(g, m) {                                 // a mark and its name, s
   if (s !== 1) { g.save(); g.translate(x, y); g.scale(s, s); g.translate(-x, -y); }
   wSettlement(g, m);
   if (s !== 1) g.restore();
+}
+/** A stamp off the map's sheet (its "q": which picture, how wide and high, turned, how far below its point its middle is). */
+function wSprite(g, m) {
+  const [i, wide, high, turn, down] = m.q, sh = WM.sheet;
+  if (W_NAMES !== 'only' && sh && sh.r[i]) {
+    const [sx, sy, sw, sh_] = sh.r[i], k = sh.img.naturalWidth / sh.w;       // (a slow line gets a smaller sheet)
+    if (turn) { g.save(); g.translate(m.x, m.y); g.rotate(turn * Math.PI / 180); g.drawImage(sh.img, sx * k, sy * k, sw * k, sh_ * k, -wide / 2, down - high / 2, wide, high); g.restore(); }
+    else g.drawImage(sh.img, sx * k, sy * k, sw * k, sh_ * k, m.x - wide / 2, m.y + down - high / 2, wide, high);
+  }
+  if (m.name && W_NAMES !== 'without') {
+    const art = m.kind === 'art', big = m.kind === 'capital' || m.kind === 'city';
+    const [size, bold] = art ? wStampName(m) : [(W_NAME[m.kind] || 10) * (+m.s || 1), m.kind === 'capital'];
+    wName(g, m.name, m.x + m.n[0] + 2.5, m.y + m.n[1] + size * 0.34, size, { bold, spacing: art ? (bold ? 0.03 : 0) : big ? 0.04 : 0 });
+  }
 }
 function wPainted() { const look = (ST.world.map || {}).look; return look === 'painted' || look === 'teal' || look === 'antique'; }   // in colour (render.COLOUR_LOOKS)
 const W_SHADOW = 0.5;
@@ -797,34 +986,55 @@ function wPing(g, p, age, k) {
   wCircle(g, p.x, p.y, 3.2 * k); g.fillStyle = `rgba(250,204,21,${1 - t})`; g.fill(); g.lineWidth = k; g.strokeStyle = '#1e120a'; g.stroke();
   if (p.who && t < 0.85) wText(g, p.who, p.x, p.y - 9 * k, 12 * k, { align: 'center', bold: true, color: `rgba(30,18,10,${1 - t})`, halo: 3 * k, haloA: 0.8 * (1 - t) });
 }
-// The lines, marks and names change only when the DM sends the map again: they are drawn once onto a layer of
-// their own (the whole sheet, up to W_LAYER_MAX canvas pixels a map pixel) and each frame just draws that layer.
-const W_LAYER_MAX = 4;
-function wLayer(map, want) {
-  const key = map.id + ':' + map.v + ':' + (WM.layerVer || 0), lay = WM.layer;
-  if (lay && lay.key === key && lay.scale >= want) return lay;
-  if (lay && lay.key === key && !WM.layerSharp) {         // zoomed in: drawn sharper once the zoom rests
-    clearTimeout(WM.layerWait);
-    WM.layerWait = setTimeout(() => { WM.layerSharp = true; drawWorld(); }, 180);
-    return lay;
-  }
-  WM.layerSharp = false;
-  const scale = Math.max(1, want), cv = document.createElement('canvas');
-  cv.width = Math.ceil(map.w * scale); cv.height = Math.ceil(map.h * scale);
-  const g = cv.getContext('2d');
-  g.scale(scale, scale);
+// The lines, marks and names change only when the DM sends the map again: they are drawn once onto layers of their own -
+// the whole map, just sharp enough to see all of it (`all`), and, closer, the part in view and a margin round it, as sharp
+// as the screen (`near`, drawn again when the view leaves it or a zoom comes to rest) - and each frame just copies them.
+function wReach(m) {                                      // how far round its point a mark and its name may draw
+  const s = +m.s || 1;
+  if (m.kind === 'compass') return 1e9;                      // (its lines cross the whole map)
+  const own = m.q ? Math.hypot(m.q[1], m.q[2]) : m.kind === 'art' ? ((((ST.world.map.stamps || {})[m.art] || [])[0]) || 20) * 2.2 * s : 34 * s;
+  return own + (m.name ? m.name.length * 9 * Math.max(1, s) : 0);
+}
+function wSorted(map) {
+  const key = map.id + ':' + map.v;
+  if (WM.sorted && WM.sorted.key === key) return WM.sorted;
+  const marks = map.marks.slice().sort((a, b) => a.y - b.y), lines = (map.lines || []).filter(l => l.pts && l.pts.length > 1);
+  return (WM.sorted = { key, marks, reach: marks.map(wReach), lines, boxes: lines.map(l => [Math.min(...l.pts.map(p => p[0])) - 6, Math.min(...l.pts.map(p => p[1])) - 6,
+    Math.max(...l.pts.map(p => p[0])) + 6, Math.max(...l.pts.map(p => p[1])) + 6]) });
+}
+function wDrawPart(cv, map, scale, x0, y0, x1, y1) {
+  cv.width = Math.ceil((x1 - x0) * scale); cv.height = Math.ceil((y1 - y0) * scale);
+  const g = cv.getContext('2d'), all = wSorted(map);
+  g.scale(scale, scale); g.translate(-x0, -y0);
+  g.imageSmoothingQuality = 'high';
   wGrid(g, map.grid, map.w, map.h);
-  for (const ln of map.lines || []) if (ln.pts && ln.pts.length > 1) wDrawnLine(g, ln);   // (sent bottom to top)
-  wMarks(g, map.marks.slice().sort((a, b) => a.y - b.y));
+  all.lines.forEach((ln, i) => { const b = all.boxes[i]; if (b[0] < x1 && b[1] < y1 && b[2] > x0 && b[3] > y0) wDrawnLine(g, ln); });   // (sent bottom to top)
+  wMarks(g, all.marks.filter((m, i) => { const q = all.reach[i]; return m.x + q > x0 && m.x - q < x1 && m.y + q > y0 && m.y - q < y1; }));
   for (const lab of map.labels) wLabel(g, lab);
   wScaleBar(g, map.scale_bar, map.w, map.h);
-  WM.layer = { cv, key, scale };
-  return WM.layer;
+  return { cv, scale, x0, y0, x1, y1 };
 }
-function drawWorld() {
-  if (!ST || !WM.built || mapMode() !== 'world') return;
-  const cv = $('wboard'), wrap = $('worldwrap'), W = ST.world;
-  const vw = wrap.clientWidth, vh = Math.max(200, wrap.clientHeight), dpr = window.devicePixelRatio || 1;
+function wLayers(map, c, vw, vh, dpr) {
+  const key = [map.id, map.v, map.look, WM.layerVer || 0, WM.sheet ? WM.sheet.key : '', dpr].join(':'), L = WM.lay && WM.lay.key === key ? WM.lay : (WM.lay = { key, all: null, near: null });
+  const want = c.z * dpr, whole = Math.min(2.5, Math.max(1, wFit(vw, vh).z * dpr * 1.05));
+  if (!L.all || L.all.want !== whole) L.all = Object.assign(wDrawPart(document.createElement('canvas'), map, whole, 0, 0, map.w, map.h), { want: whole });
+  if (want <= whole * 1.04) return [L.all];
+  const x0 = Math.max(0, -c.x / c.z), y0 = Math.max(0, -c.y / c.z), x1 = Math.min(map.w, (vw - c.x) / c.z), y1 = Math.min(map.h, (vh - c.y) / c.z);
+  if (x1 <= x0 || y1 <= y0) return [L.all];
+  const n = L.near, held = n && n.x0 <= x0 && n.y0 <= y0 && n.x1 >= x1 && n.y1 >= y1, sharp = n && Math.abs(n.scale / want - 1) < 0.01;
+  if (held && sharp) return [n];
+  const zooming = WM.zoom || WM.fly || (WM.drag && WM.drag.pinch) || (n && !sharp && WM.nearZ !== want);
+  WM.nearZ = want;
+  if (zooming) {                                            // sharp again once it rests
+    clearTimeout(WM.layerWait); WM.layerWait = setTimeout(drawWorld, 90);
+    return n ? [L.all, n] : [L.all];
+  }
+  const mx = (x1 - x0) * 0.35, my = (y1 - y0) * 0.35, snap = v => Math.round(v * want) / want;
+  L.near = wDrawPart(n ? n.cv : document.createElement('canvas'), map, want, snap(Math.max(0, x0 - mx)), snap(Math.max(0, y0 - my)), snap(Math.min(map.w, x1 + mx)), snap(Math.min(map.h, y1 + my)));
+  return [L.near];
+}
+function wPaint() {
+  const cv = $('wboard'), W = ST.world, [vw, vh] = wView(), dpr = window.devicePixelRatio || 1;
   if (cv.width !== Math.round(vw * dpr) || cv.height !== Math.round(vh * dpr)) {
     cv.width = Math.round(vw * dpr); cv.height = Math.round(vh * dpr); cv.style.width = vw + 'px'; cv.style.height = vh + 'px';
   }
@@ -838,9 +1048,27 @@ function drawWorld() {
   g.fillStyle = 'rgba(0,0,0,.28)'; g.fillRect(6, 8, w, h_);
   if (WM.img) { g.imageSmoothingQuality = 'high'; g.drawImage(WM.img, 0, 0, w, h_); }
   else { g.fillStyle = '#e1cca0'; g.fillRect(0, 0, w, h_); }
-  const lay = wLayer(W.map, Math.min(W_LAYER_MAX, Math.ceil(c.z * dpr - 0.1)));   // the lines, marks and names: drawn once
-  g.drawImage(lay.cv, 0, 0, w, h_);
+  // (a new version's stamps not here yet: the version before stays until they are)
+  const ready = !W.map.sheet || (WM.sheet && WM.sheet.key === WM.sheetV);
+  if (ready || !WM.shownMap || WM.shownMap.id !== W.map.id) WM.shownMap = W.map;
+  const lays = wLayers(WM.shownMap, c, vw, vh, dpr);
+  lays.forEach((l, i) => {
+    if (i < lays.length - 1) {                               // the whole map's, round the sharper part (never both over each other)
+      const n = lays[i + 1];
+      g.save(); g.beginPath(); g.rect(0, 0, w, h_); g.rect(n.x0, n.y0, n.x1 - n.x0, n.y1 - n.y0); g.clip('evenodd');
+      g.drawImage(l.cv, l.x0, l.y0, l.cv.width / l.scale, l.cv.height / l.scale); g.restore();
+    } else g.drawImage(l.cv, l.x0, l.y0, l.cv.width / l.scale, l.cv.height / l.scale);
+  });
+  for (const [spot, a] of [[WM.over, 0.55], [WM.pick, 1]]) {   // the place under the mouse, the one whose card is open
+    if (!spot) continue;
+    g.setLineDash([]); g.lineWidth = 1.8 * k; g.strokeStyle = `rgba(250,204,21,${a})`;
+    wCircle(g, spot.x, spot.cy ?? spot.y, Math.max(spot.r || 0, 7 * k) + 4 * k); g.stroke();
+  }
   const p = W.party, gl = WM.glide, go = wGlideNow(), at = go ? go[0] : p.pos;
+  if (WM.pick && at && !go) {                             // the straight way to it
+    g.setLineDash([3 * k, 5 * k]); g.lineWidth = 1.6 * k; g.strokeStyle = 'rgba(250,204,21,.9)'; g.lineCap = 'round';
+    wLine(g, [at, [WM.pick.x, WM.pick.y]]); g.setLineDash([]);
+  }
   const trail = !go ? p.trail.concat(p.pos ? [p.pos] : [])
     : gl.back ? p.trail.concat(go[2].slice().reverse())                                   // taken back: it shrinks behind the banner
       : p.trail.slice(0, Math.max(1, p.trail.length - (gl.pts.length - 1))).concat(go[1]);

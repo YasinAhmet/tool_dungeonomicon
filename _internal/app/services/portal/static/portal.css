@@ -1,30 +1,31 @@
-/* The editor's look (app/ui/theme.py) on the player page: three close tones of a paper written on in ink, square, compact.
-   The palettes are theme.py's PALETTES, each light and dark: data-look=<palette>-<light|dark> (portal.js setLook) - keep
-   them alike. :root is parchment-light (theme.py LIGHT). Any element with a data-look takes that palette (the picker's
-   previews).
+/* The editor's look (app/ui/theme.py) on the player page: three close tones of one ground, square, compact.
+   The palettes are the editor's (app/core/palettes.py), each light and dark: data-look=<palette>-<light|dark> (portal.js
+   setLook). Any element with a data-look takes that palette (the picker's previews).
    The fonts are the editor's (app/ui/fonts, sent by the server as /fonts/...). */
 @font-face{font-family:'Alegreya Sans';src:url(/fonts/AlegreyaSans-Regular.ttf);font-weight:400;font-display:swap}
 @font-face{font-family:'Alegreya Sans';src:url(/fonts/AlegreyaSans-Bold.ttf);font-weight:700;font-display:swap}
 @font-face{font-family:'Cinzel';src:url(/fonts/Cinzel-Variable.ttf);font-weight:400 900;font-display:swap}
-:root,[data-look=parchment-light]{--bg:#b09c74;--panel:#c0ae86;--raised:#c8b790;--hover:#b5a279;--border:#917c54;--text:#2f2317;--dim:#564530;--handle:#8a7650;
-  --input:#d6c7a1;--paper:#d6c7a1;--paper-alt:#cdbd96;--paper-hover:#e0d3b0;--paper-down:#baa77d;--ink-dim:#6b583e;--edge:#5e4c33;--spell:#5a3a8c;
-  --accent:#7b4a14;--accent-dim:#7b3b20;--accent-hover:#91482a;--gold:#9a7430;--good:#3f7a24;--bad:#a8301f;--warn:#96580c;--blue:#1f6585;--pink:#9c2a66;
-  --on-accent:#ece0c0;--glass:#c8b790f2;--dock:230px;
-  --font:'Alegreya Sans','Segoe UI',system-ui,sans-serif;--head:'Cinzel','Alegreya Sans','Segoe UI',serif}
-/* parchment-dark: theme.py's DEEP - deep brown, written on in cream */
-[data-look=parchment-dark]{--bg:#2a1f15;--panel:#34271b;--raised:#3d2e20;--hover:#463628;--border:#5c4830;--text:#e2d3ae;--dim:#b09c78;--handle:#6e5b40;
-  --input:#453524;--paper:#453524;--paper-alt:#3e2f20;--paper-hover:#52402b;--paper-down:#30241a;--ink-dim:#a8956f;--edge:#7a6444;--spell:#b79be6;
-  --accent:#d9a253;--accent-dim:#8a3d22;--accent-hover:#a04a2b;--gold:#c09a4a;--good:#86b85c;--bad:#e0705c;--warn:#dba24a;--blue:#6bb0cf;--pink:#d67aa8;
-  --on-accent:#f0e4c4;--glass:#3d2e20f2;color-scheme:dark}
-/* Sea Chart, Ashen Stone, Elven Sage, Feywild Rose (theme.py SEA_/STONE_/SAGE_/ROSE_ LIGHT and DARK) */
-[data-look=sea-light]{--bg:#94a3a8;--panel:#a7b4b8;--raised:#b1bdc0;--hover:#99a7ac;--border:#748288;--text:#15212a;--dim:#3b4850;--handle:#6e7c82;--input:#c3ccce;--paper:#c3ccce;--paper-alt:#b8c2c5;--paper-hover:#d2d9da;--paper-down:#a2afb3;--ink-dim:#545f65;--edge:#435057;--spell:#4a3a8a;--accent:#9a4028;--accent-dim:#1f3d58;--accent-hover:#244767;--gold:#806a30;--good:#2e6a3c;--bad:#a02e26;--warn:#8a5810;--blue:#1a5a86;--pink:#8e2e60;--on-accent:#e4ecee;--glass:#b1bdc0f2;color-scheme:light}
-[data-look=sea-dark]{--bg:#191e1f;--panel:#212729;--raised:#282f32;--hover:#2c3537;--border:#3d494d;--text:#ccd5d7;--dim:#95a8ac;--handle:#465458;--input:#313a3d;--paper:#313a3d;--paper-alt:#2b3336;--paper-hover:#3a4548;--paper-down:#232a2c;--ink-dim:#8da1a5;--edge:#56666c;--spell:#aca2d8;--accent:#d68671;--accent-dim:#2c567c;--accent-hover:#336591;--gold:#c5aa63;--good:#71c184;--bad:#da736c;--warn:#d6a45c;--blue:#6cadda;--pink:#d57caa;--on-accent:#e5eaeb;--glass:#282f32f2;color-scheme:dark}
-[data-look=stone-light]{--bg:#9c9a94;--panel:#adaba5;--raised:#b6b4ae;--hover:#a09e98;--border:#7d7c78;--text:#1f2124;--dim:#444546;--handle:#767672;--input:#c7c5bf;--paper:#c7c5bf;--paper-alt:#bdbbb5;--paper-hover:#d5d4cf;--paper-down:#a9a7a1;--ink-dim:#5b5c5c;--edge:#4c4d4c;--spell:#4c3a80;--accent:#3e4a58;--accent-dim:#5a2a30;--accent-hover:#693138;--gold:#85703a;--good:#3a6a3a;--bad:#9a2a24;--warn:#8a5a10;--blue:#245a7a;--pink:#8a2c5a;--on-accent:#ece6e0;--glass:#b6b4aef2;color-scheme:light}
-[data-look=stone-dark]{--bg:#1f1d19;--panel:#292721;--raised:#312f28;--hover:#37342d;--border:#4c483e;--text:#d7d4cc;--dim:#aca695;--handle:#575347;--input:#3c3a31;--paper:#3c3a31;--paper-alt:#35332c;--paper-hover:#48443b;--paper-down:#2b2a24;--ink-dim:#a59f8d;--edge:#6b6657;--spell:#b1a4d6;--accent:#8ca1ba;--accent-dim:#73363d;--accent-hover:#873f47;--gold:#bea66a;--good:#7bb77b;--bad:#da726c;--warn:#d6a65c;--blue:#71b0d5;--pink:#d57ca7;--on-accent:#ebe9e5;--glass:#312f28f2;color-scheme:dark}
-[data-look=sage-light]{--bg:#9ea58a;--panel:#b0b69b;--raised:#b9bfa4;--hover:#a2a98e;--border:#7e856d;--text:#1e2617;--dim:#444c3a;--handle:#787f68;--input:#c9ceb4;--paper:#c9ceb4;--paper-alt:#bfc4aa;--paper-hover:#d6dac7;--paper-down:#abb197;--ink-dim:#5c6250;--edge:#4c5440;--spell:#543a86;--accent:#3d5a22;--accent-dim:#2f4a28;--accent-hover:#37572f;--gold:#7f6f2a;--good:#2f6a1c;--bad:#9a3020;--warn:#86580c;--blue:#23607a;--pink:#8c2e5e;--on-accent:#e6ead6;--glass:#b9bfa4f2;color-scheme:light}
-[data-look=sage-dark]{--bg:#1e2018;--panel:#282a20;--raised:#303326;--hover:#35392b;--border:#4a4f3b;--text:#d7dbc7;--dim:#adb48d;--handle:#555a44;--input:#3b3f2f;--paper:#3b3f2f;--paper-alt:#343729;--paper-hover:#464a38;--paper-down:#2a2d22;--ink-dim:#a6ae84;--edge:#686f53;--spell:#b4a2d7;--accent:#a2cd7a;--accent-dim:#456d3b;--accent-hover:#518045;--gold:#cab55e;--good:#7bd45e;--bad:#da7b6c;--warn:#d6a85c;--blue:#70b8d6;--pink:#d47ca9;--on-accent:#ebede3;--glass:#303326f2;color-scheme:dark}
-[data-look=rose-light]{--bg:#b49a98;--panel:#c4abaa;--raised:#ccb5b3;--hover:#b89e9c;--border:#927a7a;--text:#2c1a1e;--dim:#554043;--handle:#8b7473;--input:#dbc6c3;--paper:#dbc6c3;--paper-alt:#d2bbb9;--paper-hover:#e4d4d2;--paper-down:#c0a7a5;--ink-dim:#6b5859;--edge:#5d484a;--spell:#52348a;--accent:#7a2a46;--accent-dim:#6a2440;--accent-hover:#7c2a4b;--gold:#8c6a2c;--good:#3a6a32;--bad:#a42a26;--warn:#8e5212;--blue:#2a5a80;--pink:#8c2a6a;--on-accent:#f4e6e8;--glass:#ccb5b3f2;color-scheme:light}
-[data-look=rose-dark]{--bg:#211817;--panel:#2b1f1f;--raised:#342625;--hover:#3a2a29;--border:#513b39;--text:#ddc8c6;--dim:#b88f89;--handle:#5d4341;--input:#402f2d;--paper:#402f2d;--paper-alt:#392928;--paper-hover:#4c3736;--paper-down:#2e2221;--ink-dim:#b28680;--edge:#725350;--spell:#b49fdb;--accent:#d07696;--accent-dim:#7e2b4c;--accent-hover:#933259;--gold:#cca45c;--good:#7fbe74;--bad:#da706c;--warn:#d69b5c;--blue:#75a9d2;--pink:#d77ab7;--on-accent:#eee4e2;--glass:#342625f2;color-scheme:dark}
+/* looks: written by tools/build_looks.py - change them there */
+:root,[data-look=midnight-light]{--bg:#ccd0d8;--panel:#dbdfe7;--raised:#e1e5ee;--hover:#d2d6de;--border:#adb3bf;--text:#1d2026;--dim:#4c5059;--handle:#969ba7;--input:#ecf0f9;--paper:#ecf0f9;--paper-alt:#e6ebf3;--paper-hover:#f4f7fe;--paper-down:#d4d7e0;--ink-dim:#5b6069;--edge:#848994;--spell:#654496;--accent:#2e47a9;--accent-dim:#364fa4;--accent-hover:#445fb5;--gold:#b38830;--good:#026325;--bad:#a1252a;--warn:#794900;--blue:#045a83;--pink:#903165;--on-accent:#f2f6fe;--glass:#e1e5eef2;color-scheme:light}
+[data-look=midnight-dark]{--bg:#111725;--panel:#1a202f;--raised:#212737;--hover:#2d3444;--border:#374059;--text:#e1e6f2;--dim:#9da6bb;--handle:#4c5670;--input:#292f3f;--paper:#292f3f;--paper-alt:#252b3b;--paper-hover:#343b4b;--paper-down:#161c2b;--ink-dim:#99a2b7;--edge:#505a75;--spell:#bf9ff9;--accent:#dbb55d;--accent-dim:#3a4ea1;--accent-hover:#495fb3;--gold:#bf9a4d;--good:#69c178;--bad:#fe8f89;--warn:#e4a051;--blue:#69b7e8;--pink:#f78ec1;--on-accent:#f2f6fe;--glass:#212737f2;color-scheme:dark}
+[data-look=vellum-light]{--bg:#d6d0be;--panel:#e5dfcc;--raised:#ebe5d2;--hover:#dcd6c3;--border:#bbb297;--text:#232016;--dim:#57503c;--handle:#a49b80;--input:#f6f0dd;--paper:#f6f0dd;--paper-alt:#f1ead7;--paper-hover:#fdf7e4;--paper-down:#ddd7c5;--ink-dim:#655e4a;--edge:#91896f;--spell:#654496;--accent:#01585c;--accent-dim:#176266;--accent-hover:#2b7276;--gold:#a98c41;--good:#026325;--bad:#a1252a;--warn:#7a4b02;--blue:#015b85;--pink:#903165;--on-accent:#edf8f9;--glass:#ebe5d2f2;color-scheme:light}
+[data-look=vellum-dark]{--bg:#191713;--panel:#22201c;--raised:#292723;--hover:#363430;--border:#44413a;--text:#e8e6e0;--dim:#a8a69f;--handle:#59564f;--input:#31302b;--paper:#31302b;--paper-alt:#2d2b27;--paper-hover:#3d3b36;--paper-down:#1e1c18;--ink-dim:#a6a39c;--edge:#5e5b53;--spell:#bf9ff9;--accent:#d2b977;--accent-dim:#1f6262;--accent-hover:#317272;--gold:#b29d63;--good:#6ac279;--bad:#ff918b;--warn:#e5a152;--blue:#69b7e8;--pink:#f78ec1;--on-accent:#edf8f8;--glass:#292723f2;color-scheme:dark}
+[data-look=sea-light]{--bg:#c4d4d6;--panel:#d2e2e4;--raised:#d8e9eb;--hover:#c9dadb;--border:#a0b8bb;--text:#162324;--dim:#425456;--handle:#89a1a3;--input:#e3f4f6;--paper:#e3f4f6;--paper-alt:#ddeef0;--paper-hover:#eafbfd;--paper-down:#cbdbdd;--ink-dim:#506365;--edge:#778e91;--spell:#654496;--accent:#045772;--accent-dim:#006078;--accent-hover:#09718c;--gold:#d7735b;--good:#016425;--bad:#a2262b;--warn:#7a4b02;--blue:#015b85;--pink:#903165;--on-accent:#eef8fc;--glass:#d8e9ebf2;color-scheme:light}
+[data-look=sea-dark]{--bg:#021b21;--panel:#0a252b;--raised:#122c32;--hover:#1e393f;--border:#1c4852;--text:#d9e9ed;--dim:#90abb2;--handle:#335e68;--input:#1a343b;--paper:#1a343b;--paper-alt:#153036;--paper-hover:#254046;--paper-down:#062026;--ink-dim:#8ca8af;--edge:#37626d;--spell:#c0a0fa;--accent:#5acdc4;--accent-dim:#066174;--accent-hover:#077288;--gold:#e4896c;--good:#6ac279;--bad:#ff918b;--warn:#e6a253;--blue:#6ab8e9;--pink:#f78ec1;--on-accent:#edf8fb;--glass:#122c32f2;color-scheme:dark}
+[data-look=frost-light]{--bg:#d0d5d9;--panel:#dee3e8;--raised:#e5eaee;--hover:#d6dadf;--border:#b0b7be;--text:#212428;--dim:#4e5358;--handle:#99a0a6;--input:#f0f5f9;--paper:#f0f5f9;--paper-alt:#eaeff4;--paper-hover:#f8fcff;--paper-down:#d7dce0;--ink-dim:#5d6368;--edge:#878e94;--spell:#674798;--accent:#0a5687;--accent-dim:#315c83;--accent-hover:#416c94;--gold:#5a9ab2;--good:#036526;--bad:#a5292d;--warn:#7d4c02;--blue:#005e88;--pink:#933367;--on-accent:#f0f7fe;--glass:#e5eaeef2;color-scheme:light}
+[data-look=frost-dark]{--bg:#192027;--panel:#232a31;--raised:#2a3139;--hover:#373e46;--border:#404c58;--text:#edf6ff;--dim:#a7b3bf;--handle:#56626f;--input:#323a41;--paper:#323a41;--paper-alt:#2e353d;--paper-hover:#3e454d;--paper-down:#1f262d;--ink-dim:#a4b0bc;--edge:#5a6673;--spell:#caaeff;--accent:#8ed1e8;--accent-dim:#2f5f8a;--accent-hover:#3f6f9b;--gold:#76b3c8;--good:#75ce84;--bad:#fea39c;--warn:#f3ae5f;--blue:#76c4f5;--pink:#fe9dcc;--on-accent:#f0f7fe;--glass:#2a3139f2;color-scheme:dark}
+[data-look=sage-light]{--bg:#cdd3c4;--panel:#dbe1d2;--raised:#e2e8d9;--hover:#d2d8ca;--border:#aeb6a1;--text:#1e2218;--dim:#4d5343;--handle:#979f8a;--input:#edf3e4;--paper:#edf3e4;--paper-alt:#e7edde;--paper-hover:#f4faeb;--paper-down:#d4dacb;--ink-dim:#5b6251;--edge:#858d78;--spell:#654496;--accent:#0b5d2a;--accent-dim:#296441;--accent-hover:#397450;--gold:#a08f3c;--good:#016425;--bad:#a2262b;--warn:#7a4b02;--blue:#015b85;--pink:#903165;--on-accent:#f0f8f2;--glass:#e2e8d9f2;color-scheme:light}
+[data-look=sage-dark]{--bg:#0f1a14;--panel:#18241d;--raised:#1f2b24;--hover:#2b3830;--border:#32463b;--text:#dceae2;--dim:#98aba0;--handle:#485c51;--input:#27332c;--paper:#27332c;--paper-alt:#222f28;--paper-hover:#323f37;--paper-down:#142019;--ink-dim:#94a89c;--edge:#4c6155;--spell:#c0a0fa;--accent:#a0c76d;--accent-dim:#266540;--accent-hover:#37754f;--gold:#b1a254;--good:#6ac279;--bad:#ff918b;--warn:#e6a253;--blue:#6ab8e9;--pink:#f78ec1;--on-accent:#f0f8f2;--glass:#1f2b24f2;color-scheme:dark}
+[data-look=arcane-light]{--bg:#d2ced9;--panel:#e0dce7;--raised:#e7e3ee;--hover:#d7d4de;--border:#b5b0bf;--text:#211f26;--dim:#524e5a;--handle:#9e98a7;--input:#f2eef9;--paper:#f2eef9;--paper-alt:#ece8f3;--paper-hover:#f9f5ff;--paper-down:#d9d5e0;--ink-dim:#625d69;--edge:#8b8695;--spell:#654496;--accent:#662faf;--accent-dim:#6335ad;--accent-hover:#7247bf;--gold:#399ba0;--good:#026325;--bad:#a1252a;--warn:#794900;--blue:#045a83;--pink:#903165;--on-accent:#f6f4fd;--glass:#e7e3eef2;color-scheme:light}
+[data-look=arcane-dark]{--bg:#191426;--panel:#221d30;--raised:#292437;--hover:#363045;--border:#433b5b;--text:#e5e2f0;--dim:#a7a2b8;--handle:#595172;--input:#312c40;--paper:#312c40;--paper-alt:#2d283b;--paper-hover:#3c374c;--paper-down:#1e192b;--ink-dim:#a5a0b6;--edge:#5d5576;--spell:#bf9ff9;--accent:#d0aafc;--accent-dim:#6237aa;--accent-hover:#7248bd;--gold:#53acb1;--good:#69c178;--bad:#fe8f89;--warn:#e4a051;--blue:#67b6e7;--pink:#f58cc0;--on-accent:#f6f4fd;--glass:#292437f2;color-scheme:dark}
+[data-look=rose-light]{--bg:#d9ccd1;--panel:#e7dbdf;--raised:#eee1e6;--hover:#dfd2d6;--border:#bfadb3;--text:#261d20;--dim:#5a4c51;--handle:#a8969c;--input:#f9ecf0;--paper:#f9ecf0;--paper-alt:#f3e7eb;--paper-hover:#fff4f7;--paper-down:#e0d4d8;--ink-dim:#695b60;--edge:#95848a;--spell:#644395;--accent:#9a0a5b;--accent-dim:#92275b;--accent-hover:#a4386a;--gold:#c47f42;--good:#026325;--bad:#a1252a;--warn:#794900;--blue:#045a83;--pink:#903165;--on-accent:#fdf3f6;--glass:#eee1e6f2;color-scheme:light}
+[data-look=rose-dark]{--bg:#1f131b;--panel:#281c25;--raised:#30232c;--hover:#3d2f39;--border:#4e3948;--text:#ede0e9;--dim:#b5a0ae;--handle:#654f5e;--input:#382b34;--paper:#382b34;--paper-alt:#342730;--paper-hover:#443640;--paper-down:#241821;--ink-dim:#b19caa;--edge:#695362;--spell:#bf9ff9;--accent:#fb9dbd;--accent-dim:#90295b;--accent-hover:#a23b6a;--gold:#cb945b;--good:#69c178;--bad:#fe8f89;--warn:#e4a051;--blue:#67b6e7;--pink:#f58cc0;--on-accent:#fdf3f6;--glass:#30232cf2;color-scheme:dark}
+[data-look=dragon-light]{--bg:#d6cecc;--panel:#e4ddda;--raised:#ebe3e1;--hover:#dbd4d1;--border:#bbb0ac;--text:#241f1d;--dim:#564e4c;--handle:#a39995;--input:#f6eeec;--paper:#f6eeec;--paper-alt:#f0e9e6;--paper-hover:#fdf5f3;--paper-down:#ddd6d3;--ink-dim:#665e5b;--edge:#918783;--spell:#654496;--accent:#a10d25;--accent-dim:#9c1f2b;--accent-hover:#af333a;--gold:#b68629;--good:#026325;--bad:#a1252a;--warn:#794900;--blue:#045a83;--pink:#903165;--on-accent:#fef3f2;--glass:#ebe3e1f2;color-scheme:light}
+[data-look=dragon-dark]{--bg:#1c1515;--panel:#251e1e;--raised:#2d2626;--hover:#3a3232;--border:#4a3e3e;--text:#ede3e3;--dim:#b0a4a4;--handle:#605353;--input:#352e2e;--paper:#352e2e;--paper-alt:#312929;--paper-hover:#413939;--paper-down:#211a1a;--ink-dim:#aca0a0;--edge:#645757;--spell:#bf9ff9;--accent:#e5b255;--accent-dim:#9a232c;--accent-hover:#ad363b;--gold:#c89745;--good:#69c178;--bad:#fe8f89;--warn:#e5a152;--blue:#69b7e8;--pink:#f78ec1;--on-accent:#fef3f2;--glass:#2d2626f2;color-scheme:dark}
+[data-look=stone-light]{--bg:#cfd0d2;--panel:#dedfe0;--raised:#e4e5e6;--hover:#d5d6d7;--border:#b1b3b4;--text:#202021;--dim:#4f5052;--handle:#9a9b9d;--input:#eff0f1;--paper:#eff0f1;--paper-alt:#eaeaec;--paper-hover:#f6f7f8;--paper-down:#d7d7d9;--ink-dim:#5e5f60;--edge:#88898b;--spell:#654496;--accent:#415169;--accent-dim:#4d5767;--accent-hover:#5c6776;--gold:#8a9099;--good:#026325;--bad:#a1252a;--warn:#794900;--blue:#045a83;--pink:#903165;--on-accent:#f1f6fe;--glass:#e4e5e6f2;color-scheme:light}
+[data-look=stone-dark]{--bg:#161719;--panel:#202022;--raised:#272829;--hover:#333436;--border:#404143;--text:#e5e6e8;--dim:#a4a6a8;--handle:#555759;--input:#2f3031;--paper:#2f3031;--paper-alt:#2a2b2d;--paper-hover:#3a3b3d;--paper-down:#1c1c1e;--ink-dim:#a2a3a6;--edge:#595b5d;--spell:#bf9ff9;--accent:#acbccd;--accent-dim:#48586d;--accent-hover:#57677d;--gold:#9ba2a8;--good:#6ac279;--bad:#ff918b;--warn:#e5a152;--blue:#69b7e8;--pink:#f78ec1;--on-accent:#f1f6fe;--glass:#272829f2;color-scheme:dark}
+/* :looks */
+:root{--dock:230px;--font:'Alegreya Sans','Segoe UI',system-ui,sans-serif;--head:'Cinzel','Alegreya Sans','Segoe UI',serif}
 /* the look: ☀/☾ in the bar; the palette dropdown in ⚙ (the page shows the one under the pointer); the first visit's picker */
 #mode{font-size:16px;padding:0 6px;flex:none;width:30px}
 .lookdd{position:relative}.lookdd>button{width:100%;display:flex;align-items:center;gap:8px;text-align:left}.lookdd>button .grow{flex:1}
@@ -35,7 +36,7 @@
 #lookpick{position:fixed;inset:0;z-index:30;background:#000a;display:flex;align-items:center;justify-content:center;padding:12px}
 #lookpick .box{background:var(--panel);color:var(--text);border:1px solid var(--gold);padding:14px;width:min(760px,100%);max-height:100%;overflow:auto;display:flex;flex-direction:column;gap:10px}
 #lookpick h2{font:700 18px var(--head);margin:0}#lookpick .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#lookpick .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+#lookpick .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,calc(50% - 4px)),1fr));gap:8px}
 .lookcard{display:flex;flex-direction:column;gap:5px;padding:0;text-align:left;background:var(--bg);color:var(--text);border:2px solid var(--border);white-space:normal}
 .lookcard:hover{background:var(--bg);border-color:var(--gold)}.lookcard.picked{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
 .lookcard .t{font:700 13px var(--head);padding:5px 8px 0}.lookcard .pv{background:var(--panel);padding:6px 8px;display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--border)}
@@ -44,7 +45,8 @@
 .lookcard .pv .st{display:flex;gap:8px;font-size:12px;flex-wrap:wrap}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:14px/1.3 var(--font);overflow:hidden}
-button,input,select,textarea{font:inherit;color:var(--text);background:var(--paper);border:1px solid var(--edge);border-radius:0;padding:3px 8px}
+body{font-variant-emoji:text}                      /* 📍 🎧 🔔 in the text's colour, as the DM's app draws them (where the device has them so) */
+button,input,select,textarea{font:inherit;font-variant-emoji:inherit;color:var(--text);background:var(--paper);border:1px solid var(--edge);border-radius:0;padding:3px 8px}
 button{cursor:pointer;white-space:nowrap}button:hover{background:var(--paper-hover)}button:active{background:var(--paper-down)}button:disabled{opacity:.45;cursor:default}
 button.primary{background:var(--accent-dim);color:var(--on-accent);border-color:var(--gold)}button.primary:hover{background:var(--accent-hover)}button.danger{color:var(--bad);border-color:var(--bad)}
 button.on{background:var(--accent-dim);color:var(--on-accent);border-color:var(--gold)}button.sm{padding:1px 6px;font-size:13px}
@@ -115,7 +117,9 @@ body.folded footer{height:34px}body.folded #feed,body.folded footer>.bar:last-ch
 #actionbar .uses{font-size:11.5px;color:var(--dim)}
 #actionbar button.act.ico{position:relative;width:42px;height:42px;padding:5px;justify-content:center;border-radius:0;border-left-width:1px;
   border-bottom:3px solid var(--good);background:var(--paper)}
-#actionbar button.act.ico img{display:block;width:30px;height:30px;pointer-events:none;filter:brightness(0);opacity:.8}#actionbar button.act.ico.aiming img,#actionbar button.act.ico.readied img{filter:none;opacity:1}
+#actionbar button.act.ico img{display:block;width:30px;height:30px;pointer-events:none;filter:brightness(0);opacity:.8}
+[data-look$=dark] #actionbar button.act.ico img{filter:none;opacity:.92}[data-look$=dark] #actionbar button.act.ico.off img{opacity:.3}
+#actionbar button.act.ico.aiming img,#actionbar button.act.ico.readied img{filter:none;opacity:1}
 #actionbar button.act.ico.txt{width:auto;min-width:42px;max-width:150px;padding:4px 8px;font-size:12.5px;line-height:1.15;white-space:normal;text-align:center}
 #actionbar button.act.ico.bonus{border-bottom-color:var(--warn)}#actionbar button.act.ico.free{border-bottom-color:var(--dim)}
 #actionbar button.act.ico.legendary{border-bottom-color:var(--pink)}#actionbar button.act.ico.spell{border-bottom-color:var(--spell)}
@@ -336,9 +340,13 @@ body.worldmode #map .mapbody,body.worldmode #actionbar,body.worldmode #hint,body
 #mapmode button{padding:1px 8px}
 #worldbody{flex:1;min-height:0;display:flex;gap:6px}
 #worldwrap{position:relative;flex:1;min-width:0;min-height:200px;overflow:hidden;border:1px solid var(--border);border-radius:0;background:var(--bg);touch-action:none}
-#wboard{cursor:crosshair;touch-action:none}
-.wzoom{position:absolute;right:6px;top:6px;display:flex;gap:3px}
-.wzoom button{background:var(--paper)}
+#wboard{cursor:crosshair;touch-action:none;outline:none;display:block}#wboard.over{cursor:pointer}#wboard.grab{cursor:grabbing}
+.wzoom{position:absolute;right:6px;top:6px;display:flex;flex-direction:column;gap:3px}
+.wzoom button{background:var(--paper);min-width:30px;min-height:30px;font-size:15px}
+@media (pointer:coarse){.wzoom{gap:5px}.wzoom button{min-width:42px;min-height:42px;font-size:19px}}
+#whint{position:absolute;left:6px;bottom:6px;padding:1px 6px;background:var(--paper);border:1px solid var(--border);font-size:12px;pointer-events:none}#whint:empty{display:none}
+#wcard{position:absolute;left:6px;top:6px;max-width:min(260px,calc(100% - 64px));padding:6px 8px;background:var(--paper);border:1px solid var(--border);display:flex;flex-direction:column;gap:4px}#wcard.hide{display:none}
+#wcard .row{display:flex;align-items:center;gap:6px}
 #wempty{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--dim);font:italic 15px var(--font);pointer-events:none}
 #bhidden{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;color:var(--dim);font-style:italic;pointer-events:none}
 #worldside{width:250px;flex:none;overflow:auto;display:flex;flex-direction:column;gap:4px;padding-right:2px}
@@ -577,7 +585,7 @@ details.more summary .sup{flex:1;min-width:0;overflow:hidden;text-overflow:ellip
 
 /* categories that fold under their heading (spell levels, feature sources) and the action bar's group bars and level tags */
 .fold{cursor:pointer;display:inline-flex;align-items:center;gap:4px;user-select:none;border-radius:0}.fold:hover{color:var(--text)}
-.fold:focus-visible{outline:1px solid var(--accent-dim)}.fold .arw{display:inline-block;width:10px}.fold .cnt{font-weight:400;opacity:.75;letter-spacing:0}
+.fold:focus-visible{outline:1px solid var(--accent-dim)}.fold .arw{display:inline-block;width:10px}.fold .cnt{min-width:0;padding:0;margin:0;background:none;color:inherit;font-weight:400;opacity:.75;letter-spacing:0}   /* (a count, not the red unread badge) */
 .card.shut>.title{margin-bottom:0}
 #actionbar .gdiv.fold{display:inline-block;width:8px;height:30px;padding:0 2px;border:0;margin:0 1px;background-clip:content-box;vertical-align:top}
 #actionbar .gdiv.fold:hover{padding:0 1px}
@@ -634,8 +642,19 @@ details.more summary .sup{flex:1;min-width:0;overflow:hidden;text-overflow:ellip
 .dicebox .d20{display:inline-flex;align-items:center;gap:3px}.dicebox .more{padding:0 4px}
 @media (pointer:fine){.dicebox .more{display:none}}
 .card.slotline{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}.card.slotline .sl{display:inline-flex;align-items:center;gap:4px}
-/* The action bar's economy: the coloured marks alone (their words and rules on hover), as on a phone. */
-#actionbar .res .lbl{display:none}#actionbar .econ{gap:8px}#actionbar .res{cursor:help}
+/* The action bar's economy: a coloured mark and its word (used up: faint and struck through); a narrow screen: the marks. */
+#actionbar .econ{gap:12px}#actionbar .res{cursor:help}#actionbar .res.used .lbl{color:var(--dim);text-decoration:line-through}
+@media (max-width:900px){#actionbar .res .lbl{display:none}#actionbar .econ{gap:8px}}
+/* An action's name under its picture where there is room for it (its rules on hover, as ever). */
+#actionbar .cap{display:none}
+@media (min-width:901px) and (min-height:760px){
+  #actionbar button.act.ico:not(.txt){width:64px;height:54px;flex-direction:column;gap:1px;padding:4px 2px 1px}
+  #actionbar button.act.ico:not(.txt) img,#actionbar button.act.ico .gi{width:28px;height:28px}
+  #actionbar .cap{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;font-size:10.5px;line-height:13px;color:var(--dim)}
+  #actionbar button.act.ico:hover .cap{color:var(--text)}#actionbar button.act.ico.aiming .cap,#actionbar button.act.ico.readied .cap,#actionbar button.act.ico.on .cap{color:var(--on-accent)}
+  #actionbar button.act.ico:not(.txt) .uses{right:2px;top:1px;bottom:auto}
+  #actionbar .gdiv.fold,#actionbar .lvtag{height:46px}#actionbar .gdiv{height:46px}
+}
 /* The connection: a dot while all is well (its words on hover); the words when it is not. */
 .conn.live{border-color:transparent;padding:0 4px;cursor:help}.conn.live span{display:none}
 /* The World side: a line for where, a line for the food (sums on hover), the rest folded. */
@@ -647,8 +666,11 @@ details.more summary .sup{flex:1;min-width:0;overflow:hidden;text-overflow:ellip
 #actionbar .strip.seldom{margin-top:2px;padding-top:3px;border-top:1px dashed var(--border)}
 /* Item cards: their quick buttons on hover (an equipped / attuned mark stays as its state); touch: always. */
 @media (pointer:fine){.icard button.mini:not(.on){opacity:0;transition:opacity .12s}.icard:hover button.mini,.icard:focus-within button.mini{opacity:1}}
-/* The sheet's tabs as pictures: the open one with its word. */
-.tabs.itabs button{display:inline-flex;align-items:center;gap:5px;padding:3px 9px}.tabs.itabs button .gi{width:16px;height:16px}
+/* The sheet's tabs: equal parts of the row, each a picture over its name. */
+.tabs.itabs{gap:0;border-bottom:0}
+.tabs.itabs button{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 2px 3px;border:0;border-bottom:2px solid var(--border);font-size:11.5px;line-height:14px}
+.tabs.itabs button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}.tabs.itabs button .gi{width:17px;height:17px}
+.tabs.itabs button.on{border:0;border-bottom:2px solid var(--accent)}.tabs.itabs button.on .gi{color:var(--accent)}
 /* The sheet's HP row: the editing and the rests on its hover (or while an amount is typed); touch: always. */
 .hp .hpedit{display:inline-flex;align-items:center;gap:4px}
 @media (pointer:fine){.hp .hpedit,.hp .hprest{opacity:0;transition:opacity .12s}.hp:hover .hpedit,.hp:hover .hprest,.hp:focus-within .hpedit,.hp:focus-within .hprest,.hp.typing .hpedit{opacity:1}}
@@ -676,7 +698,7 @@ details.more summary .sup{flex:1;min-width:0;overflow:hidden;text-overflow:ellip
   body.desk:not(.nosheet) footer{left:auto;right:8px;bottom:8px;width:var(--side);height:var(--table);border:1px solid var(--border);background:var(--panel)}
   body.desk:not(.nosheet) #results{left:calc((100% - var(--side)) / 2);bottom:16px}
   body.desk[data-scene=fight] .mapbody{flex-direction:row}
-  body.desk[data-scene=fight] #initiative{width:160px;flex-direction:column;align-items:stretch}
+  body.desk[data-scene=fight] #initiative{width:200px;flex-direction:column;align-items:stretch}
   body.desk[data-scene=fight] #order{flex-direction:column;overflow-x:hidden;overflow-y:auto}
   body.desk[data-scene=fight] #order .oc{flex:none}body.desk[data-scene=fight] #endturn{width:100%}
 }
@@ -730,3 +752,19 @@ details.more summary .sup{flex:1;min-width:0;overflow:hidden;text-overflow:ellip
 #detail .lvsum.warn{color:var(--warn)}#detail .lvsum.good{color:var(--good)}#detail .lvsum.bad{color:var(--bad)}
 @media (max-width:820px){#detail .lvgrid{grid-template-columns:1fr;overflow:auto}#detail .lvcol{min-height:auto}#detail .lvcol .lvs{overflow:visible}}
 #detail .lvsec>.seg{align-self:flex-start}
+/* Phones: the views (Map, Character, Table) as a bar along the bottom, under the thumb; the header keeps the character,
+   their hit points and the settings. */
+@media (max-width:900px){
+  body{--foot:calc(50px + env(safe-area-inset-bottom))}
+  #views{position:fixed;left:0;right:0;bottom:0;z-index:5;height:var(--foot);gap:0;padding-bottom:env(safe-area-inset-bottom);background:var(--bg);border-top:1px solid var(--border)}
+  #views button{position:relative;flex:1 1 0;flex-direction:column;justify-content:center;gap:1px;padding:3px 0;border:0;border-top:2px solid transparent;background:transparent;color:var(--dim);font-size:12px;line-height:14px}
+  #views button.on{color:var(--text);border-top-color:var(--accent);background:var(--panel)}#views button.on .gi{color:var(--accent)}
+  #views .gi{width:20px;height:20px}
+  #views .lbl{position:static;width:auto;height:auto;clip:auto}
+  #views .cnt{position:absolute;top:2px;left:calc(50% + 8px);margin:0}
+  #body,body.folded #body,footer{bottom:var(--foot)}footer{padding-bottom:6px}
+  #who{max-width:none;flex:0 1 auto}
+}
+/* A phone: the Battle / World switch already says what this is; the round keeps its room. */
+@media (max-width:480px){body:not(.bgmode):not(.adv) #bname{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#map>.bar>.grow,#target:empty{display:none}}
+@media (min-width:901px){body.adv{--dock:150px}}          /* Adventurers: the world map gets the room, the table's log a few lines */

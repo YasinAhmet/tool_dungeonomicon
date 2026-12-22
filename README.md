@@ -146,6 +146,11 @@ The **World map** is a painted map of your campaign: land and sea, mountains, fo
 and castles as painted or pen-and-ink stamps, labels and your own notes. Travel takes days: move the party along a
 route and the calendar follows. Players see the parts you reveal on their page.
 
+The **Atlas** stamps take their grass, leaves, snow and roof colours from the land they stand on and the map's look. With
+✋ **Move**: Shift+click picks several things, Alt+drag copies, the handles size and turn, **H** flips, **Del** removes,
+and the wheel zooms. Players drag, pinch or scroll the map on their page; a tap on a named place shows how far it is
+from the party.
+
 ## The Library
 
 The Library holds all the monsters, items, spells and rules entries from the books you have switched on, plus your

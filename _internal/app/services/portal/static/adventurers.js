@@ -81,9 +81,9 @@ function advStyle() {
   document.head.append(h('style', { id: 'advstyle' }, `
 body.advmode #map>:not(#advbody){display:none!important}#advbody{display:none}body.advmode #advbody{display:grid}
 body.adv #who{display:none}body.adv.avnosheet #body{grid-template-columns:minmax(0,1fr)}body.adv.avnosheet #sheet{display:none}
-#advbody{grid-template-columns:44px minmax(0,1fr);gap:6px;height:100%;min-height:0}
+#advbody{grid-template-columns:64px minmax(0,1fr);gap:6px;height:100%;min-height:0}
 #avrail{display:flex;flex-direction:column;gap:2px;align-items:center;padding:4px 0;background:var(--raised);border:1px solid var(--border)}
-#avrail button.ib{width:38px;height:38px;justify-content:center;position:relative}#avrail button.ib .gi{width:22px;height:22px}
+#avrail button.ib{width:58px;height:46px;flex-direction:column;gap:1px;padding:3px 0;justify-content:center;position:relative;color:var(--dim)}#avrail .l{font-size:11.5px;line-height:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis}#avrail button.ib:hover{color:var(--text)}#avrail button.ib .gi{width:22px;height:22px}
 #avrail button.ib.on{background:var(--accent-dim);color:var(--on-accent);border-color:var(--gold)}
 #avrail .ct{position:absolute;top:1px;right:1px;font-size:11px;background:var(--bad);color:#fff;border-radius:7px;padding:0 4px;line-height:14px}
 #avrail .grow{flex:1}#avmain{display:flex;flex-direction:column;gap:6px;min-height:0;min-width:0}
@@ -93,7 +93,7 @@ body.adv #who{display:none}body.adv.avnosheet #body{grid-template-columns:minmax
 .avchip .st{position:absolute;top:-6px;right:-6px;color:var(--gold);font-size:12px}.avstat{display:inline-flex;gap:3px;align-items:center;font-size:13px}
 .avxp{width:70px;height:6px;background:var(--paper-down);display:inline-block;vertical-align:middle}.avxp i{display:block;height:100%;background:var(--gold)}
 #avnext{display:flex;gap:6px;align-items:center;padding:3px 8px;font-size:13px;background:var(--paper);border:1px solid var(--edge);
-  color:var(--accent-dim);cursor:pointer}#avnext:hover{background:var(--paper-hover)}#avnext.idle{cursor:default;color:var(--dim)}#avnext .k{margin-left:auto;font-size:11px;color:var(--dim)}
+  color:var(--accent);cursor:pointer}#avnext:hover{background:var(--paper-hover)}#avnext.idle{cursor:default;color:var(--dim)}#avnext .k{margin-left:auto;font-size:11px;color:var(--dim)}
 .hov{opacity:0;transition:opacity .12s}.avlist>div:hover .hov,.avlist>div:focus-within .hov,.avq:hover .hov,.avq:focus-within .hov{opacity:1}
 @media (pointer:coarse){.hov{opacity:1}}   /* (faded, not hidden: a click before the hover still lands) */
 @keyframes avpulse{0%{box-shadow:0 0 0 0 rgba(168,48,31,.75)}100%{box-shadow:0 0 0 14px rgba(168,48,31,0)}}.avcard.enc{animation:avpulse 1.3s 3}
@@ -103,7 +103,7 @@ body.adv #who{display:none}body.adv.avnosheet #body{grid-template-columns:minmax
   background:var(--raised);border:1px solid var(--edge);box-shadow:0 2px 8px #0006}#avflee.ready{border-color:var(--bad);color:var(--bad)}
 #avflee.ready .gi{color:var(--bad)}#avflee:not(.ready){opacity:.7}
 #avpanes{position:relative;flex:1;min-height:0}.avpane{position:absolute;inset:0;overflow:auto;display:none;background:var(--panel)}
-.avpane.on{display:block}#avp-map{overflow:hidden;background:#5b4632}#avcv{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.avpane.on{display:block}#avp-map{overflow:hidden;background:var(--bg)}#avcv{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 #avcv.drag{cursor:grabbing}#avcv.step{cursor:pointer}
 #avctl{position:absolute;top:8px;left:8px;display:flex;flex-direction:column;gap:3px}#avctl .avz{font:700 18px/1 serif;width:30px;height:30px;justify-content:center}#avctl button.ib{background:var(--raised);border-color:var(--border);color:var(--text)}
 #avside{position:absolute;top:8px;right:8px;bottom:8px;width:min(300px,46%);display:flex;flex-direction:column;gap:6px;overflow:auto;pointer-events:none}
@@ -127,8 +127,8 @@ body.adv #who{display:none}body.adv.avnosheet #body{grid-template-columns:minmax
 #avnew{position:absolute;inset:0;z-index:4;background:#0006;display:grid;place-items:center}#avnew>div{width:min(460px,94%);max-height:94%;overflow:auto}
 .advlogin{display:flex;flex-direction:column;gap:8px;max-width:340px;margin:auto}.advlogin input{font-size:16px}.advlogin .row{display:flex;gap:8px;justify-content:center}
 .advlogin .avlogo{width:96px;margin:0 auto}
-@media (max-width:900px){#advbody{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}#avrail{flex-direction:row;justify-content:space-around;grid-row:2}
-  #avmain{grid-row:1}#avrail .grow{display:none}#avside{top:auto;left:8px;width:auto;max-height:46%}}
+@media (max-width:900px){#advbody{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}#avrail{flex-direction:row;justify-content:space-around;padding:0}
+  #avrail button.ib{flex:1 1 0;width:auto;min-width:0}#avrail .grow,#avrail button.hero{display:none}#avside{top:auto;left:8px;width:auto;max-height:46%}}
 @media (min-width:901px){body.avnosheet #avmain{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
   body.avnosheet #avpanes{grid-column:1/-1}body.avnosheet #avnext{min-width:0}
   body.avnosheet #avnext>span:not(.k):not(.gi){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}`));   /* no sheet beside it: the top bar and the next step in one row */
@@ -301,12 +301,15 @@ function advRail(A, g, town) {
     if (t === 'log') out.push(h('span', { class: 'grow' }));
     const k = AV_TABS.findIndex(x => x[0] === t) + 1;
     const b = aib(icon, (t === 'town' && !town ? S('Town (you are out in the wilds)') : t === 'hero' ? S('Character sheet: show or hide it')
-      : S(words)) + ` (${k})`, () => setTab(t), (t === 'hero' ? AVN.sheet && innerWidth > 900 : AVN.tab === t) ? 'on' : '');
+      : S(words)) + ` (${k})`, () => setTab(t), ((t === 'hero' ? AVN.sheet && innerWidth > 900 : AVN.tab === t) ? 'on' : '') + (t === 'hero' ? ' hero' : ''));
+    b.append(h('span', { class: 'l' }, S(words)));
     if (counts[t]) b.append(h('span', { class: 'ct' }, counts[t]));
     if (t === 'town' && !town) b.style.opacity = '.55';
     out.push(b);
   }
-  out.push(aib('cog', S('Account'), e => advAccount(e)));
+  const acc = aib('cog', S('Account'), e => advAccount(e));
+  acc.append(h('span', { class: 'l' }, S('Account')));
+  out.push(acc);
   return out;
 }
 function advAccount(e) {
@@ -1281,7 +1284,7 @@ function amPaint() {
   if (!AM.centered) { AM.centered = true; amFind(); }
   const g = cv.getContext('2d'), c = amCam(), z = c.z;
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  g.fillStyle = '#5b4632'; g.fillRect(0, 0, vw, vh);             // the desk
+  g.fillStyle = LOOK.bg; g.fillRect(0, 0, vw, vh);             // the desk
   const pad = .8, X = c.x - pad * z, Y = c.y - pad * z, PW = (M.w + pad * 2) * z, PH = (M.h + pad * 2) * z;
   g.save();                                                         // the sheet: a little beyond the world, a torn edge
   g.shadowColor = '#0009'; g.shadowBlur = 14; g.shadowOffsetY = 4;

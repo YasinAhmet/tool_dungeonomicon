@@ -22,22 +22,24 @@ const store = (k, v) => { try {   // dp_: what a browser kept before the rename,
  *  The player's pick (⚙ Palette, ☀/☾ in the bar, the first visit's picker); until one is picked, the device's own
  *  dark mode decides light or dark. (What an older page kept: 'parchment', 'dim', 'dark', or true/false.)
  *  LOOK: the colours the canvases take from it (the bare map). */
-const LOOK = {}, PALETTES = [['parchment', 'Parchment'], ['sea', 'Sea Chart'], ['stone', 'Ashen Stone'], ['sage', 'Elven Sage'], ['rose', 'Feywild Rose']];
+const LOOK = {}, PALETTES = [['midnight', 'Midnight and Gold'], ['vellum', 'Vellum'], ['sea', 'Deep Sea'], ['frost', 'Frostfell'], ['sage', 'Elven Grove'],
+  ['arcane', 'Arcane Violet'], ['rose', 'Feywild Bloom'], ['dragon', 'Dragonfire'], ['stone', 'Obsidian']];   // (tools/build_looks.py)
 const LOOKS = PALETTES.flatMap(([p]) => [p + '-light', p + '-dark']);
-const OLD_LOOK = { parchment: 'parchment-light', dim: 'parchment-dark', dark: 'parchment-dark', true: 'parchment-dark', false: 'parchment-light' };
+const OLD_LOOK = { parchment: 'midnight-light', dim: 'midnight-dark', dark: 'midnight-dark', true: 'midnight-dark', false: 'midnight-light',
+  'parchment-light': 'midnight-light', 'parchment-dark': 'midnight-dark' };
 const lookName = v => LOOKS.includes(v) ? v : OLD_LOOK[v] || null;
 const deviceDark = () => !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
 function paintLook(on) {                              // (also the dropdown's preview: shown, not kept)
   document.documentElement.dataset.look = on;
   const cs = getComputedStyle(document.documentElement);
-  for (const k of ['bg', 'raised', 'text', 'dim']) LOOK[k] = cs.getPropertyValue('--' + k).trim() || { bg: '#b09c74', raised: '#c8b790', text: '#2f2317', dim: '#564530' }[k];
+  for (const k of ['bg', 'raised', 'text', 'dim']) LOOK[k] = cs.getPropertyValue('--' + k).trim() || '#808694';
   const meta = document.querySelector('meta[name=theme-color]');
   if (meta) meta.content = LOOK.bg;
   if ($('mode')) $('mode').textContent = on.endsWith('-dark') ? '☀' : '☾';    // (its words: header(), once the page has them)
 }
 function setLook(name) {
   if (name != null) store('look', lookName(name));
-  const on = lookName(store('look')) || lookName(store('dim')) || (deviceDark() ? 'parchment-dark' : 'parchment-light');
+  const on = lookName(store('look')) || lookName(store('dim')) || (deviceDark() ? 'midnight-dark' : 'midnight-light');
   paintLook(on);
   return on;
 }
@@ -81,7 +83,8 @@ function paletteDropdown() {
 /** The first visit: the player picks a palette (each card shows it) and light or dark before anything else. */
 function lookPicker() {
   if ($('lookpick')) return;
-  let dark = deviceDark(), pick = null;
+  let dark = deviceDark(), pick = PALETTES[0][0];       // (one is picked from the start: the button always works)
+  paintLook(pick + (dark ? '-dark' : '-light'));
   const el = h('div', { id: 'lookpick' });
   const draw = () => {
     const cards = PALETTES.map(([p, w]) => {
@@ -4058,7 +4061,7 @@ function renderActions() {
     res('bonus', t.bonus, S('Bonus action'), S('One a turn, only for things that say so: an off-hand attack, some spells and class features. The yellow-edged buttons use it.')),
     res('reaction', t.reaction, S('Reaction'), S("One a round, even on others' turns: an opportunity attack, Shield... It comes back at the start of your turn.")),
     h('span', { class: 'res move' + (left > 0 ? '' : ' used'), tip: `${S('Movement')}: ${S('{0} of {1} ft left', left, a.speed)}\n${S('On your turn, click a square on the map to walk there; you can split it up between actions. Dash doubles it.')}` },
-      `🦶 ${left}/${a.speed} ${S('ft')}`)];
+      gi('walking-boot'), `${left}/${a.speed} ${S('ft')}`)];
   const me = (typeof bgMe === 'function' && bgMe()) || ST.character, ds = me && me.death_saves;   // (on a lobby's map: my fighter)
   if (me && me.current_hp <= 0 && ds && ds.success < 3 && ds.failure < 3)    // dying: the save right here (the map view on a phone too)
     econ.push(needs('roll', btn(`🎲 ${S('Death save')}  ✔ ${pips(ds.success, 3)} ✘ ${pips(ds.failure, 3)}`, () => act('death_save'), 'sm danger',
@@ -4082,6 +4085,7 @@ function renderActions() {
     onclick: () => startAim(it), 'aria-label': it.label, 'aria-disabled': it.ok ? null : 'true', tip: () => actionCard(it),
     more: () => [it.ok ? [it.kind === 'spell' ? S('Cast') : S('Use'), () => startAim(it)] : null] },
     iconOr(it.icon, 30, it.label, 'sync'),   // (no lazy: the bar is redrawn often - no blink)
+    it.icon && !NOICON.has(it.icon) ? h('span', { class: 'cap' }, it.label) : null,
     it.uses != null && it.uses !== '' ? h('span', { class: 'uses' }, it.uses) : null);
   const strip = [];                       // every group in one wrapping strip, a thin bar in its cost colour first (its name on hover)
   // what everyone can do but seldom does: behind ⋯ (its own row once opened; one being aimed stays in sight)
@@ -4103,8 +4107,12 @@ function renderActions() {
     'aria-label': S('More actions'), tip: `${S('More actions')}\n${seldom.map(it => it.label).join(', ')}`,
     onclick: () => { tip(); UI.moreActs = !UI.moreActs; store('moreacts', UI.moreActs); renderActions(); } }, '⋯'));
   const open = UI.spellsOpen;
-  if (a.spells.length) strip.push(divider(S('Spells'), 'spell'), ibtn('spell-book', open ? S('Hide spells') : S('Show spells'),
-    () => { UI.spellsOpen = !open; store('spells', UI.spellsOpen); renderActions(); }, 'act ico spell' + (open ? ' on' : '')));
+  if (a.spells.length) {
+    const book = ibtn('spell-book', open ? S('Hide spells') : S('Show spells'),
+      () => { UI.spellsOpen = !open; store('spells', UI.spellsOpen); renderActions(); }, 'act ico spell' + (open ? ' on' : ''));
+    book.append(h('span', { class: 'cap' }, S('Spells')));
+    strip.push(divider(S('Spells'), 'spell'), book);
+  }
   if (strip.length) kids.push(h('div', { class: 'row strip' }, ...strip));
   if (seldom.length && UI.moreActs) kids.push(h('div', { class: 'row strip seldom' }, ...seldom.map(button)));
   if (a.spells.length && open) {            // one strip too: a level tag (its slots on hover) before each level's spells
@@ -4404,13 +4412,13 @@ function renderSheet() {
     head.push(h('div', { class: 'card warn' }, h('div', { class: 'title' }, S('Death saves')),
       `✔ ${pips(s.success, 3)}   ✘ ${pips(s.failure, 3)}  `, needs('roll', btn('🎲 ' + S('Roll'), () => act('death_save'), 'sm primary'))));
   }
-  // the tabs as pictures, the open one with its word too (the others' words on hover); no Spells tab for a character
+  // the tabs, each a picture over its name; no Spells tab for a character
   // with nothing to cast (the remembered tab comes back with the next character that has one)
   const shown = TABS().filter(([k]) => (k !== 'teamnotes' || (may('team_notes') && !(typeof bgApp === 'function' && bgApp()))) && (k !== 'spells' || casts(c)));
   const open = shown.some(([k]) => k === UI.tab) ? UI.tab : 'overview';
   const tabs = h('div', { class: 'tabs itabs', role: 'tablist' }, ...shown.map(([k, l]) =>
-    h('button', { class: open === k ? 'on' : '', role: 'tab', 'aria-selected': String(open === k), 'aria-label': l, tip: open === k ? null : l,
-      onclick: () => { tip(); UI.tab = k; store('tab', k); renderSheet(); } }, gi(TAB_ICON[k], 'sm'), open === k ? h('span', null, l) : null)));
+    h('button', { class: open === k ? 'on' : '', role: 'tab', 'aria-selected': String(open === k), 'aria-label': l,
+      onclick: () => { tip(); UI.tab = k; store('tab', k); renderSheet(); } }, gi(TAB_ICON[k], 'sm'), h('span', null, l))));
   const body = { overview: overviewTab, spells: spellsTab, inventory: inventoryTab, features: featuresTab, notes: notesTab, teamnotes: teamNotesTab }[open](c);
   morphKids(el, [...(panel ? panel.kids : []), ...head, tabs, ...body]);   // (in place: only what changed is written - no blink, no jump)
   el.querySelectorAll('textarea').forEach(fitText);
