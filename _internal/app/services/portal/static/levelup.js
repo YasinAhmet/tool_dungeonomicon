@@ -58,7 +58,11 @@ function lvOpen(io, plan, keep) {
     h('div', { class: 'lvfoot' }, st.sum, h('span', { class: 'grow' }), btn(S('Cancel'), () => { closeDetail(); return null; }, 'flat'), st.go));
   detail(() => root, null);
   $('detail').querySelector('.box').classList.add('lvbox');
-  if (st.subclass) lvAbout('subclass', `${plan.class}::${st.subclass}`, L(st.subclass)); else lvAbout('class', plan.class, L(plan.class));
+  // the pane opens on what this level brings - its features' own words; without any, on the class
+  const news = (plan.features || []).filter(f => f.text);
+  if (st.subclass) lvAbout('subclass', `${plan.class}::${st.subclass}`, L(st.subclass));
+  else if (news.length) lvDetail(news[0].label, news.map((f, i) => (i ? f.label + '\n' : '') + f.text).join('\n\n'));
+  else lvAbout('class', plan.class, L(plan.class));
   if (st.asi.mode === 'feat' && st.asi.feat && !st.asi.form) lvFeat(st, st.asi.feat); else lvChanged();
 }
 

@@ -83,16 +83,18 @@ function mapMode() {
   if (WM.mode === 'duel') WM.mode = 'bg';                           // (the old name, kept by a browser)
   const b = ST && (ST._camp || ST.battle), st = b ? b.status : 'none';    // (the campaign's: on the Battlegrounds face ST.battle is the lobby's)
   if (WM.lastStatus !== null && st !== WM.lastStatus && st === 'active') WM.mode = '';    // a fight starts: show it
+  if (WM.lastStatus === 'active' && st === 'ended' && b.over) UI.over = true;             // it ends: the map stays until its card is closed (portal.js)
   WM.lastStatus = st;
   if (bg === 'start') WM.mode = 'bg';
   else if (bg === 'gone' && WM.mode === 'bg') WM.mode = '';
-  return WM.mode || (st === 'active' ? 'battle' : 'world');
+  return WM.mode || (st === 'active' || (UI.over && st === 'ended') ? 'battle' : 'world');
 }
 function setMapMode(m) {
   WM.mode = m; store('mapmode', m);
   if (typeof bgSwap === 'function' && bgSwap()) { render(); return; }        // to or from a lobby's map: everything anew
   applyScene();                                                       // (the layout follows the map shown: portal.js)
   renderWorld(); if (m === 'battle') renderMap();
+  if (ST) keepFocus($('sheet'), renderSheet);                         // (the side column: a creature's card only beside the battle map)
 }
 
 function buildWorld() {
@@ -110,7 +112,7 @@ function buildWorld() {
   pane.querySelector('.mapbody').after(body);
   $('wzin').onclick = () => wZoom(1.6);
   $('wzout').onclick = () => wZoom(1 / 1.6);
-  $('wzfit').onclick = () => wFlyTo(null);
+  $('wzfit').onclick = () => { const from = { ...wCam() }; WM.whole = !(WM.whole && !WM.cam); WM.cam = from; wFlyTo(null); };
   $('wzparty').onclick = () => wFind();
   const cv = $('wboard');
   cv.tabIndex = 0;
@@ -266,7 +268,20 @@ function wFit(vw, vh) {
   const [w, h_] = wSize(), z = Math.min((vw - 12) / w, (vh - 12) / h_);
   return { z, x: (vw - w * z) / 2, y: (vh - h_ * z) / 2 };
 }
-function wCam() { const wrap = $('worldwrap'); return WM.cam || wFit(wrap.clientWidth, Math.max(200, wrap.clientHeight)); }
+/** A view with no empty edge where the map is bigger than the view (centred where it is smaller). */
+function wInside(c, vw, vh) {
+  const [w, h_] = wSize(), one = (at, size, room) => (size <= room ? (room - size) / 2 : Math.max(room - size, Math.min(0, at)));
+  return { z: c.z, x: one(c.x, w * c.z, vw), y: one(c.y, h_ * c.z, vh) };
+}
+/** What the map opens on: all of it - on a phone, held upright, the land around the party filling the view (a wide map
+ *  is a small strip there; ⤢ shows it whole, and comes back). */
+function wHome(vw, vh) {
+  const fit = wFit(vw, vh), [w, h_] = wSize(), z = Math.min(vh / h_, fit.z * 2.6);
+  if (!NARROW.matches || WM.whole || z < fit.z * 1.25) return fit;
+  const p = ST.world.party.pos || [w / 2, h_ / 2];
+  return wInside({ z, x: vw / 2 - p[0] * z, y: vh / 2 - p[1] * z }, vw, vh);
+}
+function wCam() { const wrap = $('worldwrap'); return WM.cam || wHome(wrap.clientWidth, Math.max(200, wrap.clientHeight)); }
 const W_ZMAX = 10;
 function wView() { const wrap = $('worldwrap'); return [wrap.clientWidth, Math.max(200, wrap.clientHeight)]; }
 function wLeast() { const [vw, vh] = wView(); return wFit(vw, vh).z * 0.7; }
@@ -289,7 +304,7 @@ function wZoom(f, at) {
 function wFlyTo(to) {
   WM.zoom = WM.fling = null;
   if (CALM.matches) { WM.cam = to; drawWorld(); return; }
-  const [vw, vh] = wView(), end = to || wFit(vw, vh);
+  const [vw, vh] = wView(), end = to || wHome(vw, vh);
   WM.fly = { from: { ...wCam() }, to: end, fit: !to, t0: performance.now() };
   drawWorld();
 }
@@ -298,7 +313,7 @@ function wFind() {
   const p = ST.world.party.pos, [vw, vh] = wView();
   if (!p) return;
   const z = Math.max(wFit(vw, vh).z * 2.2, wCam().z);
-  wFlyTo({ z, x: vw / 2 - p[0] * z, y: vh / 2 - p[1] * z });
+  wFlyTo(wInside({ z, x: vw / 2 - p[0] * z, y: vh / 2 - p[1] * z }, vw, vh));
 }
 /** The view a moment further along what moves it (a zoom, a flick, a flight). True: it moves still. */
 function wStep(now) {
@@ -499,7 +514,15 @@ function wFrame() {
 
 // ---------------------------------------------------------------- drawing
 function wFont(size, italic, bold, face) { return `${italic ? 'italic ' : ''}${bold ? 'bold ' : ''}${size.toFixed(2)}px ${face || W_SERIF}`; }
+/** A mark's name is written big enough to read at the zoom its layer is made for (up to about twice its size on the
+ *  map): W_DRAW, set by wDrawPart - the layer's pixels to a map pixel, and that zoom; a small mark's own scale counts. */
+let W_DRAW = { scale: 1, z: 1 };
+function wRead(g, size) {
+  const t = g.getTransform(), own = Math.hypot(t.a, t.b) / W_DRAW.scale || 1;
+  return Math.max(size, Math.min(size * 2.2, 11 / (W_DRAW.z * own)));
+}
 function wName(g, text, x, y, size, opts = {}) {      // a mark's name: on a plaque when the map wants (art.py name_text)
+  size = wRead(g, size);
   if (!(ST.world.map || {}).plaques) return wText(g, text, x, y, size, opts);
   g.font = wFont(size, false, opts.bold);
   if ('letterSpacing' in g) g.letterSpacing = ((opts.spacing || 0) * size * 0.55).toFixed(2) + 'px';
@@ -993,7 +1016,7 @@ function wReach(m) {                                      // how far round its p
   const s = +m.s || 1;
   if (m.kind === 'compass') return 1e9;                      // (its lines cross the whole map)
   const own = m.q ? Math.hypot(m.q[1], m.q[2]) : m.kind === 'art' ? ((((ST.world.map.stamps || {})[m.art] || [])[0]) || 20) * 2.2 * s : 34 * s;
-  return own + (m.name ? m.name.length * 9 * Math.max(1, s) : 0);
+  return own + (m.name ? m.name.length * 18 * Math.max(1, s) : 0);        // (a name may be written larger: wRead)
 }
 function wSorted(map) {
   const key = map.id + ':' + map.v;
@@ -1002,7 +1025,8 @@ function wSorted(map) {
   return (WM.sorted = { key, marks, reach: marks.map(wReach), lines, boxes: lines.map(l => [Math.min(...l.pts.map(p => p[0])) - 6, Math.min(...l.pts.map(p => p[1])) - 6,
     Math.max(...l.pts.map(p => p[0])) + 6, Math.max(...l.pts.map(p => p[1])) + 6]) });
 }
-function wDrawPart(cv, map, scale, x0, y0, x1, y1) {
+function wDrawPart(cv, map, scale, x0, y0, x1, y1, z) {      // z: the zoom it is looked at with
+  W_DRAW = { scale, z };
   cv.width = Math.ceil((x1 - x0) * scale); cv.height = Math.ceil((y1 - y0) * scale);
   const g = cv.getContext('2d'), all = wSorted(map);
   g.scale(scale, scale); g.translate(-x0, -y0);
@@ -1017,7 +1041,11 @@ function wDrawPart(cv, map, scale, x0, y0, x1, y1) {
 function wLayers(map, c, vw, vh, dpr) {
   const key = [map.id, map.v, map.look, WM.layerVer || 0, WM.sheet ? WM.sheet.key : '', dpr].join(':'), L = WM.lay && WM.lay.key === key ? WM.lay : (WM.lay = { key, all: null, near: null });
   const want = c.z * dpr, whole = Math.min(2.5, Math.max(1, wFit(vw, vh).z * dpr * 1.05));
-  if (!L.all || L.all.want !== whole) L.all = Object.assign(wDrawPart(document.createElement('canvas'), map, whole, 0, 0, map.w, map.h), { want: whole });
+  // (the zoom its names are sized for: the view's own while this layer alone is shown - again once a zoom has come to rest)
+  const z = want <= whole * 1.04 ? c.z : wFit(vw, vh).z, still = !(WM.zoom || WM.fly || (WM.drag && WM.drag.pinch));
+  if (!L.all || L.all.want !== whole || (still && Math.abs(L.all.z / z - 1) > 0.12)) {
+    L.all = Object.assign(wDrawPart(L.all ? L.all.cv : document.createElement('canvas'), map, whole, 0, 0, map.w, map.h, z), { want: whole, z });
+  }
   if (want <= whole * 1.04) return [L.all];
   const x0 = Math.max(0, -c.x / c.z), y0 = Math.max(0, -c.y / c.z), x1 = Math.min(map.w, (vw - c.x) / c.z), y1 = Math.min(map.h, (vh - c.y) / c.z);
   if (x1 <= x0 || y1 <= y0) return [L.all];
@@ -1030,7 +1058,7 @@ function wLayers(map, c, vw, vh, dpr) {
     return n ? [L.all, n] : [L.all];
   }
   const mx = (x1 - x0) * 0.35, my = (y1 - y0) * 0.35, snap = v => Math.round(v * want) / want;
-  L.near = wDrawPart(n ? n.cv : document.createElement('canvas'), map, want, snap(Math.max(0, x0 - mx)), snap(Math.max(0, y0 - my)), snap(Math.min(map.w, x1 + mx)), snap(Math.min(map.h, y1 + my)));
+  L.near = wDrawPart(n ? n.cv : document.createElement('canvas'), map, want, snap(Math.max(0, x0 - mx)), snap(Math.max(0, y0 - my)), snap(Math.min(map.w, x1 + mx)), snap(Math.min(map.h, y1 + my)), c.z);
   return [L.near];
 }
 function wPaint() {

@@ -892,7 +892,7 @@ Something went wrong: {0},Something went wrong: {0},
 Notes…,Notes…,Notlar…
 Amount (Enter: damage),Amount (Enter: damage),Miktar (Enter: hasar)
 HP · AC {0},HP · AC {0},
-Concentrating on {0},Concentrating on {0},
+Concentrating on {0},Concentrating on {0},Konsantrasyon: {0}
 Advantage for the rolls below,Advantage for the rolls below,
 "{0} {1} - the modifier rolls a check, the line below a saving throw.","{0} {1} - the modifier rolls a check, the line below a saving throw.",
 Target:,Target:,Hedef:
@@ -994,17 +994,17 @@ Export,Export,Dışa aktar
 The character creation window isn't available yet.,The character creation window isn't available yet.,
 The level-up window isn't available yet.,The level-up window isn't available yet.,
 The hit die you rolled,The hit die you rolled,Attığın can zarı
-Up to {0} may come from any class (Magical Secrets).,Up to {0} may come from any class (Magical Secrets).,
-Features at this level: {0},Features at this level: {0},
+Up to {0} may come from any class (Magical Secrets).,Up to {0} may come from any class (Magical Secrets).,En fazla {0} tanesi herhangi bir sınıftan olabilir (Büyülü Sırlar).
+Features at this level: {0},Features at this level: {0},Bu seviyedeki özellikler: {0}
 Roll the hit die,Roll the hit die,Can zarını at
-{0} (level {1}): {2}…,{0} (level {1}): {2}…,
+{0} (level {1}): {2}…,{0} (level {1}): {2}…,{0} (seviye {1}): {2}…
  or , or , ya da 
 Class spells,Class spells,Sınıf büyüleri
 Level up selected character…,Level up selected character…,
 Edit levels of selected character…,Edit levels of selected character…,
-Make the choices to see what this level gives.,Make the choices to see what this level gives.,
+Make the choices to see what this level gives.,Make the choices to see what this level gives.,Bu seviyenin ne verdiğini görmek için seçimleri yap.
 Select a character first.,Select a character first.,
-Still to choose: {0},Still to choose: {0},
+Still to choose: {0},Still to choose: {0},Seçilecekler: {0}
 spells: {0},spells: {0},
 "Pick the level to change. The character goes back to just before it, you choose again, and every later level is replayed with the choices made then (you are asked again only where one no longer fits). Level 1 comes from character creation.","Pick the level to change. The character goes back to just before it, you choose again, and every later level is replayed with the choices made then (you are asked again only where one no longer fits). Level 1 comes from character creation.",
 {0} has no level after the first to edit.,{0} has no level after the first to edit.,
@@ -1499,7 +1499,7 @@ Table,Table,Masa
 Click a creature to target it.,Click a creature to target it.,
 Spend a hit die,Spend a hit die,Bir can zarı harca
 Exhaustion {0},Exhaustion {0},Yorgunluk {0}
-Roll a {0} check,Roll a {0} check,
+Roll a {0} check,Roll a {0} check,{0} zarı at
 Attacks your target in the battle,Attacks your target in the battle,Savaştaki hedefine saldırır
 short rest,short rest,kısa dinlenme
 long rest,long rest,uzun dinlenme
@@ -1507,7 +1507,7 @@ Use one,Use one,Bir tane kullan
 Get one back,Get one back,Birini geri al
 Roll initiative,Roll initiative,İnisiyatif at
 No spells.,No spells.,Büyü yok.
-save DC {0},save DC {0},
+save DC {0},save DC {0},kurtarma ZD {0}
 attack {0},attack {0},saldırı {0}
 Lowest slot that works,Lowest slot that works,İşe yarayan en düşük yuva
 Spell slots,Spell slots,Büyü yuvaları
@@ -1881,7 +1881,7 @@ Sound when it is your turn,Sound when it is your turn,Sıra sende olunca ses
 Dim parchment,Dim parchment,Loş parşömen
 Bright parchment,Bright parchment,Parlak parşömen
 Dark parchment,Dark parchment,Koyu parşömen
-Notify me when the page is in the background,Notify me when the page is in the background,
+Notify me when the page is in the background,Notify me when the page is in the background,Sayfa arka plandayken bildirim gönder
 miss,miss,ıska
 CRIT!,CRIT!,KRİTİK!
 fail,fail,başarısız
@@ -1924,7 +1924,7 @@ Click where to go (up to {0} ft),Click where to go (up to {0} ft),Nereye gidece�
 Click a point within {0} ft,Click a point within {0} ft,{0} ft içinde bir noktaya tıkla
 Click the direction to aim,Click the direction to aim,Nişan yönüne tıkla
 Confirm to use it,Confirm to use it,Kullanmak için onayla
-Spell slot,Spell slot,
+Spell slot,Spell slot,Büyü yuvası
 Level {0} slot,Level {0} slot,{0}. seviye yuvası
 Uses a level {0} slot ({1} left),Uses a level {0} slot ({1} left),
 Uses a level {0} slot,Uses a level {0} slot,
@@ -1939,7 +1939,7 @@ ft,ft,ft
 Action,Action,Eylem
 Bonus action,Bonus action,Bonus eylem
 Reaction,Reaction,Tepki
-Level {0} spell slots: {1} of {2} left,Level {0} spell slots: {1} of {2} left,
+Level {0} spell slots: {1} of {2} left,Level {0} spell slots: {1} of {2} left,Seviye {0} büyü yuvaları: {2} yuvadan {1} tanesi duruyor
 {0} more attack(s),{0} more attack(s),{0} saldırı daha
 (the DM turned the action economy off),(the DM turned the action economy off),(DM eylem ekonomisini kapattı)
 Your turn,Your turn,Sıra sende
@@ -1968,7 +1968,7 @@ On: it is offered when it applies.,On: it is offered when it applies.,Açık: ge
 Pick the damage type.,Pick the damage type.,Hasar türünü seç.
 {0}: off,{0}: off,{0}: kapalı
 "Tap a spell to cast it (a levelled spell asks first, and offers the ritual ®); hold it for its text.","Tap a spell to cast it (a levelled spell asks first, and offers the ritual ®); hold it for its text.",Büyü yapmak için bir büyüye dokun (seviyeli bir büyü önce sorar ve ritüeli ® önerir); metni için basılı tut.
-"Click a spell to cast it (a levelled spell asks first, and offers the ritual ®); right-click casts a ritual without a slot.","Click a spell to cast it (a levelled spell asks first, and offers the ritual ®); right-click casts a ritual without a slot.",
+"Click a spell to cast it (a levelled spell asks first, and offers the ritual ®); right-click casts a ritual without a slot.","Click a spell to cast it (a levelled spell asks first, and offers the ritual ®); right-click casts a ritual without a slot.","Yapmak için büyüye tıkla (seviyeli büyü önce sorar, ritüel ® seçeneğini de verir); sağ tık ritüeli yuva harcamadan yapar."
 "Cast (uses a {0} slot, {1} left)","Cast (uses a {0} slot, {1} left)","Büyü yap (bir {0} yuvası kullanır, {1} kaldı)"
 Cast (uses a slot),Cast (uses a slot),Büyü yap (bir yuva kullanır)
 "Cast as a ritual (no slot, 10 minutes longer)","Cast as a ritual (no slot, 10 minutes longer)","Ritüel olarak yap (yuva yok, 10 dakika daha uzun)"
@@ -1989,17 +1989,17 @@ Chromatic Infusion,Chromatic Infusion,
 Reactive Resistance,Reactive Resistance,
 Protective Wings,Protective Wings,
 Telekinetic Reprisal,Telekinetic Reprisal,
-Regain 1d10 + fighter level hit points.,Regain 1d10 + fighter level hit points.,
-Take one additional action this turn.,Take one additional action this turn.,
-"Advantage on Strength checks and saves, +rage damage on Strength melee hits, resistance to bludgeoning, piercing and slashing.","Advantage on Strength checks and saves, +rage damage on Strength melee hits, resistance to bludgeoning, piercing and slashing.",
-Advantage on your Strength melee attacks this turn; attacks against you have advantage until your next turn.,Advantage on your Strength melee attacks this turn; attacks against you have advantage until your next turn.,
-Cunning Action: Dash,Cunning Action: Dash,
-Dash as a bonus action.,Dash as a bonus action.,
-Cunning Action: Disengage,Cunning Action: Disengage,
-Disengage as a bonus action.,Disengage as a bonus action.,
-Cunning Action: Hide,Cunning Action: Hide,
-Hide as a bonus action.,Hide as a bonus action.,
-Advantage on your next attack this turn; you can't move this turn.,Advantage on your next attack this turn; you can't move this turn.,
+Regain 1d10 + fighter level hit points.,Regain 1d10 + fighter level hit points.,1d10 + savaşçı seviyen kadar can kazan.
+Take one additional action this turn.,Take one additional action this turn.,Bu tur fazladan bir eylem yap.
+"Advantage on Strength checks and saves, +rage damage on Strength melee hits, resistance to bludgeoning, piercing and slashing.","Advantage on Strength checks and saves, +rage damage on Strength melee hits, resistance to bludgeoning, piercing and slashing.","Güç zarları ve kurtarmaları avantajlı, Güçle yapılan yakın isabetlere öfke hasarı eklenir; ezici, delici ve kesici hasara dirençlisin."
+Advantage on your Strength melee attacks this turn; attacks against you have advantage until your next turn.,Advantage on your Strength melee attacks this turn; attacks against you have advantage until your next turn.,Bu tur Güçle yaptığın yakın saldırılar avantajlı; sonraki turuna kadar sana yapılan saldırılar da avantajlı.
+Cunning Action: Dash,Cunning Action: Dash,Kurnaz Eylem: Koşma
+Dash as a bonus action.,Dash as a bonus action.,Bonus eylemle Koşma.
+Cunning Action: Disengage,Cunning Action: Disengage,Kurnaz Eylem: Ayrılma
+Disengage as a bonus action.,Disengage as a bonus action.,Bonus eylemle Ayrılma.
+Cunning Action: Hide,Cunning Action: Hide,Kurnaz Eylem: Gizlenme
+Hide as a bonus action.,Hide as a bonus action.,Bonus eylemle Gizlenme.
+Advantage on your next attack this turn; you can't move this turn.,Advantage on your next attack this turn; you can't move this turn.,Bu turdaki sonraki saldırın avantajlı; bu tur hareket edemezsin.
 Martial Arts strike,Martial Arts strike,
 One unarmed strike as a bonus action after the Attack action.,One unarmed strike as a bonus action after the Attack action.,
 Spend 1 ki: two unarmed strikes as a bonus action.,Spend 1 ki: two unarmed strikes as a bonus action.,
@@ -2010,10 +2010,10 @@ Lay on Hands (HP pool),Lay on Hands (HP pool),
 Restore hit points from your pool.,Restore hit points from your pool.,
 "After a melee hit: spend a spell slot for 2d8 radiant (+1d8 per level above 1st, +1d8 vs undead or fiends).","After a melee hit: spend a spell slot for 2d8 radiant (+1d8 per level above 1st, +1d8 vs undead or fiends).",
 "An ally gains an inspiration die to add to one attack, check or save.","An ally gains an inspiration die to add to one attack, check or save.",
-Turn Undead,Turn Undead,
-Channel Divinity (Cleric),Channel Divinity (Cleric),
-Undead within 30 ft make a Wisdom save or are turned for 1 minute (destroyed at low CR).,Undead within 30 ft make a Wisdom save or are turned for 1 minute (destroyed at low CR).,
-Exhale destructive energy (Dex or Con save).,Exhale destructive energy (Dex or Con save).,
+Turn Undead,Turn Undead,Ölümsüzleri Kov
+Channel Divinity (Cleric),Channel Divinity (Cleric),İlahi Yönlendirme (Rahip)
+Undead within 30 ft make a Wisdom save or are turned for 1 minute (destroyed at low CR).,Undead within 30 ft make a Wisdom save or are turned for 1 minute (destroyed at low CR).,30 ft içindeki ölümsüzler Bilgelik kurtarması yapar; başaramayan 1 dakika kaçar (düşük ZD'liler yok olur).
+Exhale destructive energy (Dex or Con save).,Exhale destructive energy (Dex or Con save).,Yıkıcı bir enerji üfle (Çeviklik ya da Dayanıklılık kurtarması).
 Touch a creature: it regains hit points equal to your level.,Touch a creature: it regains hit points equal to your level.,
 "When reduced to 0 hit points, drop to 1 instead (once per long rest).","When reduced to 0 hit points, drop to 1 instead (once per long rest).",
 Turn into a beast (pick its stat block); its hit points take damage first.,Turn into a beast (pick its stat block); its hit points take damage first.,
@@ -2113,26 +2113,26 @@ Dash as a bonus action,Dash as a bonus action,
 Expeditious Retreat: Dash,Expeditious Retreat: Dash,
 Move Hex,Move Hex,
 Move Hunter's Mark,Move Hunter's Mark,
-Double your movement this turn.,Double your movement this turn.,
-Your movement doesn't provoke opportunity attacks this turn.,Your movement doesn't provoke opportunity attacks this turn.,
-Dodge,Dodge,
-Attacks against you have disadvantage and you make Dex saves with advantage until your next turn.,Attacks against you have disadvantage and you make Dex saves with advantage until your next turn.,
-The next attack an ally makes against the target (within 5 ft of you) has advantage.,The next attack an ally makes against the target (within 5 ft of you) has advantage.,
-Stealth check against the foes' passive Perception: unseen until you attack.,Stealth check against the foes' passive Perception: unseen until you attack.,
-Perception check: find hidden creatures.,Perception check: find hidden creatures.,
-Hold an action for a trigger; it uses your reaction.,Hold an action for a trigger; it uses your reaction.,
-Use an Object,Use an Object,
-"Drink a potion, pull a lever...","Drink a potion, pull a lever...",
-Grapple,Grapple,
-Athletics against the target's Athletics or Acrobatics: grappled.,Athletics against the target's Athletics or Acrobatics: grappled.,
-Athletics contest: knock the target prone or push it 5 ft.,Athletics contest: knock the target prone or push it 5 ft.,
+Double your movement this turn.,Double your movement this turn.,Bu tur hareketin iki katına çıkar.
+Your movement doesn't provoke opportunity attacks this turn.,Your movement doesn't provoke opportunity attacks this turn.,Bu tur hareketin fırsat saldırısı doğurmaz.
+Dodge,Dodge,Sakınma
+Attacks against you have disadvantage and you make Dex saves with advantage until your next turn.,Attacks against you have disadvantage and you make Dex saves with advantage until your next turn.,"Sonraki turuna kadar sana yapılan saldırılar dezavantajlı, Çeviklik kurtarmaların avantajlıdır."
+The next attack an ally makes against the target (within 5 ft of you) has advantage.,The next attack an ally makes against the target (within 5 ft of you) has advantage.,Bir müttefikinin hedefe (5 ft yakınında) yapacağı sonraki saldırı avantajlı olur.
+Stealth check against the foes' passive Perception: unseen until you attack.,Stealth check against the foes' passive Perception: unseen until you attack.,Düşmanların pasif Algısına karşı Gizlilik zarı: saldırana kadar görünmezsin.
+Perception check: find hidden creatures.,Perception check: find hidden creatures.,Algı zarı: gizlenmiş yaratıkları bul.
+Hold an action for a trigger; it uses your reaction.,Hold an action for a trigger; it uses your reaction.,Bir eylemi bir tetikleyiciye sakla; tepkini harcar.
+Use an Object,Use an Object,Eşya kullan
+"Drink a potion, pull a lever...","Drink a potion, pull a lever...","İksir iç, kol çek..."
+Grapple,Grapple,Tut
+Athletics against the target's Athletics or Acrobatics: grappled.,Athletics against the target's Athletics or Acrobatics: grappled.,"Atletizmin, hedefin Atletizm ya da Akrobasisine karşı: tutulur."
+Athletics contest: knock the target prone or push it 5 ft.,Athletics contest: knock the target prone or push it 5 ft.,Atletizm çekişmesi: hedefi yere ser ya da 5 ft it.
 "Break free of a grapple or restraint (Athletics / Acrobatics, or the effect's check).","Break free of a grapple or restraint (Athletics / Acrobatics, or the effect's check).",
 Stand up,Stand up,Ayağa kalk
 Stand from prone: costs half your speed.,Stand from prone: costs half your speed.,
-Stabilize,Stabilize,
-Medicine check (DC 10) on a dying creature within 5 ft.,Medicine check (DC 10) on a dying creature within 5 ft.,
+Stabilize,Stabilize,Hayatta tut
+Medicine check (DC 10) on a dying creature within 5 ft.,Medicine check (DC 10) on a dying creature within 5 ft.,5 ft yakınındaki ölmekte olan bir yaratığa Tıp zarı (ZD 10).
 Drop prone,Drop prone,Yere yat
-Fall prone (ranged attacks against you have disadvantage).,Fall prone (ranged attacks against you have disadvantage).,
+Fall prone (ranged attacks against you have disadvantage).,Fall prone (ranged attacks against you have disadvantage).,Yere yat (sana yapılan menzilli saldırılar dezavantajlı olur).
 "Ambience loops, timed events and one-shot effects for the table, heard here and in the Discord voice channel; streaming chosen apps; and the Discord bot (token, voice channel, log channel).","Ambience loops, timed events and one-shot effects for the table, heard here and in the Discord voice channel; streaming chosen apps; and the Discord bot (token, voice channel, log channel).",
 Sound,Sound,Ses
 Ask,Ask,Sor
@@ -2156,7 +2156,7 @@ Saved: half damage,Saved: half damage,
 "Aim it on the map: the attack or saving throw, damage and conditions are played out","Aim it on the map: the attack or saving throw, damage and conditions are played out",
 Condition with a duration,Condition with a duration,
 With a duration or a save…,With a duration or a save…,
-{0} rds,{0} rds,
+{0} rds,{0} rds,{0} tur
 save DC {0} {1},save DC {0} {1},
 Nothing to undo.,Nothing to undo.,Geri alınacak bir şey yok.
 Undone: {0},Undone: {0},
@@ -2264,11 +2264,11 @@ Follow the turn,Follow the turn,Sırayı izle
 uses a level {0} slot ({1} left),uses a level {0} slot ({1} left),
 "(pick one under Playing, or start the battle in the Initiative window)","(pick one under Playing, or start the battle in the Initiative window)",
 (out of combat: full budget for every action),(out of combat: full budget for every action),
-Level {0} slot ({1} left),Level {0} slot ({1} left),
-Level {0} pact slot ({1} left),Level {0} pact slot ({1} left),
-Cast at,Cast at,
-Uses: {0},Uses: {0},
-No spell slot left,No spell slot left,
+Level {0} slot ({1} left),Level {0} slot ({1} left),Seviye {0} yuva ({1} kaldı)
+Level {0} pact slot ({1} left),Level {0} pact slot ({1} left),Seviye {0} pakt yuvası ({1} kaldı)
+Cast at,Cast at,Yuva
+Uses: {0},Uses: {0},Harcanan: {0}
+No spell slot left,No spell slot left,Büyü yuvası kalmadı
 No creature to play,No creature to play,
 "Drag it onto the map, or click it and then a tile.","Drag it onto the map, or click it and then a tile.",
 Search props…,Search props…,
@@ -2307,7 +2307,7 @@ No limit,No limit,
 2 minutes,2 minutes,
 Bright,Bright,
 Dim,Dim,
-Dark,Dark,
+Dark,Dark,Koyu
 "Put every creature that isn't on the map yet on a free tile: the party on the left, the enemies on the right","Put every creature that isn't on the map yet on a free tile: the party on the left, the enemies on the right",
 (no saved encounters yet),(no saved encounters yet),
 Encounter '{0}' saved.,Encounter '{0}' saved.,
@@ -2434,8 +2434,8 @@ School › level,School › level,
 Unfold all,Unfold all,
 Fold all,Fold all,
 "Point at a spell, skill, feat or option to read about it here.","Point at a spell, skill, feat or option to read about it here.",
-About this class,About this class,
-Choices,Choices,
+About this class,About this class,Bu sınıf hakkında
+Choices,Choices,Seçimler
 "Add your players, then drag creatures here (or onto the map) from the drawer beside the map or the Library.","Add your players, then drag creatures here (or onto the map) from the drawer beside the map or the Library.",
 "Creation — race, ability scores, background","Creation — race, ability scores, background","Yaratılış — ırk, yetenek puanları, geçmiş"
 Show or hide the creation choices,Show or hide the creation choices,Yaratılış seçimlerini göster veya gizle
@@ -2683,7 +2683,7 @@ How many {0}? (of {1}),How many {0}? (of {1}),Kaç {0}? ({1} içinden)
 Team inventory,Team inventory,Takım envanteri
 Take it,Take it,Al
 Put it on the map,Put it on the map,Haritaya koy
-Use one up,Use one up,
+Use one up,Use one up,Bir tane harca
 Hand to,Hand to,Şuna ver
 Drop an item here to hand it to {0},Drop an item here to hand it to {0},{0} adlı kişiye vermek için bir eşyayı buraya bırak
 shared by the party,shared by the party,grubun ortak eşyaları
@@ -3043,15 +3043,15 @@ Protective Lights,Protective Lights,
 Flowers and Vines,Flowers and Vines,
 Bolt of Light,Bolt of Light,
 Wild Shape as a bonus action (Circle of the Moon): turn into a beast; its hit points take damage first.,Wild Shape as a bonus action (Circle of the Moon): turn into a beast; its hit points take damage first.,
-Harness Divine Power,Harness Divine Power,
-Spend a Channel Divinity: regain one expended spell slot of up to half your proficiency bonus (rounded up).,Spend a Channel Divinity: regain one expended spell slot of up to half your proficiency bonus (rounded up).,
+Harness Divine Power,Harness Divine Power,İlahi Gücü Topla
+Spend a Channel Divinity: regain one expended spell slot of up to half your proficiency bonus (rounded up).,Spend a Channel Divinity: regain one expended spell slot of up to half your proficiency bonus (rounded up).,Bir İlahi Yönlendirme harca: seviyesi en çok ustalık bonusunun yarısı kadar (yukarı yuvarlanır) harcanmış bir büyü yuvası geri gelir.
 Fiends and undead within 30 ft make a Wisdom save or are turned for 1 minute (or until they take damage).,Fiends and undead within 30 ft make a Wisdom save or are turned for 1 minute (or until they take damage).,
 Fey and fiends within 30 ft make a Wisdom save or are turned for 1 minute (or until they take damage).,Fey and fiends within 30 ft make a Wisdom save or are turned for 1 minute (or until they take damage).,
 A creature within 60 ft makes a Wisdom save (fiends and undead with disadvantage): frightened with speed 0 for 1 minute; on a success its speed is halved.,A creature within 60 ft makes a Wisdom save (fiends and undead with disadvantage): frightened with speed 0 for 1 minute; on a success its speed is halved.,
 Spectral vines: a creature within 10 ft makes a Strength or Dexterity save (its choice) or is restrained; it repeats the save at the end of each of its turns.,Spectral vines: a creature within 10 ft makes a Strength or Dexterity save (its choice) or is restrained; it repeats the save at the end of each of its turns.,
 Each foe within 30 ft makes a Wisdom save or is frightened for 1 minute (save again at the end of each of its turns).,Each foe within 30 ft makes a Wisdom save or is frightened for 1 minute (save again at the end of each of its turns).,
-Radiance of the Dawn,Radiance of the Dawn,
-"Each foe within 30 ft makes a Constitution save: 2d10 + cleric level radiant damage, half on a success.","Each foe within 30 ft makes a Constitution save: 2d10 + cleric level radiant damage, half on a success.",
+Radiance of the Dawn,Radiance of the Dawn,Şafağın Işıltısı
+"Each foe within 30 ft makes a Constitution save: 2d10 + cleric level radiant damage, half on a success.","Each foe within 30 ft makes a Constitution save: 2d10 + cleric level radiant damage, half on a success.","30 ft içindeki her düşman Dayanıklılık kurtarması yapar: 2d10 + rahip seviyesi kadar ışıltılı hasar, başarırsa yarısı."
 Twilight Sanctuary,Twilight Sanctuary,
 "For a minute, you and your allies within 30 ft gain 1d6 + cleric level temporary hit points on each turn (a charmed or frightened one shakes that off instead).","For a minute, you and your allies within 30 ft gain 1d6 + cleric level temporary hit points on each turn (a charmed or frightened one shakes that off instead).",
 Path to the Grave,Path to the Grave,
@@ -4079,7 +4079,7 @@ Clear the table feed for everyone,Clear the table feed for everyone,Masa akış�
 Say something to the table,Say something to the table,Masaya bir şey söyle
 Type a /command (/help),Type a /command (/help),Bir /komut yaz (/help)
 The DM keeps the battle map hidden. You see the turn order.,The DM keeps the battle map hidden. You see the turn order.,DM savaş haritasını gizli tutuyor. Sırayı görüyorsun.
-Drop,Drop,
+Drop,Drop,Bırak
 Warding Flare,Warding Flare,
 Interception,Interception,
 Arcane Deflection,Arcane Deflection,
@@ -4719,10 +4719,10 @@ Battlegrounds,Battlegrounds,
 Skirmish,Skirmish,
 Replay,Replay,
 Team {0},Team {0},
-The battle log,The battle log,
+The battle log,The battle log,Savaş günlüğü
 replay,replay,
 preparing,preparing,
-round {0},round {0},
+round {0},round {0},tur {0}
 over,over,
 Pick a lobby to watch or join,Pick a lobby to watch or join,
 The DM is preparing the battle,The DM is preparing the battle,
@@ -4735,7 +4735,7 @@ Ready - waiting for the DM to start the battle,Ready - waiting for the DM to sta
 Lobby - waiting for the DM to start the battle,Lobby - waiting for the DM to start the battle,
 Lobby - the players get ready,Lobby - the players get ready,
 Battle · round {0},Battle · round {0},
-The battle is over,The battle is over,
+The battle is over,The battle is over,Savaş bitti
 {0} battles won,{0} battles won,
 "Fights for fun, apart from the game: nothing of them stays, and your real character is never touched.","Fights for fun, apart from the game: nothing of them stays, and your real character is never touched.",
 No lobbies yet: the DM opens them.,No lobbies yet: the DM opens them.,
@@ -4745,7 +4745,7 @@ Back to my lobby,Back to my lobby,
 The DM is placing everyone and the opposition. The map shows once the DM confirms.,The DM is placing everyone and the opposition. The map shows once the DM confirms.,
 The battle is on.,The battle is on.,
 The battle is over - the lobby opens again when the DM finishes it.,The battle is over - the lobby opens again when the DM finishes it.,
-Show the map,Show the map,
+Show the map,Show the map,Haritayı göster
 "Join as a fighter above, or just watch.","Join as a fighter above, or just watch.",
 Take your level-up first.,Take your level-up first.,
 Build your hero first.,Build your hero first.,
@@ -4771,7 +4771,7 @@ Join to pick a team.,Join to pick a team.,
 Random,Random,
 "Standard array, by class","Standard array, by class",
 "Rolled (4d6, drop the lowest)","Rolled (4d6, drop the lowest)",
-Average,Average,
+Average,Average,Ortalama
 Maximum,Maximum,
 Rolled,Rolled,
 Magic items,Magic items,
@@ -4798,7 +4798,7 @@ Build your hero,Build your hero,
 Or take one of the DM's heroes below.,Or take one of the DM's heroes below.,
 Level up!,Level up!,
 "Spend an earned level: class, hit points, features, spells","Spend an earned level: class, hit points, features, spells",
-Change spells,Change spells,
+Change spells,Change spells,Büyüleri değiştir
 Between battles you may change your spells at will,Between battles you may change your spells at will,
 Team stash ({0}),Team stash ({0}),
 The arena's team inventory: trophies and what you share,The arena's team inventory: trophies and what you share,
@@ -4808,17 +4808,17 @@ Battles: {0},Battles: {0},
 Enter the arena,Enter the arena,
 "A level 1 hero: your race, class and scores; background, spells and gear are picked for you","A level 1 hero: your race, class and scores; background, spells and gear are picked for you",
 "Level 1, point buy: the rest is picked for you.","Level 1, point buy: the rest is picked for you.",
-Text,Text,
+Text,Text,Metin
 Your hero has no spells to pick.,Your hero has no spells to pick.,
 Your spells,Your spells,
-Roll a d{0},Roll a d{0},
-+2 to one score,+2 to one score,
-+1 to two scores,+1 to two scores,
-A feat,A feat,
+Roll a d{0},Roll a d{0},d{0} at
++2 to one score,+2 to one score,Bir yeteneğe +2
++1 to two scores,+1 to two scores,İki yeteneğe +1
+A feat,A feat,Bir hüner
 New spells,New spells,
-Into the spellbook,Into the spellbook,
-Features gained,Features gained,
-Gain the level,Gain the level,
+Into the spellbook,Into the spellbook,Büyü kitabına
+Features gained,Features gained,Kazanılan özellikler
+Gain the level,Gain the level,Seviyeyi al
 Join this lobby as a fighter,Join this lobby as a fighter,
 {0} watching,{0} watching,
 Medal of the Horizonback,Medal of the Horizonback,
@@ -5756,11 +5756,11 @@ Click for values; ‹ › step it,Click for values; ‹ › step it,Değerler i�
 Add “{0}”,Add “{0}”,“{0}” ekle
 Click to remove,Click to remove,Kaldırmak için tıkla
 exact,exact,tam
-Choose the item your Identify spell looks at.,Choose the item your Identify spell looks at.,
-None of your items is unidentified.,None of your items is unidentified.,
-Identify it,Identify it,
-Not an item,Not an item,
-"The spell looked at something else (a creature, an item the DM tells you about)","The spell looked at something else (a creature, an item the DM tells you about)",
+Choose the item your Identify spell looks at.,Choose the item your Identify spell looks at.,Tanımlama büyünün baktığı eşyayı seç.
+None of your items is unidentified.,None of your items is unidentified.,Tanımlanmamış eşyan yok.
+Identify it,Identify it,Tanımla
+Not an item,Not an item,Eşya değil
+"The spell looked at something else (a creature, an item the DM tells you about)","The spell looked at something else (a creature, an item the DM tells you about)","Büyü başka bir şeye baktı (bir yaratık, DM'in anlattığı bir eşya)"
 Identified: the players see what it is. Click to make it unidentified again.,Identified: the players see what it is. Click to make it unidentified again.,
 "Unidentified: the players see it as ""{0}"", with no description. Click to mark it identified.","Unidentified: the players see it as ""{0}"", with no description. Click to mark it identified.",
 Unidentified,Unidentified,
@@ -5867,22 +5867,10 @@ Holds:,Holds:,Tuttuğu:
 Ally,Ally,Müttefik
 Enemy,Enemy,Düşman
 in the shape of {0},in the shape of {0},{0} kılığında
-(open now),(open now),
-(shut now),(shut now),
+(open now),(open now),(şu an açık)
+(shut now),(shut now),(şu an kapalı)
 "Primal Beast: advantage on Strength attacks, +1d6 force on melee weapon hits, +10 ft speed, darkvision 120 ft","Primal Beast: advantage on Strength attacks, +1d6 force on melee weapon hits, +10 ft speed, darkvision 120 ft",
 "Great Tree: 10 temporary HP, advantage on Constitution saves and on Dexterity and Wisdom attacks","Great Tree: 10 temporary HP, advantage on Constitution saves and on Dexterity and Wisdom attacks",
-"Play the loops and effects on this computer's speakers.
-Turn it off when you are in the voice channel too, or you hear them twice.","Play the loops and effects on this computer's speakers.
-Turn it off when you are in the voice channel too, or you hear them twice.",
-"Mix the loops and effects into the music players hear on the player page
-(they press Listen there and set their own volume).","Mix the loops and effects into the music players hear on the player page
-(they press Listen there and set their own volume).",
-"Delay
-Holds the whole stream back by this many milliseconds. Useful for testing or lining the audio up with a video.","Delay
-Holds the whole stream back by this many milliseconds. Useful for testing or lining the audio up with a video.",
-"{0}
-From freesound.org: {1} (CC0)","{0}
-From freesound.org: {1} (CC0)",
 "{0} · {1}, {2}×{3} tiles","{0} · {1}, {2}×{3} tiles",
 Total cover,Total cover,
 Half cover,Half cover,
@@ -5891,49 +5879,12 @@ Replace the map with this arena? Everything drawn on it now goes (Ctrl+Z brings 
 "Ready battlegrounds of every size: walls, gates, cover and lights laid out","Ready battlegrounds of every size: walls, gates, cover and lights laid out",
 Load an arena…,Load an arena…,
 Replace this map with a premade arena: from a small pit to a whole battlefield,Replace this map with a premade arena: from a small pit to a whole battlefield,
-"{0}
-Added by hand (not on Discord): send them their portal link yourself.","{0}
-Added by hand (not on Discord): send them their portal link yourself.",
-"{0}
-Discord ID {1}","{0}
-Discord ID {1}",
 "Battlegrounds uses Dungeonomicon's bot: the token, the servers and their channels are read from its settings, never changed there. Change the token in Dungeonomicon; channels picked here last until Battlegrounds closes. Run the bot from one app at a time.","Battlegrounds uses Dungeonomicon's bot: the token, the servers and their channels are read from its settings, never changed there. Change the token in Dungeonomicon; channels picked here last until Battlegrounds closes. Run the bot from one app at a time.",
-"Bot token
-Saved on this computer; the bot starts by itself when the app opens.","Bot token
-Saved on this computer; the bot starts by itself when the app opens.",
 Dungeonomicon's bot token (read only: change it there),Dungeonomicon's bot token (read only: change it there),
 Bring the bot online when Battlegrounds opens (off: start it here when needed),Bring the bot online when Battlegrounds opens (off: start it here when needed),
-"Log channel
-Rolls, XP and the battle log are posted here.","Log channel
-Rolls, XP and the battle log are posted here.",
-"Log to a thread or voice channel chat
-When set, log messages go here instead of the log channel.","Log to a thread or voice channel chat
-When set, log messages go here instead of the log channel.",
-"{0}
-{1}","{0}
-{1}",
 •••••••• (Dungeonomicon's),•••••••• (Dungeonomicon's),
 No token in Dungeonomicon yet: enter it there,No token in Dungeonomicon yet: enter it there,
-"Void
-Nothing is sent to Discord.","Void
-Nothing is sent to Discord.",
 No bot token in Dungeonomicon yet: enter it there (Audio ▸ Discord bot).,No bot token in Dungeonomicon yet: enter it there (Audio ▸ Discord bot).,
-"Multiattack
-One Multiattack, built from this creature's own attacks: how many of each, alternatives (""or it makes two Longbow attacks"") and an attack it can trade for Spellcasting or another action. {0} creatures have one.","Multiattack
-One Multiattack, built from this creature's own attacks: how many of each, alternatives (""or it makes two Longbow attacks"") and an attack it can trade for Spellcasting or another action. {0} creatures have one.",
-"The apps streamed from the Audio window (and its loops and effects, if Player page is ticked there).
-Each player presses Listen on the page and sets their own volume.","The apps streamed from the Audio window (and its loops and effects, if Player page is ticked there).
-Each player presses Listen on the page and sets their own volume.",
-"Dungeonomicon Battlegrounds - duels, skirmishes and arena runs for D&D 5e, apart from any campaign: you open lobbies, the players join them from their own Battlegrounds link and fight.
-
-Open windows from the Window menu and drag their tabs to dock them anywhere: beside another window, as a tab, floating, or pinned to a side bar. Save arrangements under Layout.","Dungeonomicon Battlegrounds - duels, skirmishes and arena runs for D&D 5e, apart from any campaign: you open lobbies, the players join them from their own Battlegrounds link and fight.
-
-Open windows from the Window menu and drag their tabs to dock them anywhere: beside another window, as a tab, floating, or pinned to a side bar. Save arrangements under Layout.",
-"Dungeonomicon - an all-in-one Dungeon Master helper for D&D 5e with Discord bot support.
-
-Open windows from the Window menu and drag their tabs to dock them anywhere: beside another window, as a tab, floating, or pinned to a side bar. Save arrangements under Layout.","Dungeonomicon - an all-in-one Dungeon Master helper for D&D 5e with Discord bot support.
-
-Open windows from the Window menu and drag their tabs to dock them anywhere: beside another window, as a tab, floating, or pinned to a side bar. Save arrangements under Layout.",
 Sound quality,Sound quality,Ses kalitesi
 Picture quality,Picture quality,Görüntü kalitesi
 Potato,Potato,Patates
@@ -6085,7 +6036,7 @@ Grant a spell,Grant a spell,Büyü ver
 Grant {0},Grant {0},{0} ver
 Granted by the DM,Granted by the DM,DM tarafından verildi
 Granted by the DM: {0},Granted by the DM: {0},DM tarafından verildi: {0}
-cantrip,cantrip,cantrip
+cantrip,cantrip,küçük büyü
 Offered when choosing or preparing spells. Right-click to revoke.,Offered when choosing or preparing spells. Right-click to revoke.,Büyü seçerken ya da hazırlarken sunulur. Geri almak için sağ tıkla.
 Grant a spell: the character knows it from now on and can pick it,Grant a spell: the character knows it from now on and can pick it,Büyü ver: karakter artık onu bilir ve seçebilir
 "Spells the DM granted, on top of the class list","Spells the DM granted, on top of the class list",Sınıf listesine ek olarak DM'in verdiği büyüler
@@ -6302,3 +6253,424 @@ The buttons at the left edge open the windows; right-click one to give it a wind
 The buttons at the left edge open the windows; right-click one to give it a window of its own, on a second screen for example.","Dungeonomicon Battlegrounds - D&D 5e için, herhangi bir seferden bağımsız düellolar, çarpışmalar ve arena mücadeleleri: sen lobi açarsın, oyuncular kendi Battlegrounds bağlantılarından katılıp savaşır.
 
 Sol kenardaki düğmeler pencereleri açar; birine sağ tıklayarak onu kendi penceresine alabilirsin, örneğin ikinci ekrana."
+hit,hit,isabet
+critical hit,critical hit,kritik isabet
+success,success,başarılı
+failed,failed,başarısız
+DC,DC,ZD
+level {0} slot,level {0} slot,{0}. seviye yuva
+ritual,ritual,ritüel
+Unarmed Strike,Unarmed Strike,Silahsız Vuruş
+💚 {0} healed **{1}** (HP: {2}),💚 {0} healed **{1}** (HP: {2}),💚 {0} **{1}** iyileşti (CP: {2})
+💔 {0} took **{1}** damage (HP: {2}),💔 {0} took **{1}** damage (HP: {2}),💔 {0} **{1}** hasar aldı (CP: {2})
+✨ **{0}** gained **{1} XP**,✨ **{0}** gained **{1} XP**,✨ **{0}** **{1} XP** kazandı
+🛌 **{0}** took a long rest and is fully restored.,🛌 **{0}** took a long rest and is fully restored.,"🛌 **{0}** uzun dinlendi, tamamen toparlandı."
+🏕️ **{0}** took a short rest.,🏕️ **{0}** took a short rest.,🏕️ **{0}** kısa dinlendi.
+🎲 {0} spent a d{1} hit die and healed **{2}** (HP: {3}),🎲 {0} spent a d{1} hit die and healed **{2}** (HP: {3}),"🎲 {0} bir d{1} can zarı harcadı, **{2}** iyileşti (CP: {3})"
+🧪 **{0}** used **{t1}**.,🧪 **{0}** used **{t1}**.,🧪 **{0}** kullandı: **{t1}**.
+Sent {0}× {t1} from {2} to {3},Sent {0}× {t1} from {2} to {3},{2} → {3}: {0}× {t1}
+Added {0}× {t1} to {2},Added {0}× {t1} to {2},{2} aldı: {0}× {t1}
+Removed {0}× {t1} from {2},Removed {0}× {t1} from {2},{2} çıkardı: {0}× {t1}
+{0} puts {t1} in the team inventory,{0} puts {t1} in the team inventory,{0} takım envanterine koydu: {t1}
+{0} takes {t1} from the team inventory,{0} takes {t1} from the team inventory,{0} takım envanterinden aldı: {t1}
+{0} hits {1} ({2} vs AC {3}). {4}: react?,{0} hits {1} ({2} vs AC {3}). {4}: react?,"{0}, {1} hedefine isabet ettirdi ({2} vs ZS {3}). {4}: tepki versin mi?"
+{0} hits {1} ({2} vs AC {3}). React?,{0} hits {1} ({2} vs AC {3}). React?,"{0}, {1} hedefine isabet ettirdi ({2} vs ZS {3}). Tepki verecek misin?"
+{0} hits {1} with {t2} ({3} vs AC {4}). React?,{0} hits {1} with {t2} ({3} vs AC {4}). React?,"{0}, {1} hedefine isabet ettirdi: {t2} ({3} vs ZS {4}). Tepki verecek misin?"
+{0} misses {1} ({2} vs AC {3}). Add something?,{0} misses {1} ({2} vs AC {3}). Add something?,"{0}, {1} hedefini ıskaladı ({2} vs ZS {3}). Bir şey ekleyecek misin?"
+"Warding Flare on {0} (reroll, keep the lower)","Warding Flare on {0} (reroll, keep the lower)","Koruyucu Parıltı: {0} (yeniden atar, düşüğü sayılır)"
+Cast Shield (+5 AC),Cast Shield (+5 AC),Kalkan büyüsü yap (+5 ZS)
+Light mode,Light mode,Açık renkler
+Victory,Victory,Zafer
+Rounds: {0},Rounds: {0},Tur: {0}
+Foes defeated: {0},Foes defeated: {0},Yenilen düşman: {0}
+Down: {0},Down: {0},Düşenler: {0}
++{0} XP each,+{0} XP each,Kişi başı +{0} XP
+You can level up now,You can level up now,Artık seviye atlayabilirsin
+Concentration: a new one ends the one you hold,Concentration: a new one ends the one you hold,"Konsantrasyon: yenisi, sürdürdüğünü bitirir"
+Ritual: can be cast without a slot,Ritual: can be cast without a slot,Ritüel: yuva harcamadan yapılabilir
+"In your pack, not equipped","In your pack, not equipped","Çantanda, kuşanılmamış"
+Not equipped: equip it to attack with it.,Not equipped: equip it to attack with it.,Kuşanılmamış: saldırmak için kuşan.
+You are in a fight: rest once the battle is over.,You are in a fight: rest once the battle is over.,Savaştasın: savaş bitince dinlen.
+You are at full hit points: a hit die would be wasted.,You are at full hit points: a hit die would be wasted.,Canın tam: can zarı boşa gider.
+Click for the rolls,Click for the rolls,Zarlar için tıkla
+The rolls,The rolls,Zarlar
+Bonus action spell,Bonus action spell,Bonus eylem büyüsü
+Reaction spell,Reaction spell,Tepki büyüsü
+{0} gives {t1} from the team inventory to {2},{0} gives {t1} from the team inventory to {2},{0} takım envanterinden verdi: {t1} → {2}
+Pick your colours,Pick your colours,Renklerini seç
+Use these colours,Use these colours,Bu renkleri kullan
+Palette,Palette,Renk paleti
+Dark mode,Dark mode,Koyu renkler
+Light,Light,Açık
+"You can change them any time: ☀/☾ in the bar, and the palette under ⚙.","You can change them any time: ☀/☾ in the bar, and the palette under ⚙.",İstediğin zaman değiştirebilirsin: çubuktaki ☀/☾ ve ⚙ altındaki palet.
+Healing potion,Healing potion,İyileştirme iksiri
+Level up: choose what the level brings,Level up: choose what the level brings,Seviye atla: seviyenin getirdiklerini seç
+Level up {0}: choose what the level brings,Level up {0}: choose what the level brings,{0} seviye atlıyor: seviyenin getirdiklerini seç
+Ready to level up,Ready to level up,Seviye atlamaya hazır
+{0} can level up,{0} can level up,{0} seviye atlayabilir
+Click: go there,Click: go there,Tıkla: oraya git
+Click: show it on the map,Click: show it on the map,Tıkla: haritada göster
+"Tap a creature or any tile within {0} ft, then confirm","Tap a creature or any tile within {0} ft, then confirm","{0} ft içinde bir yaratığa ya da kareye dokun, sonra onayla"
+Click a creature or any tile within {0} ft,Click a creature or any tile within {0} ft,{0} ft içinde bir yaratığa ya da kareye tıkla
+Character sheet: show or hide it,Character sheet: show or hide it,Karakter kâğıdı: göster ya da gizle
+About {0},About {0},{0} hakkında
+Point at a choice to read about it.,Point at a choice to read about it.,Okumak için bir seçimin üstüne gel.
+Fold,Fold,Katla
+Unfold,Unfold,Aç
+Hide the battle log,Hide the battle log,Savaş günlüğünü gizle
+Show the battle log,Show the battle log,Savaş günlüğünü göster
+(Agree it with your DM first.),(Agree it with your DM first.),(Önce DM'inle anlaş.)
+Readied,Readied,Hazırlanmış
+1st level,1st level,1. seviye
+2nd level,2nd level,2. seviye
+3rd level,3rd level,3. seviye
+4th level,4th level,4. seviye
+5th level,5th level,5. seviye
+6th level,6th level,6. seviye
+7th level,7th level,7. seviye
+8th level,8th level,8. seviye
+9th level,9th level,9. seviye
+feed: {0}'s turn,feed: {0}'s turn,Sıra: {0}
+feed: {0}'s turn — round {1} begins,feed: {0}'s turn — round {1} begins,{1}. tur başlıyor — sıra: {0}
+feed: {0} moves {1} ft to {2},feed: {0} moves {1} ft to {2},{0} {1} ft yürüdü ({2})
+feed: {0} dashes ({1} ft of movement left),feed: {0} dashes ({1} ft of movement left),{0} koştu ({1} ft hareketi kaldı)
+feed: {0} grapples {1} ({2}),feed: {0} grapples {1} ({2}),{0} tuttu: {1} ({2})
+feed: {0} fails to grapple {1} ({2}),feed: {0} fails to grapple {1} ({2}),{0} tutamadı: {1} ({2})
+feed: {0} drags {1} along,feed: {0} drags {1} along,{0} sürüklüyor: {1}
+feed: {0} takes {1} damage,feed: {0} takes {1} damage,{0} {1} hasar aldı
+feed: {0} initiative set to {1},feed: {0} initiative set to {1},{0} inisiyatifi: {1}
+feed: {0} rolled initiative: {1},feed: {0} rolled initiative: {1},{0} inisiyatif attı: {1}
+feed: {0} is now {t1},feed: {0} is now {t1},{0} artık {t1}
+feed: {0} is no longer {t1},feed: {0} is no longer {t1},{0} artık {t1} değil
+feed: **{0}** is no longer **{t1}**,feed: **{0}** is no longer **{t1}**,**{0}** artık **{t1}** değil
+feed: {0}: the next attack against it has advantage,feed: {0}: the next attack against it has advantage,{0}: ona yapılacak sonraki saldırı avantajlı
+feed: {0} dodges,feed: {0} dodges,{0} sakınıyor
+feed: {0} stands up,feed: {0} stands up,{0} ayağa kalktı
+feed: {0} drops prone,feed: {0} drops prone,{0} yere yattı
+feed: {0} readies an action,feed: {0} readies an action,{0} bir eylem hazırladı
+feed: {0} takes steady aim,feed: {0} takes steady aim,{0} dikkatle nişan aldı
+feed: {0}: {t1} ends ({2}),feed: {0}: {t1} ends ({2}),{0}: {t1} bitti
+feed: {0} disengages,feed: {0} disengages,{0} savaştan ayrılıyor
+feed: {0} hides ({1}),feed: {0} hides ({1}),{0} gizlendi ({1})
+feed: {0} joined the battle,feed: {0} joined the battle,{0} savaşa katıldı
+feed: {0} left the battle,feed: {0} left the battle,{0} savaştan çıktı
+feed: {0} picks up {t1},feed: {0} picks up {t1},{0} yerden aldı: {t1}
+feed: {0} drops {t1} at {2},feed: {0} drops {t1} at {2},{0} yere bıraktı: {t1} ({2})
+feed: {0} writes in {1},feed: {0} writes in {1},{0} çantasına yazdı: {1}
+feed: **{0}** cast **{1}**,feed: **{0}** cast **{1}**,**{0}** büyü yaptı: **{1}**
+feed: {0} saving throw,feed: {0} saving throw,{0} kurtarma zarı
+It isn't your turn.,It isn't your turn.,Sıra sende değil.
+No action left,No action left,Eylem kalmadı
+No bonus action left,No bonus action left,Bonus eylem kalmadı
+card: Cantrip,card: Cantrip,küçük büyü
+card: level {0},card: level {0},{0}. seviye
+card: sphere,card: sphere,küre
+card: radius,card: radius,yarıçap
+card: cylinder,card: cylinder,silindir
+card: cone,card: cone,koni
+card: line,card: line,çizgi
+card: cube,card: cube,küp
+card: square,card: square,kare
+card: reach,card: reach,erişim
+card: range,card: range,menzil
+card: round,card: round,tur
+card: minute,card: minute,dakika
+card: hour,card: hour,saat
+card: day,card: day,gün
+card: up to,card: up to,en çok
+card: Self,card: Self,kendin
+card: Touch,card: Touch,dokunma
+card: ritual,card: ritual,ritüel
+card: Until dispelled,card: Until dispelled,bozulana dek
+card: Special,card: Special,özel
+card: Sight,card: Sight,görüş alanı
+card: Unlimited,card: Unlimited,sınırsız
+card: Melee spell attack,card: Melee spell attack,Yakın büyü saldırısı
+card: Ranged spell attack,card: Ranged spell attack,Menzilli büyü saldırısı
+card: {0} to hit,card: {0} to hit,isabet {0}
+card: heals {0},card: heals {0},{0} iyileştirir
+card: mod,card: mod,değiştirici
+card: {0} save,card: {0} save,{0} kurtarma
+card: (half on a save),card: (half on a save),(kurtarırsa yarısı)
+card: light,card: light,hafif
+card: heavy,card: heavy,ağır
+card: finesse,card: finesse,zarif
+card: two-handed,card: two-handed,iki elli
+card: versatile,card: versatile,çok yönlü
+card: thrown,card: thrown,fırlatılır
+card: ammunition,card: ammunition,cephaneli
+card: loading,card: loading,dolduruşlu
+Tavern Brawler grapple,Tavern Brawler grapple,Meyhane Kavgacısı: tut
+"Throw a weapon, anything in your pack, an item on the ground, a prop or a creature beside you - at a creature, or at any tile within range (no roll: it lands there).","Throw a weapon, anything in your pack, an item on the ground, a prop or a creature beside you - at a creature, or at any tile within range (no roll: it lands there).","Bir silahı, çantandaki ya da yerdeki bir eşyayı, yanındaki bir nesneyi ya da yaratığı fırlat: bir yaratığa ya da menzildeki bir kareye (karede zar yok, oraya düşer)."
+Unarmed strikes deal 1d4. After hitting with an unarmed strike: a bonus-action grapple.,Unarmed strikes deal 1d4. After hitting with an unarmed strike: a bonus-action grapple.,Silahsız vuruşların 1d4 hasar verir. Silahsız isabetten sonra bonus eylemle tutabilirsin.
+"Once per turn, a hit with a finesse or ranged weapon deals your Sneak Attack dice more when you have advantage or an ally stands within 5 ft of the target (and you don't have disadvantage). Off: the hit deals its normal damage.","Once per turn, a hit with a finesse or ranged weapon deals your Sneak Attack dice more when you have advantage or an ally stands within 5 ft of the target (and you don't have disadvantage). Off: the hit deals its normal damage.","Turda bir kez, zarif ya da menzilli silahla isabetin, avantajın varsa ya da hedefin 5 ft yakınında bir müttefikin varsa (ve dezavantajın yoksa) Sinsi Saldırı zarları kadar fazla hasar verir. Kapalı: normal hasar."
+card: Maximum hit points,card: Maximum hit points,En yüksek can
+card: {t0} saving throw,card: {t0} saving throw,{t0} kurtarma zarı
+card: {t0} modifier {1},card: {t0} modifier {1},{t0} değiştiricisi {1}
+"card: {t0}: d{1} hit die, {2} level(s)","card: {t0}: d{1} hit die, {2} level(s)","{t0}: d{1} can zarı, {2} seviye"
+card: Hit die results {0},card: Hit die results {0},Can zarı sonuçları {0}
+card: {t0} {1} x {2} levels = {3},card: {t0} {1} x {2} levels = {3},{t0} {1} × {2} seviye = {3}
+card: Base score {0} ({1}),card: Base score {0} ({1}),Temel puan {0}
+card: Race ({t0}) {1},card: Race ({t0}) {1},Irk ({t0}) {1}
+card: = {0}  (modifier {1}),card: = {0}  (modifier {1}),= {0}  (değiştirici {1})
+card: Base walking speed {0} ft ({t1}),card: Base walking speed {0} ft ({t1}),Temel yürüme hızı {0} ft ({t1})
+card: Total level {0}: {1},card: Total level {0}: {1},Toplam seviye {0}: {1}
+card: {0} base,card: {0} base,{0} taban
+card: = {0} ft,card: = {0} ft,= {0} ft
+card: Resistances: {t0},card: Resistances: {t0},Dirençler: {t0}
+card: Immunities: {t0},card: Immunities: {t0},Bağışıklıklar: {t0}
+card: Vulnerabilities: {t0},card: Vulnerabilities: {t0},Savunmasızlıklar: {t0}
+card: {0} lb ({t1}),card: {0} lb ({t1}),{0} lb ({t1})
+card: Weight {0} lb,card: Weight {0} lb,Ağırlık {0} lb
+card: Mastery: {t0} ({t1}),card: Mastery: {t0} ({t1}),Ustalık: {t0} ({t1})
+card: Unencumbered,card: Unencumbered,yük altında değil
+card: Encumbered,card: Encumbered,yük altında
+card: Heavily Encumbered,card: Heavily Encumbered,ağır yük altında
+card: improvised,card: improvised,doğaçlama
+card: Race,card: Race,Irk
+card: Background,card: Background,Geçmiş
+card: Class,card: Class,Sınıf
+card: Feat,card: Feat,Hüner
+card: Choice,card: Choice,Seçim
+card: Primal Path,card: Primal Path,İlkel Yol
+card: Arcane Tradition,card: Arcane Tradition,Büyü Geleneği
+card: Roguish Archetype,card: Roguish Archetype,Haydut Arketipi
+card: Divine Domain,card: Divine Domain,İlahi Alan
+card: Martial Archetype,card: Martial Archetype,Savaşçı Arketipi
+card: Monastic Tradition,card: Monastic Tradition,Manastır Geleneği
+card: Sacred Oath,card: Sacred Oath,Kutsal Yemin
+card: Ranger Archetype,card: Ranger Archetype,Korucu Arketipi
+card: Ranger Conclave,card: Ranger Conclave,Korucu Meclisi
+card: Otherworldly Patron,card: Otherworldly Patron,Öte Dünyalı Hami
+card: Sorcerous Origin,card: Sorcerous Origin,Büyü Kökeni
+card: Bard College,card: Bard College,Ozan Koleji
+card: Druid Circle,card: Druid Circle,Druid Çemberi
+card: Artificer Specialist,card: Artificer Specialist,Zanaatkâr Uzmanlığı
+card: medium,card: medium,orta
+card: shield,card: shield,kalkan
+card: simple,card: simple,basit
+card: martial,card: martial,savaş
+Unidentified {t0},Unidentified {t0},Tanımlanmamış {t0}
+wondrous item,wondrous item,harika eşya
+"A magic item: what it does is unknown until it is identified (the Identify spell, or the DM).","A magic item: what it does is unknown until it is identified (the Identify spell, or the DM).",Büyülü bir eşya: ne yaptığı tanımlanana dek bilinmez (Tanımlama büyüsü ya da DM).
+Knock it prone,Knock it prone,Yere ser
+Push it 5 ft away,Push it 5 ft away,5 ft it
+Cast as a reaction when it applies,Cast as a reaction when it applies,Uygun an gelince tepki olarak yapılır
+battleaxe,battleaxe,savaş baltası
+longsword,longsword,uzun kılıç
+shortsword,shortsword,kısa kılıç
+greatsword,greatsword,büyük kılıç
+greataxe,greataxe,büyük balta
+handaxe,handaxe,el baltası
+mace,mace,gürz
+warhammer,warhammer,savaş çekici
+maul,maul,balyoz
+dagger,dagger,hançer
+rapier,rapier,meç (rapier)
+scimitar,scimitar,pala
+spear,spear,mızrak
+halberd,halberd,teber
+longbow,longbow,uzun yay
+shortbow,shortbow,kısa yay
+quarterstaff,quarterstaff,asa (quarterstaff)
+flail,flail,zincirli gürz
+morningstar,morningstar,dikenli gürz
+trident,trident,üçlü mızrak
+club,club,sopa
+greatclub,greatclub,büyük sopa
+javelin,javelin,cirit
+whip,whip,kırbaç
+shield,shield,kalkan
+ring,ring,yüzük
+rod,rod,çubuk
+wand,wand,asa
+staff,staff,asa
+armor,armor,zırh
+weapon,weapon,silah
+card: {t0} {1} {2} Dex,card: {t0} {1} {2} Dex,{t0} {1} {2} Çev
+Source: {0},Source: {0},Kaynak: {0}
+feed: {0} casts {t1}: a lasting area of {2} tiles,feed: {0} casts {t1}: a lasting area of {2} tiles,{0} büyü yaptı: {t1} ({2} karelik kalıcı alan)
+feed: {0} casts {t1} on {2},feed: {0} casts {t1} on {2},{0} büyü yaptı: {t1} → {2}
+feed: {0} casts {t1},feed: {0} casts {t1},{0} büyü yaptı: {t1}
+feed: {0} uses {t1}: +{2} HP,feed: {0} uses {t1}: +{2} HP,"{0}: {t1}, +{2} CP"
+feed: {0} uses {t1} on {2},feed: {0} uses {t1} on {2},{0} · {t1} → {2}
+feed: {0} uses {t1},feed: {0} uses {t1},{0}: {t1}
+feed: {0} ends concentration,feed: {0} ends concentration,{0} konsantrasyonu bıraktı
+feed: {0} loses concentration on {t1},feed: {0} loses concentration on {t1},{0} konsantrasyonunu kaybetti: {t1}
+feed: {0} keeps concentration on {t1},feed: {0} keeps concentration on {t1},{0} konsantrasyonunu korudu: {t1}
+feed: {0} heals {1},feed: {0} heals {1},{0} {1} iyileşti
+feed: {0} rages ({1}),feed: {0} rages ({1}),{0} öfkelendi
+feed: {0} ends {t1},feed: {0} ends {t1},{0} bitirdi: {t1}
+card: End concentration ({t0}),card: End concentration ({t0}),Konsantrasyonu bırak ({t0})
+card: Move {t0},card: Move {t0},Taşı: {t0}
+card: Attack with {t0},card: Attack with {t0},Saldır: {t0}
+card: Opportunity attack ({t0}),card: Opportunity attack ({t0}),Fırsat saldırısı ({t0})
+card: Dismiss {t0},card: Dismiss {t0},Gönder: {t0}
+card: Command {t0},card: Command {t0},Buyur: {t0}
+feed: Initiative: {0},feed: Initiative: {0},İnisiyatif: {0}
+feed: {0} gained **{1}**,feed: {0} gained **{1}**,{0} **{1}** kazandı
+feed: {0} took a long rest,feed: {0} took a long rest,{0} uzun dinlendi
+feed: {0} took a short rest,feed: {0} took a short rest,{0} kısa dinlendi
+card: Source: {0} · {t1},card: Source: {0} · {t1},Kaynak: {0} · {t1}
+card: Armor Class {0},card: Armor Class {0},Zırh Sınıfı {0}
+card: Damage {0},card: Damage {0},Hasar {0}
+card: Requires attunement (attuned),card: Requires attunement (attuned),Uyumlanma ister (uyumlu)
+card: Requires attunement (not attuned - no effect),card: Requires attunement (not attuned - no effect),Uyumlanma ister (uyumlu değil: etkisi yok)
+card: common,card: common,yaygın
+card: uncommon,card: uncommon,nadir görülen
+card: rare,card: rare,nadir
+card: very rare,card: very rare,çok nadir
+card: legendary,card: legendary,efsanevi
+card: artifact,card: artifact,yapıt
+card: Hit die d{0},card: Hit die d{0},Can zarı d{0}
+card: Saving throws: {t0},card: Saving throws: {t0},Kurtarma zarları: {t0}
+card: Armor: {t0},card: Armor: {t0},Zırh: {t0}
+card: Weapons: {t0},card: Weapons: {t0},Silahlar: {t0}
+card: Tools: {t0},card: Tools: {t0},Aletler: {t0}
+card: Skills: {t0},card: Skills: {t0},Beceriler: {t0}
+card: Level {0} features:,card: Level {0} features:,Seviye {0} özellikleri:
+card: Level {0}: {t1},card: Level {0}: {t1},Seviye {0}: {t1}
+card: Subclasses: {t0},card: Subclasses: {t0},Alt sınıflar: {t0}
+card: {t0} save DC,card: {t0} save DC,{t0} kurtarma ZD
+card: {t0} prepared,card: {t0} prepared,{t0} hazır büyü
+card: {t0} spell attack,card: {t0} spell attack,{t0} büyü saldırısı
+card: 1st,card: 1st,1.
+page: {0} of {1},page: {0} of {1},{0}/{1}
+page: {0} hit points,page: {0} hit points,{0} can
+page: Lower {0},page: Lower {0},Azalt: {0}
+page: Raise {0},page: Raise {0},Artır: {0}
+page: by {0},page: by {0},yazan: {0}
+page: over,page: over,bitti
+page: any,page: any,herhangi
+feed: {0} is now level {1},feed: {0} is now level {1},{0} artık {1}. seviye
+feed: **{0}** reached level **{1}** ({2})!,feed: **{0}** reached level **{1}** ({2})!,**{0}** **{1}. seviyeye** ulaştı!
+"feed: Needs {0} ft, {1} ft left","feed: Needs {0} ft, {1} ft left","{0} ft gerekiyor, {1} ft kaldı"
+feed: That space is taken,feed: That space is taken,Orası dolu
+feed: No way there,feed: No way there,Oraya yol yok
+feed: That tile is taken or off the map.,feed: That tile is taken or off the map.,O kare dolu ya da haritanın dışında.
+feed: You already cast a leveled spell this turn; a bonus-action spell isn't allowed,feed: You already cast a leveled spell this turn; a bonus-action spell isn't allowed,Bu tur seviyeli bir büyü yaptın; bonus eylem büyüsü yapamazsın
+feed: You already cast a bonus-action spell this turn,feed: You already cast a bonus-action spell this turn,Bu tur zaten bonus eylem büyüsü yaptın
+feed: After a bonus-action spell only a cantrip can be cast this turn,feed: After a bonus-action spell only a cantrip can be cast this turn,Bonus eylem büyüsünden sonra bu tur yalnızca küçük büyü yapılabilir
+feed: Casting it takes longer than a turn,feed: Casting it takes longer than a turn,Yapması bir turdan uzun sürüyor
+feed: Haste's extra action can't cast a spell,feed: Haste's extra action can't cast a spell,Hız'ın ek eylemiyle büyü yapılamaz
+feed: No uses left today,feed: No uses left today,Bugünlük hakkı bitti
+feed: Not recharged,feed: Not recharged,Henüz dolmadı
+feed: Used until a rest,feed: Used until a rest,Dinlenene kadar harcandı
+feed: Used until a short rest,feed: Used until a short rest,Kısa dinlenene kadar harcandı
+feed: Used until a long rest,feed: Used until a long rest,Uzun dinlenene kadar harcandı
+feed: Used until a {0} rest,feed: Used until a {0} rest,Dinlenene kadar harcandı
+feed: No {0} left,feed: No {0} left,{0} kalmadı
+feed: {0} can't move,feed: {0} can't move,{0} hareket edemiyor
+feed: {0} is too frightened of {1} to move closer,feed: {0} is too frightened of {1} to move closer,"{0}, {1} yüzünden çok korkuyor, yaklaşamaz"
+feed: No spent spell slot it can bring back,feed: No spent spell slot it can bring back,Geri getirebileceği harcanmış bir yuva yok
+feed: No target in reach,feed: No target in reach,Erişimde hedef yok
+feed: Out of reach,feed: Out of reach,Erişim dışı
+feed: Already used this turn,feed: Already used this turn,Bu tur kullanıldı
+feed: It isn't {0}'s turn,feed: It isn't {0}'s turn,Sıra onda değil: {0}
+feed: Only {0} use(s) of {t1} left.,feed: Only {0} use(s) of {t1} left.,{t1}: {0} kullanım kaldı.
+feed: That item isn't there any more.,feed: That item isn't there any more.,O eşya artık orada değil.
+feed: {0} can't be more than {1}.,feed: {0} can't be more than {1}.,{0} en çok {1} olabilir.
+feed: Only your own creatures' numbers are shown.,feed: Only your own creatures' numbers are shown.,Yalnızca kendi yaratıklarının sayıları gösterilir.
+feed: {0} is in a fight: rest once the battle is over.,feed: {0} is in a fight: rest once the battle is over.,{0} savaşta: savaş bitince dinlenin.
+feed: {0} is at full hit points: a hit die would be wasted.,feed: {0} is at full hit points: a hit die would be wasted.,{0} tam canda: can zarı boşa gider.
+feed: That roll is too long: 60 characters at most.,feed: That roll is too long: 60 characters at most.,Bu zar çok uzun: en fazla 60 karakter.
+feed: Commands start with / (try /help).,feed: Commands start with / (try /help).,Komutlar / ile başlar (/help'i dene).
+feed: Only the DM can use that command.,feed: Only the DM can use that command.,Bu komutu yalnızca DM kullanabilir.
+feed: {0} isn't in the battle.,feed: {0} isn't in the battle.,{0} savaşta değil.
+feed: Nothing is waiting for your answer.,feed: Nothing is waiting for your answer.,Cevabını bekleyen bir şey yok.
+feed: Drop it next to you.,feed: Drop it next to you.,Yanına bırak.
+feed: {0} already has it.,feed: {0} already has it.,{0} ona zaten sahip.
+feed: Put it on a tile of the map.,feed: Put it on a tile of the map.,Haritada bir kareye koy.
+feed: {0} doesn't have '{t1}'.,feed: {0} doesn't have '{t1}'.,{0} buna sahip değil: {t1}.
+feed: That isn't one of your characters.,feed: That isn't one of your characters.,Bu senin karakterlerinden biri değil.
+feed: Item name cannot be empty.,feed: Item name cannot be empty.,Eşyanın adı boş olamaz.
+feed: The team inventory doesn't have '{t0}'.,feed: The team inventory doesn't have '{t0}'.,Takım envanterinde yok: {t0}.
+feed: The team inventory is full; take some items out first.,feed: The team inventory is full; take some items out first.,Takım envanteri dolu; önce birkaç eşya çıkarın.
+feed: The team inventory doesn't have {0}× '{t1}'. (Has: {2}),feed: The team inventory doesn't have {0}× '{t1}'. (Has: {2}),Takım envanterinde {0}× {t1} yok. (Var: {2})
+feed: {0} has only {1}× '{t2}'.,feed: {0} has only {1}× '{t2}'.,{0} yalnızca {1}× {t2} taşıyor.
+feed: {0} doesn't have {1}× '{t2}'. (Has: {3}),feed: {0} doesn't have {1}× '{t2}'. (Has: {3}),{0} o kadar taşımıyor: {1}× {t2} (var: {3})
+feed: Not enough '{t0}'. (Have: {1}),feed: Not enough '{t0}'. (Have: {1}),Yeterli değil: {t0} (var: {1})
+feed: You don't have {0}× '{t1}'. (Have: {2}),feed: You don't have {0}× '{t1}'. (Have: {2}),Sende {0}× {t1} yok. (Var: {2})
+feed: Not enough {t0}.,feed: Not enough {t0}.,Yeterli {t0} yok.
+feed: Empty expression,feed: Empty expression,Zar yazılmamış
+feed: That is too much to roll at once.,feed: That is too much to roll at once.,Bir seferde bu kadar zar atılamaz.
+feed: No valid dice or numbers found,feed: No valid dice or numbers found,Geçerli bir zar ya da sayı yok
+feed: Can't read '{0}' in the dice: write them like 2d6+3.,feed: Can't read '{0}' in the dice: write them like 2d6+3.,Zarda '{0}' anlaşılmadı: 2d6+3 gibi yaz.
+feed: Dice must have positive sides and count,feed: Dice must have positive sides and count,Zarın yüzü ve sayısı sıfırdan büyük olmalı
+"feed: That is too much to roll at once (at most {0} dice, of up to {1} sides).","feed: That is too much to roll at once (at most {0} dice, of up to {1} sides).","Bir seferde bu kadar zar atılamaz (en çok {0} zar, {1} yüze kadar)."
+feed: {0} is down.,feed: {0} is down.,{0} yerde yatıyor.
+feed: {0} isn't a creature to attack.,feed: {0} isn't a creature to attack.,{0} saldırılacak bir yaratık değil.
+feed: {0} can't cast {t1}.,feed: {0} can't cast {t1}.,{0} bu büyüyü yapamıyor: {t1}.
+feed: That item isn't on the ground any more.,feed: That item isn't on the ground any more.,O eşya artık yerde değil.
+feed: There are too many items on the ground; pick some up first.,feed: There are too many items on the ground; pick some up first.,Yerde çok fazla eşya var; önce birkaçını alın.
+feed: {0} doesn't carry {1}× {t2}.,feed: {0} doesn't carry {1}× {t2}.,{0} üstünde {1}× {t2} taşımıyor.
+feed: {0} doesn't carry '{t1}'.,feed: {0} doesn't carry '{t1}'.,{0} üstünde {t1} taşımıyor.
+feed: Throw it somewhere on the map.,feed: Throw it somewhere on the map.,Haritada bir yere fırlat.
+feed: {0} can't carry more than {1}× {t2}.,feed: {0} can't carry more than {1}× {t2}.,{0} en çok {1}× {t2} taşıyabilir.
+feed: {0} isn't on the map.,feed: {0} isn't on the map.,{0} haritada değil.
+feed: {0} is out of reach.,feed: {0} is out of reach.,{0} erişim dışında.
+feed: Throw it at someone else.,feed: Throw it at someone else.,Başka birine fırlat.
+feed: {0} can't throw things in {1} form.,feed: {0} can't throw things in {1} form.,{0} bu biçimdeyken bir şey fırlatamaz.
+feed: That spot is out of range ({0} ft).,feed: That spot is out of range ({0} ft).,O nokta menzil dışında ({0} ft).
+feed: That can't be thrown.,feed: That can't be thrown.,Bu fırlatılamaz.
+feed: The {0} is out of reach.,feed: The {0} is out of reach.,Erişim dışında: {0}.
+feed: {0} can't throw itself.,feed: {0} can't throw itself.,{0} kendini fırlatamaz.
+feed: {0} isn't concentrating on anything.,feed: {0} isn't concentrating on anything.,{0} hiçbir şeye konsantre değil.
+feed: No free ground beside you to spread it on.,feed: No free ground beside you to spread it on.,Yanında bunu yayacak boş yer yok.
+feed: {0} can't use that in {1} form.,feed: {0} can't use that in {1} form.,{0} bu biçimdeyken onu kullanamaz.
+feed: {t0} needs attunement first.,feed: {t0} needs attunement first.,Önce uyumlanmak gerekiyor: {t0}.
+feed: {t0} can't cast {t1} again until the next dawn.,feed: {t0} can't cast {t1} again until the next dawn.,{t0} bir sonraki şafağa kadar yeniden yapamaz: {t1}.
+feed: {0} is too far away to give the potion to.,feed: {0} is too far away to give the potion to.,{0} iksiri vermek için çok uzakta.
+feed: {t0} can't be used in a fight.,feed: {t0} can't be used in a fight.,Savaşta kullanılamaz: {t0}.
+feed: {0} can't read in {1} form.,feed: {0} can't read in {1} form.,{0} bu biçimdeyken okuyamaz.
+feed: {t0} isn't a spell scroll.,feed: {t0} isn't a spell scroll.,Büyü tomarı değil: {t0}.
+feed: {0} is out of range ({1} ft),feed: {0} is out of range ({1} ft),{0} menzil dışında ({1} ft)
+feed: {0} is out of reach (5 ft),feed: {0} is out of reach (5 ft),{0} erişim dışında (5 ft)
+feed: {0} doesn't know {t1}.,feed: {0} doesn't know {t1}.,{0} bunu bilmiyor: {t1}.
+feed: {0} needs {1} sorcery points.,feed: {0} needs {1} sorcery points.,{0} için {1} büyü puanı gerekiyor.
+feed: {t0} is cast as a reaction: it's offered when it applies.,feed: {t0} is cast as a reaction: it's offered when it applies.,{t0} tepki olarak yapılır: uygun an gelince sorulur.
+feed: {0} is in magical silence: no spells with a verbal component.,feed: {0} is in magical silence: no spells with a verbal component.,{0} büyülü sessizlikte: sözlü bileşenli büyü yapılamaz.
+feed: {0} can't speak.,feed: {0} can't speak.,{0} konuşamıyor.
+feed: {0} can't cast spells now.,feed: {0} can't cast spells now.,{0} şu an büyü yapamıyor.
+feed: {0} can't cast spells while raging.,feed: {0} can't cast spells while raging.,{0} öfkeliyken büyü yapamaz.
+feed: {0} can't cast spells in {1} form.,feed: {0} can't cast spells in {1} form.,{0} bu biçimdeyken büyü yapamaz.
+feed: {0} needs a melee weapon in hand.,feed: {0} needs a melee weapon in hand.,{0} elinde bir yakın dövüş silahı tutmalı.
+feed: That's too far to teleport.,feed: That's too far to teleport.,Işınlanmak için çok uzak.
+feed: No ranged weapon equipped.,feed: No ranged weapon equipped.,Kuşanılmış menzilli silah yok.
+feed: {0} doesn't have {t1} known or prepared.,feed: {0} doesn't have {t1} known or prepared.,{0} bunu bilmiyor ya da hazırlamadı: {t1}.
+feed: {0} has no way left to cast {t1}.,feed: {0} has no way left to cast {t1}.,{0} bunu yapacak yuva bulamıyor: {t1}.
+feed: Only a spell with a casting time of 1 action can be quickened.,feed: Only a spell with a casting time of 1 action can be quickened.,Yalnızca 1 eylem süren büyüler hızlandırılabilir.
+feed: {t0} takes {1} to cast - not in the middle of a fight.,feed: {t0} takes {1} to cast - not in the middle of a fight.,{t0} savaşın ortasında yapılamayacak kadar uzun sürüyor ({1}).
+feed: Rituals take 10 minutes longer - not in the middle of a fight.,feed: Rituals take 10 minutes longer - not in the middle of a fight.,Ritüel 10 dakika daha sürer: savaşın ortasında olmaz.
+feed: {0} is dead: healing can't help now (Revivify can).,feed: {0} is dead: healing can't help now (Revivify can).,{0} öldü: iyileştirme artık işe yaramaz (Hayata Döndürme yarar).
+feed: That spell isn't active any more.,feed: That spell isn't active any more.,O büyü artık etkin değil.
+feed: Twinned Spell needs a spell that targets only one creature at this level.,feed: Twinned Spell needs a spell that targets only one creature at this level.,"İkiz Büyü, bu seviyede tek yaratık hedefleyen bir büyü ister."
+feed: {0} isn't dead: {t1} only works on a creature that has died.,feed: {0} isn't dead: {t1} only works on a creature that has died.,{0} ölmedi: {t1} yalnızca ölmüş bir yaratıkta işe yarar.
+feed: {0} died more than a minute ago: too late for Revivify.,feed: {0} died more than a minute ago: too late for Revivify.,{0} öleli bir dakikadan fazla oldu: Hayata Döndürme için çok geç.
+feed: {0} isn't an Undead creature,feed: {0} isn't an Undead creature,{0} ölümsüz bir yaratık değil
+feed: Note text cannot be empty.,feed: Note text cannot be empty.,Not boş olamaz.
+feed: {0} has no Identify spell waiting: cast Identify first.,feed: {0} has no Identify spell waiting: cast Identify first.,{0} için bekleyen bir Tanımlama yok: önce o büyüyü yap.
+feed: {0} doesn't have that item.,feed: {0} doesn't have that item.,{0} o eşyaya sahip değil.
+feed: {t0} is already identified.,feed: {t0} is already identified.,Zaten tanımlanmış: {t0}.
+feed: {0} can't give an item to themselves.,feed: {0} can't give an item to themselves.,{0} kendine eşya veremez.
+feed: {t0} doesn't require attunement.,feed: {t0} doesn't require attunement.,Uyumlanma istemiyor: {t0}.
+feed: A purse holds at most {0} {1}.,feed: A purse holds at most {0} {1}.,Bir kese en çok {0} {1} alır.
+feed: {0} has no equipped weapon matching '{t1}'.,feed: {0} has no equipped weapon matching '{t1}'.,{0} bunu kuşanmamış: {t1}.
+"feed: {t0} isn't used up by Use: a wand or staff spends its charges, gear is worn (potions, scrolls and food are used up).","feed: {t0} isn't used up by Use: a wand or staff spends its charges, gear is worn (potions, scrolls and food are used up).","{t0} Kullan ile harcanmaz: asa ve değnek yük harcar, giysi giyilir (iksir, tomar ve yiyecek harcanır)."
+feed: That slot isn't used.,feed: That slot isn't used.,O yuva harcanmamış.
+feed: Your pact slots are too low for that spell.,feed: Your pact slots are too low for that spell.,Pakt yuvaların bu büyü için düşük kalıyor.
+feed: There's no spell called '{0}'.,feed: There's no spell called '{0}'.,Böyle bir büyü yok: {0}.
+feed: {0} has no uses left until your next {1} rest.,feed: {0} has no uses left until your next {1} rest.,{0}: dinlenene kadar kullanım hakkı kalmadı.
+feed: {t0} can't be cast as a ritual by {1}.,feed: {t0} can't be cast as a ritual by {1}.,{1} bunu ritüel olarak yapamaz: {t0}.
+feed: {0} isn't at 0 HP.,feed: {0} isn't at 0 HP.,{0} 0 canda değil.
+feed: {0} is dead.,feed: {0} is dead.,{0} öldü.
+feed: {0} is stable and doesn't roll death saves.,feed: {0} is stable and doesn't roll death saves.,"{0} stabil, ölüm zarı atmıyor."
+feed: {0} is at 0 hit points: a long rest needs at least 1 hit point to do any good. Heal them first.,feed: {0} is at 0 hit points: a long rest needs at least 1 hit point to do any good. Heal them first.,{0} 0 canda: uzun dinlenmenin işe yaraması için en az 1 can gerekir. Önce iyileştirin.
+feed: {0} has no hit dice left.,feed: {0} has no hit dice left.,{0} için can zarı kalmadı.
+feed: {0} has no food to share.,feed: {0} has no food to share.,{0} paylaşacak yiyecek taşımıyor.
+feed: No level {0} spell slots left.,feed: No level {0} spell slots left.,Seviye {0} yuva kalmadı.
+feed: No action left,feed: No action left,Eylem kalmadı
+feed: No bonus action left,feed: No bonus action left,Bonus eylem kalmadı
+feed: No reaction left,feed: No reaction left,Tepki kalmadı
+feed: No attack left,feed: No attack left,Saldırı kalmadı
+feed: {0} is out of reach ({1} ft),feed: {0} is out of reach ({1} ft),{0} erişim dışında ({1} ft)

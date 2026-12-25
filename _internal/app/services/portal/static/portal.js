@@ -107,7 +107,7 @@ function lookPicker() {
       h('div', { class: 'row' }, h('span', { class: 'grow' }),
         h('button', { type: 'button', class: 'primary', disabled: !pick, onclick: () => { pickLook(pick + (dark ? '-dark' : '-light')); el.remove(); render(); } }, S('Use these colours')))));
   };
-  draw();
+  draw(); el._draw = draw;
   document.body.appendChild(el);
   const first = el.querySelector('.lookcard');
   if (first) first.focus({ preventScroll: true });
@@ -275,7 +275,7 @@ function detail(v, more, gone) {
   const acts = (more ? more() : []).filter(Boolean);
   el.replaceChildren(h('div', { class: 'box', role: 'dialog', 'aria-modal': 'true', 'aria-label': S('Details') },
     h('div', { class: 'dh' }, h('span', { class: 'grow' }), btn('✕', () => close(), 'sm flat', null)), body,
-    acts.length ? h('div', { class: 'row' }, ...acts.map(([label, fn, cls]) => btn(label, () => { close(true); return fn(); }, cls || 'primary'))) : null));
+    acts.length ? h('div', { class: 'row' }, ...acts.map(([label, fn, cls]) => btn(label, () => { close(true); return fn(); }, cls ?? 'primary'))) : null));
   el.onclick = e => { if (e.target === el) close(); };
   el.classList.remove('hide');
   const first = el.querySelector('.row button') || el.querySelector('button');
@@ -574,21 +574,21 @@ function chime(notes) {
   }
 }
 const looking = () => document.visibilityState === 'visible' && document.hasFocus();
-function flashTitle(text) {
-  clearInterval(ALERT.timer); ALERT.timer = 0;
+function flashTitle(text, kind) {
+  clearInterval(ALERT.timer); ALERT.timer = 0; ALERT.kind = kind;
   if (looking()) return;
   let on = true;
   document.title = text;
   ALERT.timer = setInterval(() => { on = !on; document.title = on ? text : ALERT.base; }, 1000);
 }
-function unflash() { if (ALERT.timer && looking()) { clearInterval(ALERT.timer); ALERT.timer = 0; document.title = ALERT.base; } }
-document.addEventListener('visibilitychange', unflash);
-window.addEventListener('focus', unflash);
+function unflash(over) { if (ALERT.timer && (over === true || looking())) { clearInterval(ALERT.timer); ALERT.timer = 0; document.title = ALERT.base; } }
+document.addEventListener('visibilitychange', () => unflash());
+window.addEventListener('focus', () => unflash());
 function alertMe(kind) {
   const text = kind === 'turn' ? S('Your turn!') : S('A reaction is waiting for your answer');
   chime(CHIME[kind]);
   try { navigator.vibrate && navigator.vibrate(kind === 'turn' ? [200, 100, 200, 100, 320] : [110, 60, 110]); } catch { /* no vibration */ }
-  flashTitle('▶ ' + text);
+  flashTitle('▶ ' + text, kind);
   if (document.hidden && UI.notify && window.Notification && Notification.permission === 'granted') {
     try {
       const n = new Notification(text, { body: ST.character ? ST.character.name : '', tag: 'dm-' + kind, renotify: true });
@@ -601,6 +601,22 @@ function alerts(was) {
   if (ST.battle.my_turn && !(was.battle && was.battle.my_turn)) alertMe('turn');
   const p = ST.battle.pending, q = was.battle && was.battle.pending;
   if (p && p.mine && askedId(q) !== askedId(p)) alertMe('react');
+  if (ALERT.timer && !(ALERT.kind === 'turn' ? ST.battle.my_turn : p && p.mine)) unflash(true);   // (the turn went by, the question was answered)
+}
+/** The battle just ended (world.js mapMode sees it): how it went, over the map until it is closed (the XP comes in when
+ *  the DM awards it). */
+function renderOver() {
+  const b = ST.battle, o = b && b.over;
+  let el = $('overcard');
+  if (!UI.over || !o || b.status !== 'ended') { UI.over = false; if (el) el.remove(); return; }
+  if (!el) { el = h('div', { id: 'overcard', role: 'status' }); $('map').append(el); }
+  const c = ST.character, bits = [S('Rounds: {0}', o.rounds), S('Foes defeated: {0}', o.foes)];
+  morphKids(el, [h('div', { class: 'ot' }, h('b', null, o.won ? S('Victory') : S('The battle is over')), h('span', { class: 'grow' }),
+    btn('✕', () => { UI.over = false; render(); }, 'sm flat', S('Close'))),
+  h('div', { class: 'dim' }, bits.join(' · ')),
+  o.xp ? h('div', { class: 'good' }, S('+{0} XP each', o.xp)) : null,
+  o.downed.length ? h('div', { class: 'bad' }, S('Down: {0}', o.downed.join(', '))) : null,
+  c && c.level_up && c.level_due ? btn('⬆ ' + S('You can level up now'), () => lvLevelUp(LEVEL_IO), 'sm primary') : null]);
 }
 async function toggleNotify() {
   if (!window.Notification) return say(S("This browser can't show notifications."), true);
@@ -657,6 +673,7 @@ function applyScene() {
   if (scene) b.dataset.scene = scene; else delete b.dataset.scene;
 }
 function render() {
+  if ($('loading')) $('loading').remove();              // (index.html: until the first state is here)
   applyRights();
   header();
   applyScene();                                       // (before the maps: they size their canvases to the layout)
@@ -673,6 +690,8 @@ function render() {
   if (typeof renderAdv === 'function') renderAdv();       // the Adventurers app's world, group and towns (adventurers.js)
   renderAimbar();
   renderActions();
+  renderOver();
+  if (UI.ending && !b.my_turn) { UI.ending = false; closeDetail(); }   // ("End your turn?" asked, and the DM passed it meanwhile)
   renderPending();
   if (UI.dragging) UI.staleSheet = true; else keepFocus($('sheet'), renderSheet);
   renderFeed();
@@ -735,13 +754,29 @@ function header() {
   $('feedtitle').textContent = S('Table');
   if (!$('menupop').classList.contains('hide')) menu(true);
 }
+/** The page in another language: nothing at the table changes, so no push brings its words - asked for here. */
+async function pickLang(lang) {
+  const r = await act('language', { lang }, true);
+  if (!r) return;
+  wordsLang = null;
+  await load().catch(() => {});
+  if ($('lookpick')) $('lookpick')._draw();              // (the first visit's colours, open since before the words came)
+}
+/** A player who never picked a language: the browser's, when the table speaks it. */
+function browserLang() {
+  if (!ST || ST.me.lang_picked !== false || UI.langAsked) return;
+  UI.langAsked = true;
+  const want = (navigator.languages || [navigator.language]).map(l => String(l || '').slice(0, 2).toLowerCase())
+    .find(l => ST.languages.some(([c]) => c === l));
+  if (want && want !== ST.me.lang) pickLang(want);
+}
 /** ⚙: the language, the chime and notifications. */
 function menu(rebuild) {
   const pop = $('menupop');
   if (!rebuild) { const open = pop.classList.toggle('hide'); $('menu').setAttribute('aria-expanded', String(!open)); if (open) return; }
   const a = document.activeElement;
   if (a && pop.contains(a) && a.tagName === 'SELECT') return;
-  const lang = h('select', { id: 'lang', 'aria-label': S('Language'), onchange: e => { wordsLang = null; act('language', { lang: e.target.value }, true); } },
+  const lang = h('select', { id: 'lang', 'aria-label': S('Language'), onchange: e => { const lang = e.target.value; e.target.blur(); pickLang(lang); } },
     ...(ST ? ST.languages : []).map(([c, n]) => h('option', { value: c, selected: ST && c === ST.me.lang }, n)));
   const notifyOk = window.Notification && Notification.permission !== 'denied';
   pop.replaceChildren(...[                              // (no null: replaceChildren would print it)
@@ -2188,6 +2223,36 @@ function tokenDisc(g, c, cx, cy, r) {                  // a token's picture (or 
 }
 /** [x, y, w, h] in tiles that the map fits to: the placed creatures with room around them (it only grows, so moving
  *  tokens don't shift the view; Fit starts it over), or the whole map when they spread over most of it. */
+/** Does another token's name stand on the same line right beside this one's (names then keep to their own token's width)? */
+const besideOf = (b, c) => b.combatants.some(o => o !== c && o.pos && !o.out && o.pos[1] + (o.span || 1) === c.pos[1] + (c.span || 1)
+  && Math.abs(o.pos[0] + (o.span || 1) / 2 - c.pos[0] - (c.span || 1) / 2) < ((o.span || 1) + (c.span || 1)) / 2 + .8);
+const FITTED = new Map();
+/** A token's name in `w` pixels: whole, else its first word - but the number stays ("Unknown 2", "Gobl… 12"). */
+function fitName(g, name, w) {
+  const key = `${name}|${Math.round(w)}`;
+  if (FITTED.has(key)) return FITTED.get(key);
+  if (FITTED.size > 400) FITTED.clear();
+  const fits = s => g.measureText(s).width <= w, m = /^(.*\S)\s+(\d+)$/.exec(name), num = m ? ' ' + m[2] : '';
+  let base = m ? m[1] : name, out = name;
+  if (!fits(name)) {
+    const first = base.split(' ')[0];
+    if (first !== base && fits(first + num)) out = first + num;
+    else { while (base.length > 1 && !fits(base + '…' + num)) base = base.slice(0, -1).trimEnd(); out = base + '…' + num; }
+  }
+  FITTED.set(key, out);
+  return out;
+}
+/** A small screen: the map opens on my token, big enough to tap, not on everyone at once (⤢ shows them all). It moves
+ *  along only when my token leaves it. */
+function nearBox(b, vw, vh, W, H) {
+  const me = NARROW.matches && !UI.fitAll && b.combatants.find(c => c.mine && c.pos);
+  if (!me) return null;
+  const z = 32, w = Math.min(W, (vw - 16) / z), hh = Math.min(H, (vh - 16) / z), key = `${UI.fitKey}|${me.id}|${Math.round(w)}x${Math.round(hh)}`;
+  const old = UI.near && UI.near.key === key ? UI.near.box : null, s = me.span || 1, [x, y] = me.pos;
+  if (old && x >= old[0] + 1 && y >= old[1] + 1 && x + s <= old[0] + w - 1 && y + s <= old[1] + hh - 1) return UI.near;
+  UI.near = { key, z, box: [Math.max(0, Math.min(W - w, x + s / 2 - w / 2)), Math.max(0, Math.min(H - hh, y + s / 2 - hh / 2)), w, hh] };
+  return UI.near;
+}
 function fitBox(b) {
   const W = b.map.w, H = b.map.h, key = `${b.name}|${W}x${H}`;
   if (UI.fitKey !== key) { UI.fitKey = key; UI.fitBox = null; }
@@ -2229,8 +2294,10 @@ function renderMap() {
   }
   if (!UI.cam) {                                       // fit the creatures (or the whole map) until the player pans or zooms
     const top = (b.map.hi || 0) > (b.map.lo || 0) ? 18 : 0;   // room for the floors' names
-    const [bx, by, bw, bh] = fitBox(b);
-    const z = Math.max(6, Math.min(72, (vw - 16) / bw, (vh - 16 - top) / bh));
+    let [bx, by, bw, bh] = fitBox(b);
+    let z = Math.max(6, Math.min(72, (vw - 16) / bw, (vh - 16 - top) / bh));
+    const near = z < 30 ? nearBox(b, vw, vh - top, W, H) : null;
+    if (near) { [bx, by, bw, bh] = near.box; z = near.z; }
     const spread = (lo, len, want, max) => {            // the view holds more than the box: more of the map, not the void past its edge
       if (want <= len) return lo - (want - len) / 2;
       if (want >= max) return (max - want) / 2;          // the whole map fits that way: centred
@@ -2333,7 +2400,18 @@ function renderMap() {
     const n = UI.aim ? UI.aim.targets.filter(x => x === c.id).length : 0;
     if (n > 1) { g.fillStyle = '#ff8c28'; g.font = `700 ${Math.max(9, r * .7)}px Alegreya Sans, Segoe UI`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('×' + n, cx + r * .7, cy - r * .7); }
     if (c.out) { g.strokeStyle = '#f87171'; g.beginPath(); g.moveTo(cx - r * .6, cy - r * .6); g.lineTo(cx + r * .6, cy + r * .6); g.stroke(); }
-    if (T >= 40) { g.font = '11px Alegreya Sans, Segoe UI'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; mapText(g, c.name.slice(0, Math.floor(s / 6.5)), cx, y * T + s + 11); }
+    if (T >= 30) { g.font = '11px Alegreya Sans, Segoe UI'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; mapText(g, fitName(g, c.name, besideOf(b, c) ? s * .96 : Math.max(s * 1.35, 58)), cx, y * T + s + 11); }
+    else if (T >= 12 && c.kind !== 'pc') {              // too small for its name: its number, as in the turn order
+      const m = /\s(\d+)$/.exec(c.name);
+      if (m) {
+        const fs = Math.max(9, r * .75);
+        g.font = `700 ${fs}px Alegreya Sans, Segoe UI`; g.textAlign = 'center'; g.textBaseline = 'middle';
+        const w = Math.max(fs + 2, g.measureText(m[1]).width + 5), tx = cx + r * .72, ty = cy + r * .72;
+        g.fillStyle = '#0a0c10e6'; g.strokeStyle = '#f2ede1'; g.lineWidth = 1;
+        g.beginPath(); if (g.roundRect) g.roundRect(tx - w / 2, ty - fs / 2 - 1, w, fs + 2, (fs + 2) / 2); else g.rect(tx - w / 2, ty - fs / 2 - 1, w, fs + 2); g.fill(); g.stroke();
+        g.fillStyle = '#fff'; g.fillText(m[1], tx, ty + .5);
+      }
+    }
     if (!c.out) FX.badges(g, c, cx, cy - r - 2, T);    // its conditions, over its top edge
     if (c.alt > 0) {                                    // flying: its height on a tag over its bottom-left
       const words = (T >= 36 ? `↑${c.alt} ft` : `↑${c.alt}`), fs = Math.max(9, r * .42);
@@ -2406,7 +2484,7 @@ function renderOrder(b) {
   morphKids($('order'), b.combatants.map(c => h('div', {
     class: `oc ${side(c)}` + (c.turn ? ' turn' : '') + (c.mine ? ' mine' : '') + (c.id === UI.target ? ' tgt' : '') + (c.out ? ' out' : ''),
     tip: () => tokenCard(c),                            // the map's hover card
-    onclick: () => { if (c.pos) centerOn(c); tapToken(c); } },
+    onclick: () => orderPick(c) },
     h('i', null, c.init ?? '–'), h('span', { class: 'dot', style: `background:${dot[side(c)]}` }),
     h('span', { class: 'n' }, (c.turn ? '▶ ' : '') + c.name),
     ...(c.badges || []).slice(0, 3).map(k => h('span', { class: 'bdg', style: `color:${inkc((badgeLook()[k] || [])[1] || 'var(--warn)')}` }, gi(k))),
@@ -2420,7 +2498,16 @@ function renderOrder(b) {
   btn.disabled = !(b.status === 'active' && b.my_turn);
   btn.title = btn.disabled ? S('You can end your turn when it is your turn.') : S('End your turn: the next creature in the order goes') + ' (Ctrl+Space)';
 }
+/** A creature clicked in the turn order: aiming, it is the target (as on the map); else it is shown and picked. */
+function orderPick(c) {
+  if (c.pos) bringInSight(c);
+  const a = UI.aim, t = a && (a.item.target || {}).type;
+  if (!a || !c.pos || !aimNeedsClick(a)) return tapToken(c);
+  const p = [c.pos[0] + (c.span || 1) / 2, c.pos[1] + (c.span || 1) / 2];
+  return !touch() && (t === 'creature' || t === 'split') ? aimClick(p, c) : aimTap(p, c);     // (a place: shown first, Confirm uses it)
+}
 /** Ending the turn early: say what is still unused (action, bonus action, movement) and ask first. */
+$('turn').onclick = () => { showView('map'); toBattleMap(); const m = mover(); if (m && m.pos) centerOn(m); };     // "Your turn!": there, to my token
 $('endturn').onclick = go(() => {
   const a = ST.battle.actions, left = [];
   if (a && a.economy && a.is_turn) {
@@ -2432,7 +2519,9 @@ $('endturn').onclick = go(() => {
   }
   const end = () => { UI.move = null; if (UI.aim) cancelAim(); return act('end_turn', {}, true); };
   if (!left.length) return end();
-  detail(S('End your turn? You still have {0}.', left.join(', ')), () => [[S('End turn'), end], [S('Keep playing'), () => null, 'flat']]);
+  UI.ending = true;
+  detail(S('End your turn? You still have {0}.', left.join(', ')), () => [[S('End turn'), () => { UI.ending = false; return end(); }],
+    [S('Keep playing'), () => { UI.ending = false; }, 'flat']], () => { UI.ending = false; });
   return null;                                            // (the page's own sheet, not the browser's: Enter ends, Esc stays)
 });
 /** The DM's rooms (b.rooms, the plan from battle/rooms.py), in the old-school hand-drawn look the DM's map has
@@ -3406,6 +3495,11 @@ const moveArmed = b => {
   const m = mover();
   return !!m && (b.status === 'active' || !m.pos || UI.sel === m.id);
 };
+/** The map moves to a creature only when it is off the screen or at its very edge: what is in sight stays put. */
+function bringInSight(m) {
+  const c = camNow(), wrap = $('mapwrap'), x = m.pos[0] * c.z + c.x, y = m.pos[1] * c.z + c.y, s = (m.span || 1) * c.z, pad = Math.max(s, 40);
+  if (x < pad || y < pad || x + s > wrap.clientWidth - pad || y + s > Math.max(160, wrap.clientHeight) - pad) centerOn(m);
+}
 /** My turn starts: my token is picked (and shown, when it is off the screen); it ends: let go. */
 function turnPick(b) {
   const mine = b.status === 'active' && !!b.my_turn;
@@ -3413,10 +3507,7 @@ function turnPick(b) {
     const m = mover();
     if (m) {
       UI.sel = m.id;
-      if (m.pos && UI.cam) {
-        const c = UI.cam, wrap = $('mapwrap'), x = m.pos[0] * c.z + c.x, y = m.pos[1] * c.z + c.y, s = m.span * c.z, pad = Math.max(s, 40);
-        if (x < pad || y < pad || x + s > wrap.clientWidth - pad || y + s > Math.max(160, wrap.clientHeight) - pad) centerOn(m);   // off (or at) the edge
-      }
+      if (m.pos && UI.cam) bringInSight(m);
     }
   } else if (!mine && UI.myTurn && b.status === 'active') UI.sel = null;
   UI.myTurn = mine;
@@ -3484,7 +3575,7 @@ board.addEventListener('wheel', e => { e.preventDefault(); const [sx, sy] = scre
 const middle = () => { const w = $('mapwrap'); return [w.clientWidth / 2, Math.max(160, w.clientHeight) / 2]; };
 $('zin').onclick = () => zoomAt(1.25, ...middle());
 $('zout').onclick = () => zoomAt(0.8, ...middle());
-$('zfit').onclick = () => { UI.cam = null; UI.fitBox = null; renderMap(); };
+$('zfit').onclick = () => { UI.fitAll = !NARROW.matches || !!UI.cam || !UI.fitAll; UI.cam = null; UI.fitBox = null; renderMap(); };   // (a phone: everyone, then me again)
 
 // ---------------------------------------------------------------- areas on the grid (mirrors app/services/battle/geometry.py)
 function pointAt(e) { const [x, y] = screenAt(e), c = camNow(); return [(x - c.x) / c.z, (y - c.y) / c.z]; }
@@ -3765,8 +3856,13 @@ function startAim(item, chosen) {
       UI.aim.options = r.data.options; UI.aim.option = r.data.options[0].value; UI.aim.card = null; renderAimbar(); renderSheet();
     }
   }).catch(() => {});
+  toBattleMap();                                              // (aimed from the sheet beside the world map)
   renderAimbar(); renderMap(); renderActions();
   if (longOptions(UI.aim)) { renderSheet(); showOptions(UI.aim); }
+}
+/** The campaign's battle map in sight, when the world map is (its own switch says so afterwards too). */
+function toBattleMap() {
+  if (typeof mapMode === 'function' && mapMode() === 'world') setMapMode('battle');
 }
 function cancelAim() { const had = UI.aim && UI.aim.card; UI.aim = null; renderAimbar(); renderMap(); renderActions(); if (had) renderSheet(); }
 /** The levels a spell can be cast at now, lowest first: [{level, left, pact}] (a warlock's pact slots at their level). */
@@ -4047,9 +4143,20 @@ const RARE_ACTS = new Set(['standard:help', 'standard:search', 'standard:ready',
   'standard:stabilize', 'standard:drop_prone', 'standard:douse', 'throw']);
 const COST_CLASS = { action: 'action', attack: 'action', multi: 'action', bonus: 'bonus', reaction: 'reaction', free: 'free', long: 'action', on_hit: 'spell' };
 const MODES = ['ask', 'always', 'never'];
+/** A spell's marks: ◆ a bonus action, ■ a reaction, Ⓒ concentration, ® a ritual (the words on hover). */
+function spellMarks(cost, conc, ritual) {
+  return [cost === 'bonus' ? h('i', { class: 'mk bonus', 'aria-label': S('Bonus action spell') }, '◆') : cost === 'reaction' ? h('i', { class: 'mk reaction', 'aria-label': S('Reaction spell') }, '■') : null,
+    conc ? h('i', { class: 'mk', 'aria-label': S('Concentration') }, 'Ⓒ') : null, ritual ? h('i', { class: 'mk', 'aria-label': S('ritual') }, '®') : null].filter(Boolean);
+}
+/** How high the action bar stands: the results show above it, not over its buttons. */
+function barRoom() {
+  const el = $('actionbar'), r = el.classList.contains('hide') ? null : el.getBoundingClientRect();
+  document.body.style.setProperty('--bar', (r && r.height ? Math.max(0, Math.round(innerHeight - r.top)) : 0) + 'px');
+}
+if (window.ResizeObserver) new ResizeObserver(barRoom).observe($('actionbar'));
 function renderActions() {
   const el = $('actionbar'), b = ST.battle, a = b && b.actions;
-  if (!a) { el.classList.add('hide'); return; }
+  if (!a) { el.classList.add('hide'); barRoom(); return; }
   el.classList.remove('hide');
   const t = a.turn, kids = [];
   const res = (cls, n, label, about) => h('span', { class: `res ${cls}${n > 0 ? '' : ' used'}`, 'aria-label': label,
@@ -4081,12 +4188,13 @@ function renderActions() {
   kids.push(h('div', { class: 'econ' }, ...econ));
   const COST_WORD = { action: S('Action'), attack: S('Action'), multi: S('Action'), bonus: S('Bonus action'), reaction: S('Reaction'),
     free: S('Free'), legendary: S('Legendary action'), long: S('Takes longer than a turn'), on_hit: S('On hit') };
-  const button = it => h('button', { class: `act ico ${!it.ok ? 'off' : it.kind === 'spell' ? 'spell' : COST_CLASS[(it.cost || '').split(':')[0]] || 'action'}${UI.aim && UI.aim.item.id === it.id ? ' aiming' : ''}${it.readied ? ' readied' : ''}${!it.icon || NOICON.has(it.icon) ? ' txt' : ''}`,
+  const button = it => h('button', { class: `act ico ${!it.ok ? 'off' : it.kind === 'spell' ? 'spell' + ((it.cost || '').startsWith('bonus') ? ' cbonus' : '') : COST_CLASS[(it.cost || '').split(':')[0]] || 'action'}${UI.aim && UI.aim.item.id === it.id ? ' aiming' : ''}${it.readied ? ' readied' : ''}${!it.icon || NOICON.has(it.icon) ? ' txt' : ''}`,
     onclick: () => startAim(it), 'aria-label': it.label, 'aria-disabled': it.ok ? null : 'true', tip: () => actionCard(it),
     more: () => [it.ok ? [it.kind === 'spell' ? S('Cast') : S('Use'), () => startAim(it)] : null] },
     iconOr(it.icon, 30, it.label, 'sync'),   // (no lazy: the bar is redrawn often - no blink)
-    it.icon && !NOICON.has(it.icon) ? h('span', { class: 'cap' }, it.label) : null,
-    it.uses != null && it.uses !== '' ? h('span', { class: 'uses' }, it.uses) : null);
+    it.icon && !NOICON.has(it.icon) ? h('span', { class: 'cap' }, it.label.replace(/^[^:]{4,}: (?=\S)/, '')) : null,      // ("Cunning Action: Hide": what tells it apart)
+    it.uses != null && it.uses !== '' ? h('span', { class: 'uses' }, it.uses) : null,
+    it.kind === 'spell' ? h('span', { class: 'mks' }, ...spellMarks((it.cost || '').split(':')[0], it.concentration, it.ritual)) : null);
   const strip = [];                       // every group in one wrapping strip, a thin bar in its cost colour first (its name on hover)
   // what everyone can do but seldom does: behind ⋯ (its own row once opened; one being aimed stays in sight)
   const rare = it => RARE_ACTS.has(it.id) && !(UI.aim && UI.aim.item.id === it.id);
@@ -4149,6 +4257,8 @@ function actionCard(it) {
       h('span', { style: `color:${it.kind === 'spell' ? '#c084fc' : color}` }, cost), it.uses != null && it.uses !== '' ? h('span', { class: 'dim' }, ' · ' + it.uses) : null),
     (info.tags || []).length ? h('div', { class: 'tc-tags' }, info.tags.join(' · ')) : null,
     info.roll ? h('div', { class: 'tc-roll' }, info.roll) : null,
+    it.kind === 'spell' && it.concentration && ST.battle.actions && ST.battle.actions.concentrating
+      ? h('div', { class: 'tc-ready' }, 'Ⓒ ' + S('Concentration: a new one ends the one you hold') + ` (${ST.battle.actions.concentrating})`) : null,
     info.text ? h('div', { class: 'tc-text' }, info.text) : null,
     kind === 'on_hit' ? h('div', { class: 'tc-ready' }, it.readied ? S('Readied: the next hit asks whether to cast it (the slot is spent then). Click again to let it go.')
       : S('Click to ready it: nothing is spent until a hit lands and you choose to cast it.')) : null,
@@ -4377,6 +4487,8 @@ function renderSheet() {
   };
   amount.setAttribute('aria-label', S('Hit points'));
   amount.setAttribute('inputmode', 'numeric');
+  const fighting = ST.battle.status === 'active' && !(typeof bgMember === 'function' && bgMember()) && (ST.battle.combatants || []).some(x => x.mine && x.character === c.name);
+  const noRest = S('You are in a fight: rest once the battle is over.'), resting = fn => fighting ? say(noRest, true) : fn();
   const head = [
     h('div', { class: 'head' }, h('span', { class: 'nm' }, c.name),
       h('span', { class: 'dim line', tip: c.line + (c.next_xp ? `\n${c.xp} XP · ${S('next level at {0}', c.next_xp)}` : '') }, c.line),
@@ -4390,12 +4502,12 @@ function renderSheet() {
         ibtn('temp_hp', S('Set temporary hit points (they don\'t stack: the larger pool stays)'), () => hp('temp'), 'cyan'))),
       h('span', { class: 'grow' }),
       ...Object.entries(c.hit_dice).map(([cls, hd]) => needs('rest', ibtn('hit_die', `${S('Spend a hit die')} (d${hd.die})\n${S('{0} of {1} left', hd.total - hd.used, hd.total)}`,
-        () => hd.total - hd.used > 0 ? ask(S('Spend a d{0} hit die to heal?', hd.die), S('Spend a hit die'), () => act('hit_die', { cls })) : null,
-        hd.total - hd.used ? '' : 'off', null, `d${hd.die} ${hd.total - hd.used}/${hd.total}`))),
-      needs('rest', ibtn('short_rest', `${S('Short rest')}\n${S('Recover the features that come back on a short rest; spend hit dice to heal.')}`,
-        () => ask(S('Take a short rest? (Agree it with your DM first.)'), S('Short rest'), () => act('rest', { kind: 'short' })), 'warn hprest')),
-      needs('rest', ibtn('long_rest', `${S('Long rest')}\n${S('Restore HP, spell slots, hit dice and features.')}`,
-        () => longRest(), 'acc hprest'))),
+        () => resting(() => c.current_hp >= c.max_hp && hd.total - hd.used > 0 ? say(S('You are at full hit points: a hit die would be wasted.'), true) : hd.total - hd.used > 0 ? ask(S('Spend a d{0} hit die to heal?', hd.die), S('Spend a hit die'), () => act('hit_die', { cls })) : null),
+        hd.total - hd.used && !fighting ? '' : 'off', null, `d${hd.die} ${hd.total - hd.used}/${hd.total}`))),
+      needs('rest', ibtn('short_rest', `${S('Short rest')}\n${fighting ? noRest : S('Recover the features that come back on a short rest; spend hit dice to heal.')}`,
+        () => resting(() => ask(S('Take a short rest? (Agree it with your DM first.)'), S('Short rest'), () => act('rest', { kind: 'short' }))), 'hprest ' + (fighting ? 'off' : 'warn'))),
+      needs('rest', ibtn('long_rest', `${S('Long rest')}\n${fighting ? noRest : S('Restore HP, spell slots, hit dice and features.')}`,
+        () => resting(longRest), 'hprest ' + (fighting ? 'off' : 'acc')))),
     h('div', { class: 'hpbar' }, h('div', { style: `width:${pct}%;background:${pct > 50 ? 'var(--good)' : pct > 25 ? 'var(--warn)' : 'var(--bad)'}` })),
   ];
   const idf = c.identify || {};
@@ -4475,7 +4587,11 @@ function overviewTab(c) {
     h('div', { class: 'li atk', tip: a.tip ? `${a.label}\n${a.tip}` : null }, a.icon ? gi(a.icon, 'sm ii') : null, h('span', { class: 'n' }, a.label), h('span', { class: 'dim small dmg' }, `${sign(a.attack)} · `, ...dmgIcons(a.damage)),
       may('roll') || (ST.battle.my_turn && may('battle_actions')) ? btn(S('Attack'), () => act('attack', { weapon: a.name }), 'sm primary', ST.battle.my_turn ? S('Attacks your target in the battle') : null) : null,
       needs('roll', ibtn('rolling-dices', S('Roll damage'), () => act('damage', { weapon: a.name }), 'sm')),          // pictures: room for the weapon's name
-      needs('roll', ibtn('bright-explosion', S('Roll critical damage'), () => act('damage', { weapon: a.name, crit: true }), 'sm warn'))))));
+      needs('roll', ibtn('bright-explosion', S('Roll critical damage'), () => act('damage', { weapon: a.name, crit: true }), 'sm warn')))),
+    // the weapons in the pack: an attack once equipped
+    ...c.inventory.filter(i => i.weapon && i.wearable && !i.equipped).slice(0, 5).map(i =>
+      h('div', { class: 'li atk idle', tip: `${i.label}\n${S('Not equipped: equip it to attack with it.')}` }, i.icon ? gi(i.icon, 'sm ii') : null, h('span', { class: 'n' }, i.label),
+        btn('🛡 ' + S('Equip'), () => act('equip', { item: i.name, on: true }, true), 'sm', S('In your pack, not equipped'))))));
   if ((c.toggles || []).length) out.push(h('div', { class: 'card' }, h('div', { class: 'title' }, S('Combat options')),
     h('div', { class: 'chips' }, ...toggleChips(c.toggles))));
   if (c.resources.length) out.push(h('div', { class: 'card' }, h('div', { class: 'title' }, S('Resources')), ...c.resources.map(r => {
@@ -4649,7 +4765,7 @@ function spellsTab(c) {
         more: () => spellButtons(c, sp, g.level),
         onclick: go(() => castChip(c, sp, g.level)),
         oncontextmenu: e => { if (sp.ritual && lastPointer === 'mouse') { e.preventDefault(); act('cast', { spell: sp.name, ritual: true }); } } },
-        sp.icon ? gi(sp.icon, 'sm spi') : null, sp.label + (sp.ritual ? ' ®' : ''))))));
+        sp.icon ? gi(sp.icon, 'sm spi') : null, sp.label, ...spellMarks(sp.cost, sp.conc, sp.ritual))))));
   }
   if (!c.spells.length) out.push(h('div', { class: 'dim' }, S('No spells.')));
   return out;
@@ -4975,7 +5091,7 @@ function teamNotesTab() {
   clearTimeout(tnExpiry);
   const next = Math.min(...notes.filter(n => n.editing && !n.editing.mine).map(n => n.editing.left));
   if (isFinite(next)) tnExpiry = setTimeout(() => load(['notes']).catch(() => {}), (Math.max(0, next) + 1) * 1000);
-  const when = t => t ? new Date(t * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+  const when = t => t ? new Date(t * 1000).toLocaleDateString(wordsLang || undefined, { month: 'short', day: 'numeric' }) : '';
   const list = notes.map(n => {
     const ed = UI.tnEdit && UI.tnEdit.id === n.id ? UI.tnEdit : null, other = n.editing && !n.editing.mine ? n.editing : null;
     const lockTag = other ? h('span', { class: 'tnlock small' }, '✎ ' + S('{0} is editing', other.who)) : null;
@@ -5017,6 +5133,9 @@ function teamNotesTab() {
 }
 
 // ---------------------------------------------------------------- the table feed: rolls and chat
+/** The lines one line of the feed stands for: the cast, the rolls and their dice, the damage. */
+const feedMore = (e, open) => h('div', { class: 'fmore' }, h('div', { class: 'dim small' }, S('The rolls') + ' · ' + e.time), ...e.more.map(x => h('div', null, rich(x))),
+  open ? null : h('div', { class: 'dim small' }, S('Click for the rolls')));
 const FILTERS = () => [['all', S('All')], ['roll', S('Rolls')], ['chat', S('Chat')]];
 function renderFeed() {
   const bglog = typeof bgLogShown === 'function' && bgLogShown() ? ST.bg.log : null;     // a Battlegrounds lobby's battle log: a filter too
@@ -5039,7 +5158,8 @@ function renderFeed() {
   const entries = [...ST.feed.map(e => ({ ...e, sort: e.id })), ...UI.local].sort((a, b) => a.sort - b.sort)
     .filter(e => want === 'all' || (want === 'roll' ? e.kind === 'roll' || e.kind === 'xp' || e.kind === 'action' : e.kind === 'chat' || e.kind === 'private'));
   // (the time: on hover; "only" lines - my creatures' own battle log, beside the table's lines that say the same - quieter)
-  morphKids(box, entries.slice(-120).map(e => h('div', { class: `e ${e.kind}${e.dm ? ' dm' : ''}${e.uid === ST.me.id ? ' me' : ''}${e.only ? ' own' : ''}`, title: e.time },
+  morphKids(box, entries.slice(-120).map(e => h('div', { class: `e ${e.kind}${e.dm ? ' dm' : ''}${e.uid === ST.me.id ? ' me' : ''}${e.only ? ' own' : ''}${e.more ? ' fold' : ''}`, title: e.more ? null : e.time,
+    tip: e.more ? () => feedMore(e) : null, onclick: e.more ? () => detail(() => feedMore(e, true)) : null },
     e.who ? h('span', { class: 'w' }, (e.dm ? '👑 ' : '') + e.who) : null, rich(e.text))));
   if (atEnd) box.scrollTop = box.scrollHeight;
   unread();
@@ -5124,4 +5244,4 @@ window.addEventListener('online', () => setTimeout(() => load().catch(() => {}),
 conn();
 
 if (!KEY) addEventListener('DOMContentLoaded', () => gate(S('This page needs your personal link from the DM.')));   // (after every script)
-else load().then(listen).catch(e => { if (e.message !== 'login') { say(e.message, true); listen(); } });
+else load().then(() => { listen(); browserLang(); }).catch(e => { if (e.message !== 'login') { say(e.message, true); listen(); } });
